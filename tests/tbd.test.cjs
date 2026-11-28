@@ -3271,6 +3271,9 @@ test('v0.2.68: more 海 on sea boards, 노영 and 앞마당 skipped, no tripled 
     assert.ok(api.KO_PURE_PLACE_NOT.has('앞마당'));
     // v0.2.69: plural-sounding 들 names.
     for (const w of ['여우들', '까치들', '바람들', '해들']) assert.ok(api.KO_PURE_PLACE_NOT.has(w), w);
+    // v0.2.70
+    for (const w of ['평양', '일해']) assert.ok(api.KO_PLACE_NOT.has(w), w);
+    assert.ok(api.KO_PURE_PLACE_NOT.has('꽃벌'));
     for (const n of api.cacheNames({ target: 'place', method: 'cache', roots: ['korean'], kind: 'park', koPlaceKinds: ['pure'] }, 20, [], seeded(2030))) assert.ok(!api.KO_PURE_PLACE_NOT.has(n.kor.hangul), n.name);
     assert.equal(api.koRomanPlace('숯뜰'), 'Sutteul');
     assert.equal(api.koRomanPlace('아랫뜸'), 'Araetteum');

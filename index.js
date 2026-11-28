@@ -1620,6 +1620,8 @@
         '사당 사각 사정 사역 사항 사진 노령 노천 노포 노동 노성 노사 노각 노루 노역 노림 계산 계도 계곡 계주 계가 계정 계보',
         // v0.2.68: 露營 is the word for camping out; with more 海, words ending in 해 (사해 Dead Sea, 연해 coastal, 풍해 wind damage).
         '노영 사해 연해 풍해 도해 계해',
+        // v0.2.70: 평양 is too well known to read as made up; 日海 is a former president's pen name.
+        '평양 일해',
     ].join(' ').split(' '));
     // Initial-sound rule: a place can't start with ㄹ (룡산 → 용산, 류천 → 유천).
     const KO_DUEUM = { 룡: '용', 련: '연', 록: '녹', 류: '유', 로: '노', 림: '임', 령: '영' };
@@ -1736,7 +1738,9 @@
         // v0.2.68: front yard.
         + ' 앞마당'
         // v0.2.69: noun + 들 reads as a plural (foxes, magpies), not a field.
-        + ' 밤들 감들 숯들 샘들 달들 노루들 까치들 여우들 가람들 바람들 해들 매들 모래들 범들').split(' '));
+        + ' 밤들 감들 숯들 샘들 달들 노루들 까치들 여우들 가람들 바람들 해들 매들 모래들 범들'
+        // v0.2.70: 벌 reads as the insect.
+        + ' 꽃벌').split(' '));
     // ㄴ added before 여/옛… after a closed syllable, as said and as written in Latin letters (학여울 Hangnyeoul).
     function koNInsert(front, end) {
         const a = koParts(front.slice(-1)), b = koParts(end[0]);
@@ -5490,7 +5494,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.69';
+    const TBD_VERSION = '0.2.70';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
