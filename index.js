@@ -1279,6 +1279,16 @@
         '敏=mǐn=quick=민첩한', '美=měi=beautiful=아름다운', '琳=lín=jade=옥', '悦=yuè=delight=기쁨', '彤=tóng=red=붉은',
         '嫣=yān=charming=아리따운', '芷=zhǐ=fragrant herb=향풀', '丽=lì=beautiful=고운', '娜=nà=graceful=아리따운', '芳=fāng=fragrant=향기로운',
         '颖=yǐng=clever=빼어난', '馨=xīn=fragrance=향기', '源=yuán=source=근원', '瑜=yú=fine jade=아름다운 옥', '凡=fán=ordinary=평범한',
+        // v0.2.76: for the longer name list.
+        '锦=jǐn=brocade=비단', '程=chéng=journey=길', '鑫=xīn=prosperity=넉넉한 재물', '沐=mù=bathe in=입다·적시다', '宸=chén=palace=대궐',
+        '骞=qiān=soar=높이 날다', '煜=yù=brilliant=빛나는', '城=chéng=city=성', '东=dōng=east=동녘', '乐=lè=joy=즐거움',
+        '景=jǐng=view=경치', '行=xíng=go=가다', '弘=hóng=broad=넓은', '毅=yì=resolute=굳센', '修=xiū=cultivate=닦다',
+        '立=lì=stand=서다', '诚=chéng=sincere=정성스러운', '昊=hào=vast sky=넓은 하늘', '凯=kǎi=triumph=개선', '帆=fān=sail=돛',
+        '健=jiàn=healthy=굳센', '君=jūn=noble=군자', '致=zhì=reach=이르다', '扬=yáng=raise=날리다', '正=zhèng=upright=바른',
+        '树=shù=tree=나무', '星=xīng=star=별', '勇=yǒng=brave=용감한', '超=chāo=surpass=뛰어넘다', '晴=qíng=clear sky=맑은 하늘',
+        '清=qīng=clear=맑은', '雯=wén=cloud pattern=구름무늬', '菲=fēi=fragrant plant=향기로운 풀', '艺=yì=art=재주', '舒=shū=relaxed=느긋한',
+        '溪=xī=stream=시내', '婧=jìng=slender=날씬한', '云=yún=cloud=구름', '秋=qiū=autumn=가을', '倩=qiàn=pretty=예쁜',
+        '玲=líng=tinkling jade=옥 소리', '宁=níng=peaceful=평안한',
     ].map(s => { const [t, p, en, ko] = s.split('='); return [t, { t, p, en, ko }]; }));
     // Given names in use now (two characters; a few one-character ones): m / f / c (either).
     const ZH_NAMES = [
@@ -1288,10 +1298,17 @@
         ...'一诺 依诺 欣怡 语桐 欣妍 可欣 语汐 雨桐 梦瑶 诗涵 思涵 雨萱 梓萱 若汐 紫萱 佳怡 静怡 欣然 雨欣 梦琪 雅琪 诗琪 晓雪 婉婷'.split(' ').map(z => ({ z, g: 'f' })),
         ...'雨涵 思琪 佳琪 心怡 嘉怡 晨曦 安琪 梦洁 雅静 慧敏 美琳 欣悦 悦彤 语嫣 子萱 若曦 雅婷 晓琳 佳慧 思雨 梦婷 诗雨 可馨 芷涵'.split(' ').map(z => ({ z, g: 'f' })),
         ...'静 敏 婷 丽 娜 芳 洁 琳 雪 颖'.split(' ').map(z => ({ z, g: 'f' })),
-        ...'子涵 梓涵 安然 思源 子瑜 一凡'.split(' ').map(z => ({ z, g: 'c' })),
+        // v0.2.76: about 80 more, so lists repeat less from one roll to the next.
+        ...'锦程 鑫鹏 梓睿 一航 浩铭 沐宸 沐阳 子骞 煜城 皓辰 俊辰 明杰 文杰 晓东 思睿 嘉乐 景行 弘毅 修远'.split(' ').map(z => ({ z, g: 'm' })),
+        ...'子安 立诚 文昊 天昊 俊凯 志豪 晨轩 一帆 子健 嘉诚 铭轩 君浩 致远 宏杰 子扬 正阳 嘉树 星辰'.split(' ').map(z => ({ z, g: 'm' })),
+        ...'勇 超 鑫'.split(' ').map(z => ({ z, g: 'm' })),
+        ...'雨晴 诗婷 语彤 思彤 子琪 若彤 梓琪 欣彤 依然 雨嘉 婉清 清妍 静雯 雨菲 思妍 梦涵 佳欣 子怡'.split(' ').map(z => ({ z, g: 'f' })),
+        ...'欣瑶 雅涵 艺涵 舒涵 嘉欣 晓彤 若溪 心悦 婧琪 悦然 雨婷 佳琳 星语 若云 紫琪 秋雨 心妍'.split(' ').map(z => ({ z, g: 'f' })),
+        ...'慧 倩 玲'.split(' ').map(z => ({ z, g: 'f' })),
+        ...'子涵 梓涵 安然 思源 子瑜 一凡 子晨 一然 嘉宁 子宁 晨熙'.split(' ').map(z => ({ z, g: 'c' })),
     ];
     // Whole names to skip: puns (杨伟 sounds like a word for impotence, 胡丽 like "fox") and very famous people.
-    const ZH_NOT = new Set('杨伟 胡丽 范伟 李娜 刘涛 杨颖 朱婷'.split(' '));
+    const ZH_NOT = new Set('杨伟 胡丽 范伟 李娜 刘涛 杨颖 朱婷 李嘉诚 张一鸣 王俊凯 吴磊 张杰 林俊杰 邓超 谢娜'.split(' '));
     // Pinyin (no tones) → Hangul, by the Korean rules for writing Chinese (외래어 표기법): 왕, 쯔한, 샤오, 위안.
     const ZH_INITIALS = { b: 7, p: 17, m: 6, f: 17, d: 3, t: 16, n: 2, l: 5, g: 0, k: 15, h: 18, j: 12, q: 14, x: 9, zh: 12, ch: 14, sh: 9, r: 5, z: 13, c: 14, s: 10 };
     // Final → [vowel index, last consonant index, Hangul syllables after it]. Vowels: ㅏ0 ㅐ1 ㅑ2 ㅓ4 ㅔ5 ㅕ6 ㅖ7 ㅗ8 ㅘ9 ㅛ12 ㅜ13 ㅝ14 ㅞ15 ㅟ16 ㅠ17 ㅡ18 ㅣ20; last: ㄴ4 ㄹ8 ㅇ21.
@@ -1358,7 +1375,7 @@
             n = pick(list, rnd);
             const chars = [...n.z].map(c => ZH_CHARS.get(c));
             if (fam && zhPlain(fam.p.split(' ').pop()) === zhPlain(chars[0].p)) continue;
-            if (fam && ZH_NOT.has(fam.z + n.z)) continue;
+            if (fam && (ZH_NOT.has(fam.z + n.z) || [...fam.z].some(c => n.z.includes(c)))) continue;
             return chars;
         }
         return [...n.z].map(c => ZH_CHARS.get(c));
@@ -1397,7 +1414,7 @@
             const fam = p.role === 'family' ? zhFamily(rnd, '', zhFamRatio(form)) : famNow;
             const given = p.role === 'given' ? zhGiven(g, rnd, famNow) : givenNow;
             if (!fam || !given.length) return null;
-            if (zhPlain(fam.p.split(' ').pop()) === zhPlain(given[0].p) || ZH_NOT.has(fam.z + given.map(c => c.t).join(''))) continue;
+            if (zhPlain(fam.p.split(' ').pop()) === zhPlain(given[0].p) || ZH_NOT.has(fam.z + given.map(c => c.t).join('')) || given.some(c => fam.z.includes(c.t))) continue;
             const n = zhFinish(fam, given, g, ko);
             const next = n.pieces.find(q => q.role === p.role);
             if (banned.has(next.text.toLowerCase())) continue;
@@ -5941,7 +5958,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.75';
+    const TBD_VERSION = '0.2.76';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">

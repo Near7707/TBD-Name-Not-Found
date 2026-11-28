@@ -3433,6 +3433,9 @@ test('v0.2.75: Chinese names (Archive) — names in use, Hangul sound, pinyin, f
     }
     const base = { target: 'person', method: 'cache', roots: ['chinese'], parts: ['given', 'family'], ckinds: ['common'] };
     const names = new Set([...api.ZH_NAMES].map(n => n.z));
+    // v0.2.76: about 200 names, no repeats, every character known.
+    assert.ok(names.size >= 190 && names.size === api.ZH_NAMES.length, String(names.size));
+    assert.ok([...names].every(z => [...z].every(c => api.ZH_CHARS.has(c))));
     for (let b = 0; b < 10; b++) {
         for (const gender of ['masculine', 'feminine']) {
             const list = api.cacheNames({ ...base, gender }, 20, [], seeded(2030 + b));
@@ -3441,6 +3444,8 @@ test('v0.2.75: Chinese names (Archive) — names in use, Hangul sound, pinyin, f
                 const k = n.kor;
                 assert.ok(k.zh && n.root === 'chinese');
                 assert.ok(names.has(k.givenZ), k.givenZ);
+                // v0.2.76: the family character isn't in the given name (程锦程).
+                assert.ok(![...k.famZ].some(c => k.givenZ.includes(c)), k.hanja);
                 const rec = [...api.ZH_NAMES].find(x => x.z === k.givenZ);
                 assert.ok(rec.g === 'c' || rec.g === (gender === 'masculine' ? 'm' : 'f'));
                 assert.equal(n.name, k.hangul);
