@@ -763,9 +763,10 @@
 .tbd-small-btn[disabled] { opacity: .4; cursor: default; }
 
 /* v0.2.9 "Copy for review" sits before "Roll again"; on a phone the status takes its own line and both buttons go right. */
-#tbd_review { margin-left: auto; }
+/* v0.2.64: "Copy all" and "Roll again" stay together; when they don't fit beside the status, both drop to the next line, right. */
+.tbd-foot-btns { display: flex; gap: 8px; margin-left: auto; flex: none; }
 @media (max-width: 600px) {
-    .tbd-foot .tbd-status:has(~ #tbd_review) { flex: 1 1 100%; }
+    .tbd-foot .tbd-status:has(~ .tbd-foot-btns #tbd_review) { flex: 1 1 100%; }
 }
 
 /* v0.2.41: version line at the bottom of the settings */

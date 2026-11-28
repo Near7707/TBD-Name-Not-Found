@@ -16,7 +16,7 @@
             customVibePh: 'e.g. foggy harbor town', mustContainPh: 'e.g. ren',
             like: 'Like this (optional)', likePh: 'e.g. Elric, Aldous', likeMode: 'Alike in', likeModes: { sound: 'Sound', feel: 'Feel' },
             find: 'Find names', cancel: 'Cancel', again: 'Roll again',
-            reviewCopy: 'Copy for review', reviewTip: 'Copy every name here as text, with its fragments and the choices it was made with, to paste somewhere for a check.', reviewCopied: 'Copied the names for review.',
+            reviewCopy: 'Copy all', reviewTip: 'Copy every name here as text, with its fragments and the choices it was made with.', reviewCopied: 'Copied all the names.',
             copy: 'Copy', close: 'Close',
             copied: 'Copied', copyFail: "Couldn't copy. Select the text and copy it yourself.",
             tabFind: 'Find names', tabFound: 'Found', starAdd: 'Keep in Found', starRemove: 'Take out of Found',
@@ -155,7 +155,7 @@
             customVibePh: '예: 안개 낀 항구 마을', mustContainPh: '예: ren',
             like: '비슷하게 (안 써도 됨)', likePh: '예: Elric, Aldous', likeMode: '어떻게 비슷하게', likeModes: { sound: '소리', feel: '느낌' },
             find: '이름 찾기', cancel: '취소', again: '다시 뽑기',
-            reviewCopy: '검사용 복사', reviewTip: '지금 보이는 이름 전부를 조각·만든 조건과 함께 글로 복사해요. 다른 곳에 붙여넣어 검사할 때 써요.', reviewCopied: '검사용으로 이름을 복사했어요.',
+            reviewCopy: '전부 복사', reviewTip: '지금 보이는 이름 전부를 조각·만든 조건과 함께 글로 복사해요.', reviewCopied: '이름을 전부 복사했어요.',
             copy: '복사', close: '닫기',
             copied: '복사했어요', copyFail: '복사가 안 됐어요. 글자를 직접 골라서 복사해 주세요.',
             tabFind: '이름 찾기', tabFound: 'Found', starAdd: 'Found에 넣기', starRemove: 'Found에서 빼기',
@@ -4694,7 +4694,8 @@
         const hasRaw = status.kind === 'error' && typeof status.raw === 'string';
         const rawBtn = hasRaw ? `<button id="tbd_raw_btn" class="tbd-small-btn" aria-expanded="${rawOpen}">${escapeHtml(rawOpen ? L.hideRaw : L.showRaw)}</button>` : '';
         const rawBox = hasRaw && rawOpen ? `<pre class="tbd-raw">${escapeHtml(status.raw.trim() ? status.raw.slice(0, 20000) : L.rawEmpty)}</pre>` : '';
-        return `<span class="tbd-status tbd-status-${status.kind}">${escapeHtml(status.text)}</span>${rawBtn}${review}${again}${rawBox}`;
+        const btns = review || again ? `<span class="tbd-foot-btns">${review}${again}</span>` : '';
+        return `<span class="tbd-status tbd-status-${status.kind}">${escapeHtml(status.text)}</span>${rawBtn}${btns}${rawBox}`;
     }
 
     function panelClasses(st = settings()) {
@@ -5383,7 +5384,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.63';
+    const TBD_VERSION = '0.2.64';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
