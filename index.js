@@ -1452,26 +1452,26 @@
         '가온=c=the middle=가운데, 중심',
         '한결=c=always the same=한결같은',
         '누리=c=the world=세상',
-        '다솜=c=love (old word)=사랑(옛말)',
-        '나래=c=wings=날개',
+        '다솜=f=love (old word)=사랑(옛말)',
+        '나래=f=wings=날개',
         '보람=c=a worthwhile result=보람',
-        '슬기=c=wisdom=슬기',
-        '새봄=c=new spring=새봄',
+        '슬기=f=wisdom=슬기',
+        '새봄=f=new spring=새봄',
         '한빛=c=great light=큰 빛',
         '가람=c=river (old word)=강(옛말)',
         '솔=c=pine=소나무',
         '별=c=star=별',
-        '아라=c=sea (old word)=바다(옛말)',
-        '단비=c=welcome rain=꼭 필요할 때 오는 비',
+        '아라=f=sea (old word)=바다(옛말)',
+        '단비=f=welcome rain=꼭 필요할 때 오는 비',
         '바다=c=sea=바다',
         '노을=c=evening glow=노을',
         '다온=c=all good things come=좋은 일이 다 오는',
         '라온=c=joyful (old word)=즐거운(옛말)',
         '한울=c=great fence; the universe=큰 울타리, 온 세상',
         '해솔=c=sun and pine=해와 소나무',
-        '늘봄=c=always spring=늘 봄',
-        '여울=c=shallow rapids=여울',
-        '샛별=c=morning star=새벽 별',
+        '늘봄=f=always spring=늘 봄',
+        '여울=f=shallow rapids=여울',
+        '샛별=f=morning star=새벽 별',
         '한솔=c=great pine=큰 소나무',
         '푸름=c=greenness=푸름',
         '푸른=c=blue-green=푸른',
@@ -1479,8 +1479,8 @@
         '아침=c=morning=아침',
         '해든=c=sunlit=해가 드는',
         '해밀=c=clear sky after rain=비 갠 뒤 맑은 하늘',
-        '윤슬=c=sparkling ripples=반짝이는 잔물결',
-        '미리내=c=the Milky Way=은하수',
+        '윤슬=f=sparkling ripples=반짝이는 잔물결',
+        '미리내=f=the Milky Way=은하수',
         '온새미=c=whole, unbroken=가르지 않은 온전한',
         '도담=c=sturdy and healthy=야무지고 탐스러운',
         '나무=c=tree=나무',
@@ -5259,7 +5259,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.61';
+    const TBD_VERSION = '0.2.62';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">

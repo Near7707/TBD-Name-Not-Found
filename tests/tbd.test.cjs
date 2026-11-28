@@ -3147,3 +3147,13 @@ test('v0.2.61: Korean given names from names in use; family name ratio can be pi
     assert.match(api.cacheChipsHtml({ target: 'person', method: 'cache', roots: ['korean'], parts: ['given'] }), /id="tbd_kofam" hidden/);
     assert.match(api.reviewText([{ ...api.cacheNames({ target: 'person', method: 'cache', roots: ['korean'], parts: ['given', 'family'] }, 1, [], seeded(4))[0], form: { target: 'person', method: 'cache', roots: ['korean'], parts: ['given', 'family'], koFamRatio: 'real' } }]), /family names: Like real life/);
 });
+
+test('v0.2.62: native Korean names that sound feminine are not given to men', () => {
+    const { api } = load();
+    const fem = '아라 단비 나래 새봄 다솜 슬기 늘봄 여울 윤슬 샛별 미리내'.split(' ');
+    for (const h of fem) assert.equal(api.KO_PURE.find(p => p.h === h).g, 'f', h);
+    const form = { target: 'person', method: 'cache', roots: ['korean'], koKinds: ['pure'], parts: ['given', 'family'], gender: 'masculine' };
+    for (let b = 0; b < 10; b++) {
+        for (const n of api.cacheNames(form, 20, [], seeded(2030 + b))) assert.ok(!fem.includes(n.kor.pure), n.name);
+    }
+});
