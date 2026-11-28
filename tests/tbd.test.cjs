@@ -3329,6 +3329,11 @@ test('v0.2.71: Three Kingdoms era names (삼국풍) — old family names and end
         }
     }
     assert.ok(three > 0 && three < all * 0.4, `three ${three}/${all}`);
+    // v0.2.72: one list doesn't repeat a Three Kingdoms family name (22 of them, picked evenly).
+    for (let b = 0; b < 5; b++) {
+        const fams20 = api.cacheNames({ ...base, gender: 'any', koEra: 'sam' }, 20, [], seeded(2030 + b)).map(n => n.kor.famH);
+        assert.equal(new Set(fams20).size, 20, fams20.join(' '));
+    }
     for (const w of ['문덕', '유신', '온달', '계백', '보지', '거지', '두부']) assert.ok(api.KO_SAM_NOT.has(w) || api.KO_NOT_NAMES.has(w), w);
     assert.equal(api.samRoman('을지'), 'Eulji');
     // Given name only: the parts and the label stay.

@@ -2842,7 +2842,8 @@
             .replace(/^(ap|ab|ferch) /, '').replace(/(son|dottir)$/, '')
             .replace(/(sk|ck)a$/, '$1i').replace(/(ov|ev|in)a$/, '$1').replace(/(ius|ia)$/, 'i');
         // Korean family names repeat, as they do in life (Kim, Lee, Park).
-        const familiesOf = n => (n.kor ? [] : n.pieces || []).filter(p => (p.role === 'family' || p.role === 'patronymic') && !p.fixed)
+        // v0.2.72: Three Kingdoms family names are picked evenly, so one list doesn't repeat them (today's Korean names may).
+        const familiesOf = n => (n.kor && n.kor.era !== 'sam' ? [] : n.pieces || []).filter(p => (p.role === 'family' || p.role === 'patronymic') && !p.fixed)
             .map(familyKey);
         const epithets = n => (n.pieces || []).filter(p => p.role === 'epithet' && !ORDINAL_TEXTS.has(p.text)).map(p => p.text.toLowerCase());
         for (let i = 0; i < count; i++) {
@@ -5634,7 +5635,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.71';
+    const TBD_VERSION = '0.2.72';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
