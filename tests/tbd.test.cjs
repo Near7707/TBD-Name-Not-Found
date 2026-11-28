@@ -3492,3 +3492,50 @@ test('v0.2.75: Chinese names (Archive) — names in use, Hangul sound, pinyin, f
     assert.match(api.cacheChipsHtml({ ...base, parts: ['given'] }), /id="tbd_zhfam" hidden/);
     assert.match(en.reviewFormLine(base), /Chinese names: family names: Balanced/);
 });
+
+test('v0.2.77: Chinese names carry the Korean reading of their characters', () => {
+    const { api } = load({ lang: 'ko' });
+    const en = load({ lang: 'en' }).api;
+    // every character and family name has a reading
+    for (const c of api.ZH_CHARS.keys()) assert.ok(api.ZH_KO.has(c), c);
+    for (const f of api.ZH_FAMILY) assert.ok(api.ZH_KO.has(f.z), f.z);
+    // initial rule on the first syllable only
+    assert.equal(api.koDueum('리'), '이'); assert.equal(api.koDueum('려'), '여'); assert.equal(api.koDueum('라'), '나');
+    assert.equal(api.koDueum('녕'), '영'); assert.equal(api.koDueum('뢰'), '뇌'); assert.equal(api.koDueum('왕'), '왕');
+    assert.equal(api.zhKoWord([...'子涵']), '자함'); assert.equal(api.zhKoWord([...'梦瑶']), '몽요'); assert.equal(api.zhKoWord([...'琳']), '임');
+    assert.equal(api.zhKoWord([...'晓琳']), '효림');
+    const rnd = seeded(2030);
+    for (let i = 0; i < 40; i++) {
+        const n = api.chineseOne({ parts: ['given', 'family'], gender: 'any' }, rnd);
+        assert.match(n.kor.dok, /^[가-힣]{2,5}$/);
+        const famZ = n.kor.famZ;
+        const fam = api.ZH_KO.get(famZ);
+        assert.equal(n.kor.dok, api.koDueum(fam) + api.zhKoWord(n.kor.chars));
+        assert.equal(api.copyName(n), `${n.name}(${n.kor.dok})`);
+        const html = api.koAltHtml(n);
+        assert.ok(html.includes('tbd-kdok') && html.includes(`data-v="${n.kor.dok}"`));
+        const e = api.foundEntry(n);
+        assert.equal(e.kor.dok, n.kor.dok);
+        assert.equal(api.copyName(e), `${n.name}(${n.kor.dok})`);
+    }
+    const lee = api.chineseOne({ parts: ['given', 'family'], gender: 'f', fixedFamily: '李' }, seeded(7));
+    assert.match(lee.kor.dok, /^이/);
+    const oy = api.chineseOne({ parts: ['given', 'family'], gender: 'm', fixedFamily: '欧阳' }, seeded(7));
+    assert.match(oy.kor.dok, /^구양/);
+    // given only
+    const g = api.chineseOne({ parts: ['given'], gender: 'm' }, seeded(9));
+    assert.equal(g.kor.dok, api.zhKoWord(g.kor.chars));
+    assert.equal(api.copyName(g), `${g.name}(${g.kor.dok})`);
+    // English screen: no reading line, plain copy
+    const ne = en.chineseOne({ parts: ['given', 'family'], gender: 'any' }, seeded(5));
+    assert.ok(!en.koAltHtml(ne).includes('tbd-kdok'));
+    assert.equal(en.copyName(ne), ne.name);
+    // Korean names and other names copy as they are
+    const ko = api.koreanOne({ roots: ['korean'], parts: ['given', 'family'], gender: 'f' }, seeded(3));
+    assert.equal(api.copyName(ko), ko.name);
+    assert.ok(!api.koAltHtml(ko).includes('tbd-kdok'));
+    assert.equal(api.copyName({ name: 'Aldric' }), 'Aldric');
+    // review line
+    api.setResults([{ ...api.chineseOne({ parts: ['given', 'family'], gender: 'm' }, seeded(11)), form: { target: 'person', method: 'cache', roots: ['chinese'] } }]);
+    assert.match(api.reviewText(), /Korean reading [가-힣]+/);
+});
