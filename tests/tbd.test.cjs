@@ -3289,3 +3289,68 @@ test('v0.2.68: more 海 on sea boards, 노영 and 앞마당 skipped, no tripled 
     }
     assert.ok(sea >= 10, `海 ${sea}/${all}`);
 });
+
+test('v0.2.71: Three Kingdoms era names (삼국풍) — old family names and endings, famous names left out, Today unchanged', () => {
+    const { api } = load({ lang: 'ko' });
+    const base = { target: 'person', method: 'cache', roots: ['korean'], ckinds: ['common'], parts: ['given', 'family'] };
+    // Today (or no value) is exactly the names from before.
+    for (const g of ['masculine', 'feminine']) {
+        const a = api.cacheNames({ ...base, gender: g }, 20, [], seeded(2030)).map(n => n.name).join();
+        const b = api.cacheNames({ ...base, gender: g, koEra: 'now' }, 20, [], seeded(2030)).map(n => n.name).join();
+        assert.equal(a, b);
+    }
+    assert.equal(api.koEra({}), 'now');
+    assert.equal(api.koEra({ koEra: 'x' }), 'now');
+    const fams = new Set(api.KO_SAM_FAMILY.map(f => f.h));
+    const syl = new Set(api.KO_SAM_GIVEN.map(c => c.t));
+    let three = 0, all = 0;
+    for (const g of ['masculine', 'feminine']) {
+        for (let b = 0; b < 5; b++) {
+            const list = api.cacheNames({ ...base, gender: g, koEra: 'sam', koKinds: ['hanja', 'pure'] }, 20, [], seeded(2030 + b));
+            assert.equal(list.length, 20);
+            for (const n of list) {
+                all++;
+                const h = n.kor.givenH;
+                if (h.length === 3) three++;
+                assert.equal(n.kor.era, 'sam');
+                assert.ok(fams.has(n.kor.famH), n.name);
+                assert.ok(!n.kor.pure, n.name);
+                assert.ok(n.kor.chars.every(t => syl.has(t)), n.name);
+                assert.ok(h.length === 2 || (h.length === 3 && n.kor.famH.length === 1), n.name);
+                for (let i = 0; i + 2 <= h.length; i++) assert.ok(!api.KO_SAM_NOT.has(h.slice(i, i + 2)), n.name);
+                assert.ok(![...h].some(ch => n.kor.famH.includes(ch)), n.name);
+                // Written whole in Latin letters, as history books do.
+                assert.ok(!n.kor.givenR.includes('-'), n.kor.roman);
+                const gp = n.pieces.find(p => p.role === 'given');
+                assert.equal(gp.branch, 'sam');
+                const lasts = api.KO_SAM_GIVEN.filter(c => c.pos === '2' && c.t === gp.frags[gp.frags.length - 1].t);
+                assert.ok(lasts.some(c => c.g === 'c' || c.g === (g === 'masculine' ? 'm' : 'f')), n.name);
+            }
+        }
+    }
+    assert.ok(three > 0 && three < all * 0.4, `three ${three}/${all}`);
+    for (const w of ['문덕', '유신', '온달', '계백', '보지', '거지', '두부']) assert.ok(api.KO_SAM_NOT.has(w) || api.KO_NOT_NAMES.has(w), w);
+    assert.equal(api.samRoman('을지'), 'Eulji');
+    // Given name only: the parts and the label stay.
+    const one = api.cacheNames({ ...base, parts: ['given'], gender: 'feminine', koEra: 'sam' }, 3, [], seeded(5))[0];
+    assert.ok(!one.pieces && one.frags.length >= 2 && one.branch === 'sam');
+    assert.ok(api.fragsHtml(one).includes('삼국풍'));
+    // Kept family name: either list.
+    const kept = api.cacheNames({ ...base, gender: 'masculine', koEra: 'sam', fixedFamily: '을지' }, 5, [], seeded(3));
+    assert.ok(kept.every(n => n.kor.famH === '을지'));
+    // 🔄 on one part stays in the era.
+    const src = api.cacheNames({ ...base, gender: 'masculine', koEra: 'sam' }, 1, [], seeded(8))[0];
+    const famNext = api.cachePiece(src, 0, { ...base, koEra: 'sam' }, [], seeded(9));
+    assert.ok(famNext && fams.has(famNext._kor.famH) && famNext._kor.era === 'sam');
+    const givenNext = api.cachePiece(src, 1, { ...base, koEra: 'sam' }, [], seeded(9));
+    assert.ok(givenNext && givenNext._kor.chars.every(t => syl.has(t)));
+    // Copy all says so; the chip shows; the family-ratio chips hide in this era.
+    assert.match(api.reviewFormLine({ ...base, koEra: 'sam' }), /Korean names: Era: Three Kingdoms/);
+    const html = api.cacheChipsHtml({ ...base, koEra: 'sam', koKinds: ['hanja', 'pure'] });
+    assert.ok(html.includes('data-chip="koera"'));
+    assert.match(html, /id="tbd_kofam" hidden/);
+    assert.match(html, /id="tbd_koera_pure">/);
+    const now = api.cacheChipsHtml({ ...base });
+    assert.match(now, /id="tbd_koera_tip" hidden/);
+    assert.doesNotMatch(now, /id="tbd_kofam" hidden/);
+});
