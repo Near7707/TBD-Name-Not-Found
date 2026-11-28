@@ -1581,14 +1581,23 @@
         '島=도=island=섬=sea=3', '海=해=sea=바다=sea=1', '灣=만=bay=물굽이=sea=1', '浦=포=inlet=포구=sea/transit/town=2', '串=곶=cape=곶=sea=1', '臺=대=cliff terrace=높은 터=sea/park=1',
         '里=리=village=마을=town=3=admin', '洞=동=neighbourhood=동네=town=2=admin', '村=촌=hamlet=마을=town=1', '邑=읍=town=고을=town/city=1=admin', '谷=곡=valley=골짜기=town/forest=1', '坪=평=plain=들=town/park=1',
         '州=주=province=고을=city/region=3', '城=성=walled town=성=city/fort=2', '原=원=plain=벌판=city/region=1', '國=국=country=나라=region=1',
-        '路=로=road=길=street=2', '街=가=street=거리=street=1',
+        // v0.2.65: street names as road-name addresses today (중앙로, 평화대로, 매화길), written Jungang-ro.
+        '路=로=road=길=street=3=road', '大路=대로=boulevard=큰길=street=1=road', '길=길=street=길=street=2=road',
         '寺=사=temple=절=building=2', '館=관=hall=집=building=1', '堂=당=hall=집=building=1', '閣=각=pavilion=누각=building=1', '樓=루=tower=다락집=building=1', '亭=정=pavilion=정자=building/park=1', '宮=궁=palace=궁궐=building=1',
         '驛=역=station=역=transit=2', '港=항=port=항구=transit=2', '津=진=ferry=나루=transit=1',
         '園=원=garden=동산=park=2',
         '林=림=forest=숲=forest=2',
         '鎭=진=garrison=진영=fort=1', '堡=보=fort=작은 성=fort=1', '營=영=camp=군영=fort=1',
         '寺址=사지=temple site=절터=ruins=2', '城址=성지=fortress site=성터=ruins=1',
-    ].map(x => { const [t, rd, en, ko, kinds, w, admin] = x.split('='); return { t, rd, en, ko, kinds: kinds.split('/'), w: Number(w), ...(admin ? { admin: true } : {}) }; });
+        // v0.2.65: abandoned places, so ruins aren't only heritage sites.
+        '廢村=폐촌=abandoned village=버려진 마을=ruins=1', '廢城=폐성=abandoned fortress=버려진 성=ruins=1', '廢鑛=폐광=abandoned mine=버려진 광산=ruins=1',
+    ].map(x => { const [t, rd, en, ko, kinds, w, flag] = x.split('='); return { t, rd, en, ko, kinds: kinds.split('/'), w: Number(w), ...(flag === 'admin' ? { admin: true } : {}), ...(flag === 'road' ? { road: true } : {}) }; });
+    // v0.2.65: two-syllable words common in today's road names; on a street board about half the names use one.
+    const KO_STREET_WORD = [
+        '中央=중앙=center=가운데', '平和=평화=peace=평화', '文化=문화=culture=문화', '繁榮=번영=prosperity=번영', '希望=희망=hope=희망',
+        '市民=시민=citizens=시민', '驛前=역전=station front=역 앞', '公園=공원=park=공원', '市場=시장=market=시장', '江邊=강변=riverside=강가',
+        '海岸=해안=coast=바닷가', '大學=대학=university=대학', '幸福=행복=happiness=행복', '未來=미래=future=미래',
+    ].map(x => { const [t, rd, en, ko] = x.split('='); return { t, rd, en, ko, word: true }; });
     // Stems and names that are everyday words (전산 computing, 소주 soju, 남매 siblings…), filled from a full listing.
     const KO_PLACE_NOT = new Set([
         '하림 청원 청국 청하 청사 청일 백화 백수 백주 백성 백일 백전 백원 백로 금월 금화 금수 금주 금성 금일 금전 은화 은전 은사 황송 황천 황국 황하 황사 벽화 남매',
@@ -1662,14 +1671,17 @@
         for (let i = 0; i < 40; i++) {
             const end = pickBy(ends, e => e.w, rnd);
             const nat = pick(KO_PLACE_NAT, rnd);
-            const mod = rnd() < 0.75 ? pick(KO_PLACE_MOD, rnd) : null;
-            const stem = mod ? [mod, nat] : [{ ...nat, rd: KO_DUEUM[nat.rd] || nat.rd }];
+            // One syllable before a road or 廢 ending reads as a word (양로, 노폐), so those always get two.
+            const mod = rnd() < 0.75 || end.road || end.rd[0] === '폐' ? pick(KO_PLACE_MOD, rnd) : null;
+            const word = end.road && normalizeKind('place', form.kind) === 'street' && rnd() < 0.5 ? pick(KO_STREET_WORD, rnd) : null;
+            const stem = word ? [word] : mod ? [mod, nat] : [{ ...nat, rd: KO_DUEUM[nat.rd] || nat.rd }];
             const stemH = stem.map(c => c.rd).join('');
             const hangul = stemH + end.rd;
             const sounds = [...stem.map(c => c.rd), end.rd[0]];
             if (new Set(sounds).size < sounds.length) continue;
             const hanja = stem.map(c => c.t).join('') + end.t;
-            const roman = koRomanPlace(hangul, end.admin ? stem.length - 1 : -1);
+            // 리/동/읍 and road endings (로, 대로, 길) go after a hyphen with no sound change across it.
+            const roman = koRomanPlace(hangul, end.admin || end.road ? stemH.length - 1 : -1);
             last = {
                 name: ko ? hangul : roman,
                 kor: { hangul, hanja, roman, givenH: hangul, stem: stemH, place: true },
@@ -1678,6 +1690,8 @@
             };
             // Every two syllables in a row, except inside a two-syllable ending (사지 is "limbs" alone).
             const inEnd = hangul.length - end.rd.length;
+            // A road-name word (평화, 대학) is a word on purpose, and so is word + 로.
+            if (word) { if (KO_PLACE_NOT.has(hangul)) continue; return last; }
             if (KO_PLACE_NOT.has(hangul) || [...hangul].some((_, k) => k < hangul.length - 1 && k < Math.max(inEnd, 1) && KO_PLACE_NOT.has(hangul.slice(k, k + 2)))) continue;
             return last;
         }
@@ -5384,7 +5398,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.64';
+    const TBD_VERSION = '0.2.65';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">

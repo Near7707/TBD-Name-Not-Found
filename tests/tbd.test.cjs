@@ -3196,3 +3196,28 @@ test('v0.2.63: Korean places from hanja, ending by kind, Latin letters with soun
     const both = api.cacheNames({ target: 'place', method: 'cache', roots: ['korean', 'latin'], kind: 'town' }, 20, [], seeded(4));
     assert.ok(both.some(n => n.kor) && both.some(n => !n.kor));
 });
+
+test('v0.2.65: Korean streets as road names today (-ro, -daero, -gil), ruins with abandoned places', () => {
+    const { api } = load({ lang: 'ko' });
+    assert.equal(api.koRomanPlace('만송로', 1), 'Mansong-ro');
+    assert.equal(api.koRomanPlace('평화대로', 1), 'Pyeonghwa-daero');
+    assert.equal(api.koRomanPlace('운로', 0), 'Un-ro');
+    assert.ok(!api.KO_PLACE_END.some(e => e.t === '街'));
+    let words = 0, all = 0;
+    for (let b = 0; b < 5; b++) {
+        const list = api.cacheNames({ target: 'place', method: 'cache', roots: ['korean'], kind: 'street' }, 20, [], seeded(2030 + b));
+        assert.equal(list.length, 20);
+        for (const n of list) {
+            all++;
+            assert.ok(/^(로|대로|길)$/.test(n.frags[n.frags.length - 1].rd), n.name);
+            assert.ok(/-(ro|daero|gil)$/.test(n.kor.roman), n.kor.roman);
+            assert.ok(n.kor.stem.length >= 2, n.name); // no 양로, 일길
+            assert.equal(n.frags.map(f => f.t).join(''), n.kor.hanja);
+            if (n.frags.length === 2) words++;
+        }
+    }
+    assert.ok(words > 20 && words < 80, String(words));
+    const ruins = api.cacheNames({ target: 'place', method: 'cache', roots: ['korean'], kind: 'ruins' }, 20, [], seeded(7));
+    assert.ok(ruins.some(n => /폐(촌|성|광)$/.test(n.name)) && ruins.some(n => /(사지|성지)$/.test(n.name)));
+    assert.ok(ruins.filter(n => /폐/.test(n.name)).every(n => n.kor.stem.length === 2), 'no 노폐성');
+});
