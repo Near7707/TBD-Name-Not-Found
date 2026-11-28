@@ -3504,6 +3504,7 @@ test('v0.2.77: Chinese names carry the Korean reading of their characters', () =
     assert.equal(api.koDueum('녕'), '영'); assert.equal(api.koDueum('뢰'), '뇌'); assert.equal(api.koDueum('왕'), '왕');
     assert.equal(api.zhKoWord([...'子涵']), '자함'); assert.equal(api.zhKoWord([...'梦瑶']), '몽요'); assert.equal(api.zhKoWord([...'琳']), '임');
     assert.equal(api.zhKoWord([...'晓琳']), '효림');
+    assert.equal(api.ZH_KO.get('叶'), '엽');
     const rnd = seeded(2030);
     for (let i = 0; i < 40; i++) {
         const n = api.chineseOne({ parts: ['given', 'family'], gender: 'any' }, rnd);
