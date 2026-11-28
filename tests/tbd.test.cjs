@@ -2994,10 +2994,11 @@ test('v0.2.58: Korean names in the Archive', () => {
                 assert.equal(k.hanja.length, k.hangul.length);
                 assert.equal(k.roman, `${k.famR} ${api.koRoman(k.givenH)}`);
                 const [a, b] = [...k.givenZ].map(t => byT.get(t));
-                assert.ok(a && b && a.pos !== '2' && b.pos !== '1', k.hanja);
+                // v0.2.61: the given name comes from the list of names in use; each hanja has its sound.
+                const item = api.KO_NAMES.find(x => x.h === k.givenH);
                 const other = g === 'masculine' ? 'f' : 'm';
-                assert.ok(a.g !== other && b.g !== other, `${k.hangul} ${g}`);
-                assert.ok(a.rd !== b.rd && a.ko !== b.ko && k.famH.slice(-1) !== a.rd);
+                assert.ok(item && item.g !== other, `${k.hangul} ${g}`);
+                assert.ok(a && b && a.rd + b.rd === k.givenH && k.famH.slice(-1) !== a.rd, k.hanja);
                 assert.ok(!api.KO_NOT_NAMES.has(k.givenH), k.givenH);
                 assert.equal(n.pieces[0].role, 'family');
                 assert.equal(n.pieces[1].text, k.givenH);
@@ -3047,7 +3048,7 @@ test('v0.2.59: more Korean family names and hanja; rare family names are marked'
     const seen = new Map();
     let marked = null;
     for (let b = 0; b < 60; b++) {
-        for (const n of api.cacheNames({ target: 'person', method: 'cache', roots: ['korean'], parts: ['given', 'family'] }, 20, [], seeded(500 + b))) {
+        for (const n of api.cacheNames({ target: 'person', method: 'cache', roots: ['korean'], parts: ['given', 'family'], koFamRatio: 'even' }, 20, [], seeded(500 + b))) {
             seen.set(n.kor.famH, (seen.get(n.kor.famH) || 0) + 1);
             if (n.kor.rare && !marked) marked = n;
             const f = api.KO_FAMILY.find(x => x.z === n.kor.famZ);
@@ -3112,4 +3113,37 @@ test('v0.2.60: native Korean given names, chosen with their own chips', () => {
     assert.match(api.cacheChipsHtml({ ...base, roots: ['latin'] }), /id="tbd_kokinds" hidden/);
     assert.equal(api.cacheNeed({ ...base, koKinds: [] }), 'koKinds');
     assert.equal(api.cacheNeed({ ...base, roots: ['latin'], koKinds: [] }), '');
+});
+
+test('v0.2.61: Korean given names from names in use; family name ratio can be picked', () => {
+    const { api } = load({ lang: 'ko' });
+    assert.ok(api.KO_NAMES.length >= 150);
+    assert.equal(new Set(api.KO_NAMES.map(n => n.h)).size, api.KO_NAMES.length);
+    // Every sound in the list has a hanja, and no name is an everyday word.
+    for (const n of api.KO_NAMES) {
+        assert.ok(/^[가-힣]{2}$/.test(n.h) && ['m', 'f', 'c'].includes(n.g), n.h);
+        assert.ok([...n.h].every(c => api.KO_GIVEN.some(x => x.rd === c)), n.h);
+        assert.ok(!api.KO_NOT_NAMES.has(n.h), n.h);
+    }
+    assert.ok(!api.KO_NAMES.some(n => ['예우', '주수', '온람', '효순'].includes(n.h)));
+    assert.equal(api.koFamRatio({}), 'mid');
+    // Common family names (top 10) and rare ones under each ratio.
+    const top = new Set(['김', '이', '박', '최', '정', '강', '조', '윤', '장', '임']);
+    const share = ratio => {
+        let t = 0, r = 0, all = 0;
+        for (let b = 0; b < 20; b++) {
+            for (const n of api.cacheNames({ target: 'person', method: 'cache', roots: ['korean'], parts: ['given', 'family'], koFamRatio: ratio }, 20, [], seeded(900 + b))) {
+                all++; if (top.has(n.kor.famH)) t++; if (n.kor.rare) r++;
+            }
+        }
+        return [t / all, r / all];
+    };
+    const [rt, rr] = share('real'), [mt, mr] = share('mid'), [et, er] = share('even');
+    assert.ok(rt > 0.45 && rr < 0.02, `real ${rt} ${rr}`);
+    assert.ok(mt > 0.2 && mt < 0.5 && mr < 0.1, `mid ${mt} ${mr}`);
+    assert.ok(et < 0.2 && er > 0.15, `even ${et} ${er}`);
+    // 🔄 on the family name keeps the ratio; the chips show with the family part only.
+    assert.match(api.cacheChipsHtml({ target: 'person', method: 'cache', roots: ['korean'], parts: ['given', 'family'] }), /id="tbd_kofam">/);
+    assert.match(api.cacheChipsHtml({ target: 'person', method: 'cache', roots: ['korean'], parts: ['given'] }), /id="tbd_kofam" hidden/);
+    assert.match(api.reviewText([{ ...api.cacheNames({ target: 'person', method: 'cache', roots: ['korean'], parts: ['given', 'family'] }, 1, [], seeded(4))[0], form: { target: 'person', method: 'cache', roots: ['korean'], parts: ['given', 'family'], koFamRatio: 'real' } }]), /family names: Like real life/);
 });
