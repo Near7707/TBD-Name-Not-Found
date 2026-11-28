@@ -3256,6 +3256,8 @@ test('v0.2.66: native Korean place names (밤골, 솔내), chip kept apart from 
     for (const kind of api.KO_PURE_NOT_KINDS) assert.ok(api.cacheNames({ ...base, kind, koPlaceKinds: ['pure'] }, 10, [], seeded(9)).every(n => n.kor.hanja), kind);
     const both = api.cacheNames({ ...base, kind: 'town', koPlaceKinds: ['hanja', 'pure'] }, 20, [], seeded(4));
     assert.ok(both.some(n => n.kor.native) && both.some(n => n.kor.hanja));
+    // v0.2.67: street boards skip plain words (물길, 큰길, 뒷골목).
+    for (let b = 0; b < 5; b++) assert.ok(api.cacheNames({ ...base, kind: 'street', koPlaceKinds: ['pure'] }, 20, [], seeded(40 + b)).every(n => !['물길', '꽃길', '새길', '큰길', '돌길', '앞길', '뒷길', '한길', '뒷골목'].includes(n.name)));
     const one = api.cacheNames({ ...base, kind: 'water', koPlaceKinds: ['pure'] }, 1, [], seeded(3))[0];
     assert.ok(api.fragsHtml(one).includes('순우리말'));
     assert.ok(api.reviewText([{ ...one, form: { ...base, koPlaceKinds: ['pure'] } }]).includes('native Korean'));

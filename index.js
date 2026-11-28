@@ -1727,7 +1727,9 @@
     // Front + ending that make an everyday word or read badly (안개 fog, 해골 skull, 샘내 jealousy…), from a full listing.
     const KO_PURE_PLACE_NOT = new Set(('새마을 새들 새옛터 밤길 밤말 감내 감개 감실 솔개 돌개 돌들 샘내 배터 배골 배들 배개 참개 참말 참여 참내 큰개 '
         + '잔재 잔여 잔말 윗목 아랫목 안개 안내 안실 안목 한말 한마당 한개 한목 버들들 해골 해내 해실 해못 별말 별개 별들 별실 '
-        + '물개 물들 물말 꽃말 꽃들 매실 매개 매여 갈길 곰들 앞말 뒷말 뒷목 뒷골').split(' '));
+        + '물개 물들 물말 꽃말 꽃들 매실 매개 매여 갈길 곰들 앞말 뒷말 뒷목 뒷골'
+        // v0.2.67: plain words rather than street names.
+        + ' 물길 꽃길 새길 큰길 돌길 앞길 뒷길 한길 뒷골목').split(' '));
     // ㄴ added before 여/옛… after a closed syllable, as said and as written in Latin letters (학여울 Hangnyeoul).
     function koNInsert(front, end) {
         const a = koParts(front.slice(-1)), b = koParts(end[0]);
@@ -5481,7 +5483,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.66';
+    const TBD_VERSION = '0.2.67';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
