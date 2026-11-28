@@ -91,4 +91,4 @@ node --test tests/*.cjs
 
 ## 라이선스
 
-[AGPL-3.0](LICENSE)
+[MIT](LICENSE)
