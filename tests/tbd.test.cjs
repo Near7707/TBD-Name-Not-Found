@@ -3065,3 +3065,51 @@ test('v0.2.59: more Korean family names and hanja; rare family names are marked'
     assert.match(dk.kor.roman, /^Jegal [A-Z][a-z]+-[a-z]+$/);
     assert.equal(dk.kor.hangul.length, 4);
 });
+
+test('v0.2.60: native Korean given names, chosen with their own chips', () => {
+    const { api } = load({ lang: 'ko' });
+    assert.ok(api.KO_PURE.length >= 70);
+    assert.equal(new Set(api.KO_PURE.map(p => p.h)).size, api.KO_PURE.length);
+    assert.ok(api.KO_PURE.every(p => /^[가-힣]{1,3}$/.test(p.h) && ['m', 'f', 'c'].includes(p.g) && p.en && p.ko));
+    const base = { target: 'person', method: 'cache', roots: ['korean'], parts: ['given', 'family'] };
+    // Hanja only is still the default and makes the same names as before.
+    assert.deepEqual([...api.pickedKoKinds({})], ['hanja']);
+    const a = api.cacheNames(base, 20, [], seeded(11)).map(n => n.name);
+    const b = api.cacheNames({ ...base, koKinds: ['hanja'] }, 20, [], seeded(11)).map(n => n.name);
+    assert.deepEqual([...a], [...b]);
+    assert.ok(api.cacheNames(base, 20, [], seeded(11)).every(n => !n.kor.pure && n.kor.hanja));
+    // Native only: Hangul and Latin letters, no hanja, the right gender, no clash with the family name.
+    for (const g of ['masculine', 'feminine']) {
+        for (let k = 0; k < 10; k++) {
+            for (const n of api.cacheNames({ ...base, koKinds: ['pure'], gender: g }, 20, [], seeded(300 + k))) {
+                const p = api.KO_PURE.find(x => x.h === n.kor.pure);
+                assert.ok(p, n.name);
+                assert.ok(p.g === 'c' || p.g === g[0], n.name);
+                assert.equal(n.kor.hanja, undefined);
+                assert.equal(n.kor.hangul, n.kor.famH + p.h);
+                assert.notEqual(n.kor.famH.slice(-1), p.h[0]);
+                assert.ok(!['소나무', '피바다'].includes(n.kor.hangul));
+                assert.equal(n.pieces[1].branch, 'pure');
+            }
+        }
+    }
+    // Both on: about half and half.
+    let pure = 0;
+    for (let k = 0; k < 10; k++) pure += api.cacheNames({ ...base, koKinds: ['hanja', 'pure'] }, 20, [], seeded(700 + k)).filter(n => n.kor.pure).length;
+    assert.ok(pure > 60 && pure < 140, String(pure));
+    // 🔄 on the given name keeps it native; the alt line, Found and review work without hanja.
+    const n = api.cacheNames({ ...base, koKinds: ['pure'] }, 1, [], seeded(5))[0];
+    const next = api.cachePiece(n, 1, { ...base, koKinds: ['pure'] }, [], seeded(6));
+    assert.ok(next._kor.pure && next._kor.pure !== n.kor.pure);
+    assert.match(api.koAltHtml(n), new RegExp(n.kor.roman));
+    assert.equal(api.foundEntry({ ...n, target: 'person' }).kor.roman, n.kor.roman);
+    const rv = api.reviewText([{ ...n, form: { ...base, koKinds: ['pure'] } }]);
+    assert.match(rv, /Korean names: Native Korean names/);
+    assert.match(rv, /native Korean/);
+    assert.ok(rv.includes(`${n.kor.hangul} · ${n.kor.roman}`));
+    // The chips show only with Korean on; all off asks for one.
+    assert.match(api.cacheChipsHtml({ ...base, koKinds: ['hanja'] }), /id="tbd_kokinds">/);
+    assert.match(api.cacheChipsHtml({ ...base, roots: ['latin'] }), /id="tbd_kokinds" hidden/);
+    assert.equal(api.cacheNeed({ ...base, koKinds: [] }), 'koKinds');
+    assert.equal(api.cacheNeed({ ...base, roots: ['latin'], koKinds: [] }), '');
+});
