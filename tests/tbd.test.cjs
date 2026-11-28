@@ -3020,8 +3020,8 @@ test('v0.2.58: Korean names in the Archive', () => {
     assert.equal(api.koMergeOff(mix), true);
     const both = api.cacheNames(mix, 10, [], seeded(2));
     assert.ok(both.some(n => n.kor) && both.some(n => !n.kor && !n.mix));
-    assert.equal(api.cacheNeed({ target: 'place', method: 'cache', roots: ['korean'] }), 'koreanPlace');
-    assert.ok(api.cacheNames({ target: 'place', method: 'cache', roots: ['korean', 'norse'], kind: 'any' }, 10, [], seeded(2)).every(n => !n.kor && n.root === 'norse'));
+    // v0.2.63: Korean places exist now, so Korean alone is enough for a place.
+    assert.equal(api.cacheNeed({ target: 'place', method: 'cache', roots: ['korean'] }), '');
     // One part swapped: a new family name keeps the given name, and the three spellings follow.
     const src = api.cacheNames({ target: 'person', method: 'cache', roots: ['korean'], parts: ['given', 'family'] }, 1, [], seeded(8))[0];
     const next = api.cachePiece(src, 0, src.form || {}, [], seeded(9));
@@ -3156,4 +3156,43 @@ test('v0.2.62: native Korean names that sound feminine are not given to men', ()
     for (let b = 0; b < 10; b++) {
         for (const n of api.cacheNames(form, 20, [], seeded(2030 + b))) assert.ok(!fem.includes(n.kor.pure), n.name);
     }
+});
+
+test('v0.2.63: Korean places from hanja, ending by kind, Latin letters with sound changes', () => {
+    const { api } = load({ lang: 'ko' });
+    // Romanization as on road signs: sound changes inside, none across the hyphen before 리/동/읍.
+    assert.equal(api.koRomanPlace('한라산'), 'Hallasan');
+    assert.equal(api.koRomanPlace('백운산'), 'Baegunsan');
+    assert.equal(api.koRomanPlace('백룡원'), 'Baengnyongwon');
+    assert.equal(api.koRomanPlace('삼운로'), 'Samullo');
+    assert.equal(api.koRomanPlace('월곶'), 'Wolgot');
+    assert.equal(api.koRomanPlace('북송리', 1), 'Buksong-ri');
+    assert.equal(api.koRomanPlace('수읍', 0), 'Su-eup');
+    assert.equal(api.koRomanPlace('은석리', 1), 'Eunseok-ri');
+    const ends = kind => new Set(api.KO_PLACE_END.filter(e => e.kinds.includes(kind)).map(e => e.t));
+    for (const kind of ['mountain', 'water', 'sea', 'town', 'building', 'fort', 'ruins']) {
+        for (let b = 0; b < 5; b++) {
+            const list = api.cacheNames({ target: 'place', method: 'cache', roots: ['korean'], kind }, 20, [], seeded(2030 + b));
+            assert.equal(list.length, 20, kind);
+            for (const n of list) {
+                assert.ok(n.kor && n.kor.place && n.root === 'korean', n.name);
+                assert.equal(n.name, n.kor.hangul);
+                assert.ok(/^[가-힣]{2,5}$/.test(n.kor.hangul) && /^[A-Z][a-z-]+$/.test(n.kor.roman), n.kor.roman);
+                assert.ok(ends(kind).has(n.frags[n.frags.length - 1].t), `${kind}: ${n.name}`);
+                assert.equal(n.frags.map(f => f.t).join(''), n.kor.hanja);
+                assert.notEqual(Math.floor((n.kor.hangul.charCodeAt(0) - 0xAC00) / 588), 5, n.name); // never starts with ㄹ
+                const H = n.kor.hangul, inEnd = H.length - n.frags[n.frags.length - 1].rd.length;
+                for (let k = 0; k < H.length - 1 && k < Math.max(inEnd, 1); k++) assert.ok(!api.KO_PLACE_NOT.has(H.slice(k, k + 2)), n.name);
+            }
+            assert.equal(new Set(list.map(n => n.name)).size, 20);
+        }
+    }
+    // English screen: the Latin letters, and 리/동/읍 after a hyphen.
+    const en = load({ lang: 'en' }).api;
+    const town = en.cacheNames({ target: 'place', method: 'cache', roots: ['korean'], kind: 'town' }, 20, [], seeded(5));
+    assert.ok(town.every(n => n.name === n.kor.roman));
+    assert.ok(town.some(n => /-(ri|dong|eup)$/.test(n.name)));
+    // Korean with another root (Split): both kinds of place in one list.
+    const both = api.cacheNames({ target: 'place', method: 'cache', roots: ['korean', 'latin'], kind: 'town' }, 20, [], seeded(4));
+    assert.ok(both.some(n => n.kor) && both.some(n => !n.kor));
 });

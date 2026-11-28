@@ -117,7 +117,7 @@
             cacheEmpty: 'No new names left in the archive for these choices. Try other roots or conditions.',
             needPick: { roots: 'Pick at least one root.', kinds: 'Pick at least one kind of name.', koreanPlace: 'Korean has no place names yet. Pick another root too.', koKinds: 'Pick at least one kind of Korean name.' },
             koRare: 'rare family name', koRareTip: 'Fewer than 10,000 people have this family name (2015 Korean census).',
-            koNote: { mix: 'Using Split for now: Korean names can\'t be blended with another root.', place: 'Korean has no place names yet; the other roots make the places.', kind: 'The kinds of name above are for the other roots. Korean names are family + given only; middle names and special names aren\'t added.' }, koKindLabel: 'Korean names', koKind: { hanja: 'Hanja names', pure: 'Native Korean names' }, koKindTip: 'Both on: mixed.', koFamLabel: 'Family names', koFam: { real: 'Like real life', mid: 'Balanced', even: 'Even' }, koFamTip: { real: 'Like real life: mostly Kim, Lee, Park; rare family names hardly ever.', mid: 'Balanced: common family names like Kim, Lee, Park about one in three; rare ones now and then.', even: 'Even: all 115 family names equally; rare ones come up often.' }, needErr: m => `400 — ${m}`,
+            koNote: { mix: 'Using Split for now: Korean names can\'t be blended with another root.', place: 'Korean places are hanja names for now (native Korean place names come later).', kind: 'The kinds of name above are for the other roots. Korean names are family + given only; middle names and special names aren\'t added.' }, koKindLabel: 'Korean names', koKind: { hanja: 'Hanja names', pure: 'Native Korean names' }, koKindTip: 'Both on: mixed.', koFamLabel: 'Family names', koFam: { real: 'Like real life', mid: 'Balanced', even: 'Even' }, koFamTip: { real: 'Like real life: mostly Kim, Lee, Park; rare family names hardly ever.', mid: 'Balanced: common family names like Kim, Lee, Park about one in three; rare ones now and then.', even: 'Even: all 115 family names equally; rare ones come up often.' }, needErr: m => `400 — ${m}`,
             polishTag: 'AI polished', polishTip: 'Built from name fragments, then the AI smoothed the sound a little. The meanings are from the archive, not the AI.',
             keptTip: 'Built from name fragments. The AI read it and left the spelling as it was; the reading and note are from the AI.',
             polishWas: 'was', polishing: 'Polishing…',
@@ -256,7 +256,7 @@
             cacheEmpty: '이 조건으론 아카이브에서 새 이름을 더 못 찾았어요. 뿌리나 조건을 바꿔 보세요.',
             needPick: { roots: '뿌리를 하나 이상 골라 주세요.', kinds: '이름 종류를 하나 이상 골라 주세요.', koreanPlace: '한국 지명은 아직 없어요. 다른 뿌리도 골라 주세요.', koKinds: '한국 이름 종류를 하나 이상 골라 주세요.' },
             koRare: '희귀 성', koRareTip: '이 성을 가진 사람이 1만 명이 안 돼요(2015년 인구주택총조사).',
-            koNote: { mix: '지금은 Split로 뽑아요: 한국 이름은 다른 뿌리와 섞을 수 없어요.', place: '한국 지명은 아직 없어요. 장소는 다른 뿌리로 만들어요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 한국 이름은 성 + 이름으로만 만들고, 미들네임·특수한 이름은 안 붙어요.' }, koKindLabel: '한국 이름', koKind: { hanja: '한자 이름', pure: '순우리말 이름' }, koKindTip: '둘 다 켜면 섞어서 뽑아요.', koFamLabel: '성 비율', koFam: { real: '실제처럼', mid: '적당히', even: '골고루' }, koFamTip: { real: '실제처럼: 김·이·박이 대부분이고, 희귀 성은 거의 안 나와요.', mid: '적당히: 김·이·박 같은 흔한 성이 셋에 하나쯤, 희귀 성은 가끔.', even: '골고루: 115개 성을 모두 같은 비율로 뽑아요. 희귀 성도 자주 나와요.' }, needErr: m => `400 — ${m}`,
+            koNote: { mix: '지금은 Split로 뽑아요: 한국 이름은 다른 뿌리와 섞을 수 없어요.', place: '한국 지명은 지금은 한자 지명만 있어요. 순우리말 지명은 다음에 넣어요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 한국 이름은 성 + 이름으로만 만들고, 미들네임·특수한 이름은 안 붙어요.' }, koKindLabel: '한국 이름', koKind: { hanja: '한자 이름', pure: '순우리말 이름' }, koKindTip: '둘 다 켜면 섞어서 뽑아요.', koFamLabel: '성 비율', koFam: { real: '실제처럼', mid: '적당히', even: '골고루' }, koFamTip: { real: '실제처럼: 김·이·박이 대부분이고, 희귀 성은 거의 안 나와요.', mid: '적당히: 김·이·박 같은 흔한 성이 셋에 하나쯤, 희귀 성은 가끔.', even: '골고루: 115개 성을 모두 같은 비율로 뽑아요. 희귀 성도 자주 나와요.' }, needErr: m => `400 — ${m}`,
             polishTag: 'AI 다듬음', polishTip: '이름 조각으로 만든 뒤 AI가 소리를 살짝 다듬었어요. 뜻은 AI가 아니라 아카이브 자료예요.',
             keptTip: '이름 조각으로 만든 이름이에요. AI가 보고 철자는 그대로 뒀어요. 읽는 법과 설명은 AI가 썼어요.',
             polishWas: '원래', polishing: '다듬는 중…',
@@ -1557,6 +1557,132 @@
         pieces.push({ role: 'given', text: ko ? givenH : givenR, frags: [{ t: p.h, en: p.en, ko: p.ko }], branch: 'pure' });
         return { name: ko ? kor.hangul : kor.roman, kor, pieces, root: 'korean', cache: true, kind: 'common', gender: g };
     }
+    // ---------- v0.2.63: Korean places (hanja): [describing syllable] + [thing in nature] + [ending] ----------
+    // 白 + 雲 + 山 → 백운산. "hanja=sound=English=Korean". The ending says what kind of place it is.
+    const KO_PLACE_MOD = [
+        '靑=청=blue=푸른', '白=백=white=흰', '金=금=gold=금', '銀=은=silver=은', '黃=황=yellow=누런', '碧=벽=jade-green=푸른 옥빛',
+        '南=남=south=남녘', '北=북=north=북녘', '東=동=east=동녘', '西=서=west=서녘', '上=상=upper=위', '下=하=lower=아래', '中=중=middle=가운데',
+        '大=대=great=큰', '小=소=small=작은', '新=신=new=새', '古=고=old=옛', '長=장=long=긴', '安=안=peaceful=편안한', '平=평=level=평평한',
+        '永=영=lasting=오랜', '光=광=bright=빛나는', '華=화=splendid=빛나는', '明=명=clear=밝은', '玉=옥=jade=옥', '仙=선=immortal=신선',
+        '雙=쌍=twin=쌍', '三=삼=three=셋', '五=오=five=다섯', '九=구=nine=아홉', '千=천=thousand=천', '萬=만=ten thousand=만',
+    ].map(x => { const [t, rd, en, ko] = x.split('='); return { t, rd, en, ko }; });
+    const KO_PLACE_NAT = [
+        '雲=운=cloud=구름', '松=송=pine=소나무', '石=석=stone=돌', '月=월=moon=달', '巖=암=rock=바위', '鶴=학=crane=학', '龍=룡=dragon=용',
+        '鳳=봉=phoenix=봉황', '梅=매=plum blossom=매화', '竹=죽=bamboo=대나무', '花=화=flower=꽃', '水=수=water=물', '泉=천=spring=샘',
+        '陽=양=sunlight=볕', '珠=주=pearl=구슬', '星=성=star=별', '日=일=sun=해', '風=풍=wind=바람', '田=전=field=밭', '源=원=source=근원',
+        '蓮=련=lotus=연꽃', '鹿=록=deer=사슴', '桃=도=peach=복숭아', '柳=류=willow=버들', '菊=국=chrysanthemum=국화', '霞=하=mist=노을',
+        '波=파=wave=물결', '沙=사=sand=모래', '露=로=dew=이슬', '溪=계=brook=시내',
+    ].map(x => { const [t, rd, en, ko] = x.split('='); return { t, rd, en, ko }; });
+    // Endings: "hanja=sound=English=Korean=place kinds=weight[=admin]". An admin unit (里, 洞, 邑) gets a
+    // hyphen in Latin letters (Bukson-ri), as on road signs.
+    const KO_PLACE_END = [
+        '山=산=mountain=산=mountain=4', '峰=봉=peak=봉우리=mountain=1', '嶺=령=mountain pass=고개=mountain=1', '岳=악=crag=큰 산=mountain=1',
+        '江=강=river=강=water=3', '川=천=stream=내=water=2', '湖=호=lake=호수=water=2', '池=지=pond=못=water=1', '溪=계=brook=시내=water/forest=1', '淵=연=deep pool=소=water=1',
+        '島=도=island=섬=sea=3', '海=해=sea=바다=sea=1', '灣=만=bay=물굽이=sea=1', '浦=포=inlet=포구=sea/transit/town=2', '串=곶=cape=곶=sea=1', '臺=대=cliff terrace=높은 터=sea/park=1',
+        '里=리=village=마을=town=3=admin', '洞=동=neighbourhood=동네=town=2=admin', '村=촌=hamlet=마을=town=1', '邑=읍=town=고을=town/city=1=admin', '谷=곡=valley=골짜기=town/forest=1', '坪=평=plain=들=town/park=1',
+        '州=주=province=고을=city/region=3', '城=성=walled town=성=city/fort=2', '原=원=plain=벌판=city/region=1', '國=국=country=나라=region=1',
+        '路=로=road=길=street=2', '街=가=street=거리=street=1',
+        '寺=사=temple=절=building=2', '館=관=hall=집=building=1', '堂=당=hall=집=building=1', '閣=각=pavilion=누각=building=1', '樓=루=tower=다락집=building=1', '亭=정=pavilion=정자=building/park=1', '宮=궁=palace=궁궐=building=1',
+        '驛=역=station=역=transit=2', '港=항=port=항구=transit=2', '津=진=ferry=나루=transit=1',
+        '園=원=garden=동산=park=2',
+        '林=림=forest=숲=forest=2',
+        '鎭=진=garrison=진영=fort=1', '堡=보=fort=작은 성=fort=1', '營=영=camp=군영=fort=1',
+        '寺址=사지=temple site=절터=ruins=2', '城址=성지=fortress site=성터=ruins=1',
+    ].map(x => { const [t, rd, en, ko, kinds, w, admin] = x.split('='); return { t, rd, en, ko, kinds: kinds.split('/'), w: Number(w), ...(admin ? { admin: true } : {}) }; });
+    // Stems and names that are everyday words (전산 computing, 소주 soju, 남매 siblings…), filled from a full listing.
+    const KO_PLACE_NOT = new Set([
+        '하림 청원 청국 청하 청사 청일 백화 백수 백주 백성 백일 백전 백원 백로 금월 금화 금수 금주 금성 금일 금전 은화 은전 은사 황송 황천 황국 황하 황사 벽화 남매',
+        '남성 남하 남파 북송 북파 동학 동화 동양 동성 동일 동전 동원 동류 동파 동사 동계 서운 서학 서화 서수 서양 서성 서류 서사 서로 상봉 상수 상주 상전 상원',
+        '상도 상류 상하 상사 하수 하천 하양 하원 하도 하류 하사 하계 중학 중매 중화 중주 중성 중일 중풍 중전 중도 중류 중국 중사 중계 대학 대화 대수 대양 대주',
+        '대성 대일 대전 대원 대련 대도 대류 대국 대하 대파 대사 대로 소송 소학 소매 소화 소수 소주 소일 소풍 소원 소련 소파 소로 소계 신학 신봉 신화 신수 신성',
+        '신전 신원 신도 신하 신파 신사 고운 고매 고수 고양 고성 고전 고원 고도 고국 고파 고사 고로 장송 장학 장화 장수 장성 장전 장원 장류 장국 장하 장사 장로',
+        '안수 안주 안일 안전 안도 평화 평수 평일 평전 평원 영매 영화 영수 영양 영성 영전 영원 영국 영하 영사 영계 광석 광학 광원 광파 화석 화학 화성 화풍 화전',
+        '화원 화류 화사 화로 명석 명암 명화 명수 명주 명성 명사 명계 옥수 옥사 선봉 선수 선천 선주 선풍 선전 선원 선도 선사 선로 쌍수 삼월 삼매 삼수 삼천 삼주',
+        '삼성 삼일 삼류 삼국 오월 오죽 오수 오천 오일 오전 오도 오류 구운 구석 구월 구매 구수 구천 구성 구전 구원 구도 구류 구하 구사 천주 천성 천일 천원 천국',
+        '천하 천사 만화 만주 만성 만일 만원 만류 만국 만사 운동 운영 운항 송해 송가 송사 송진 송영 석연 석가 석사 석관 석궁 석영 월동 월가 월보 암산 암호 암만',
+        '학령 학계 학연 학도 학대 학동 학원 학사 학당 학보 용지 용도 용해 용사 용역 봉지 봉사 매연 매도 매해 매대 매주 매국 매사 매각 매정 매진 죽도 죽사 화산',
+        '화강 화해 화포 화대 화평 화가 화보 수산 수령 수강 수천 수호 수지 수도 수해 수만 수포 수리 수동 수평 수주 수성 수국 수로 수사 수당 수정 수역 수영 천연',
+        '천만 천대 천당 천정 천진 양산 양봉 양호 양계 양도 양해 양곡 양주 양성 양국 양궁 양보 주지 주연 주도 주해 주로 주가 주사 주관 주당 주정 주역 성령 성악',
+        '성호 성지 성도 성대 성원 성가 성사 성당 성역 일호 일지 일만 일대 일리 일동 일촌 일주 일원 일가 일관 일당 일각 일정 일진 일보 풍악 풍만 풍성 풍로 풍진',
+        '전산 전령 전지 전도 전해 전동 전성 전원 전국 전사 전역 전진 전보 원령 원천 원만 원리 원동 원곡 원로 원가 원정 연산 연봉 연령 연호 연지 연계 연연 연도',
+        '연대 연동 연주 연원 연로 연가 연사 연관 연루 연정 연역 연보 녹봉 녹지 녹각 도산 도령 도강 도포 도대 도리 도읍 도주 도로 도가 도사 도루 도보 유산 유령',
+        '유지 유연 유도 유해 유포 유대 유리 유동 유성 유원 유로 유가 유사 유관 유당 유정 유역 유림 유보 유영 국산 국악 국호 국지 국도 국대 국가 국사 국정 국궁',
+        '국보 국영 하산 하악 하강 하지 하대 하관 하루 하역 파산 파악 파도 파리 파동 파국 파당 사산 사령 사악 사지 사계 사연 사도 사포 사리 사촌 사주 사원 사관',
+        '사당 사각 사정 사역 사항 사진 노령 노천 노포 노동 노성 노사 노각 노루 노역 노림 계산 계도 계곡 계주 계가 계정 계보',
+    ].join(' ').split(' '));
+    // Initial-sound rule: a place can't start with ㄹ (룡산 → 용산, 류천 → 유천).
+    const KO_DUEUM = { 룡: '용', 련: '연', 록: '녹', 류: '유', 로: '노', 림: '임', 령: '영' };
+    // Latin letters for a place: Revised Romanization with the sound changes it writes down
+    // (한라산 Hallasan, 백마 Baengma, 백암 Baegam), but not across the hyphen before 리/동/읍.
+    const KO_INI_SOUND = { 0: 'g', 2: 'n', 3: 'd', 5: 'r', 6: 'm', 7: 'b', 9: 's', 12: 'j', 14: 'ch', 15: 'k', 16: 't', 17: 'p', 18: 'h' };
+    function koFinClass(f) {
+        if (!f) return '';
+        if ([1, 2, 3, 9, 24].includes(f)) return 'k';
+        if ([4, 5, 6].includes(f)) return 'n';
+        if (f === 8 || (f >= 10 && f <= 15)) return 'l';
+        if (f === 16) return 'm';
+        if ([17, 18, 26].includes(f)) return 'p';
+        if (f === 21) return 'ng';
+        return 't';
+    }
+    const KO_FIN_OPEN = { 1: 'g', 4: 'n', 7: 'd', 8: 'r', 16: 'm', 17: 'b', 19: 's', 22: 'j', 23: 'ch', 25: 't', 26: 'p' };
+    function koRomanPlace(word, hyphenAt = -1) {
+        const syl = [...String(word)].map(koParts);
+        if (syl.some(p => !p)) return koRoman(word).replace(/-/g, '');
+        const ini = syl.map(p => KO_INI[p.i]);
+        const fin = syl.map(p => KO_FIN[p.f]);
+        for (let k = 0; k < syl.length - 1; k++) {
+            if (k === hyphenAt) continue;
+            const F = koFinClass(syl[k].f), I = syl[k + 1].i;
+            if (!F) continue;
+            if (I === 11) {
+                if (F !== 'ng') { ini[k + 1] = KO_FIN_OPEN[syl[k].f] || fin[k]; fin[k] = ''; }
+            } else if (I === 5) {
+                if (F === 'l' || F === 'n') { fin[k] = 'l'; ini[k + 1] = 'l'; }
+                else { fin[k] = { k: 'ng', p: 'm', t: 'n' }[F] || fin[k]; ini[k + 1] = 'n'; }
+            } else if (I === 2 && F === 'l') {
+                ini[k + 1] = 'l';
+            } else if (I === 2 || I === 6) {
+                fin[k] = { k: 'ng', p: 'm', t: 'n' }[F] || fin[k];
+            }
+        }
+        const parts = syl.map((p, k) => ini[k] + KO_MED[p.m] + fin[k]);
+        const s = parts.map((x, k) => (k === hyphenAt + 1 && hyphenAt >= 0 ? '-' : '') + x).join('');
+        return s[0].toUpperCase() + s.slice(1);
+    }
+    function koPlaceEnds(form) {
+        const kind = normalizeKind('place', form.kind);
+        const fit = KO_PLACE_END.filter(e => e.kinds.includes(kind));
+        return fit.length ? fit : KO_PLACE_END;
+    }
+    function koreanPlace(form, rnd = Math.random) {
+        const ko = detectLang() === 'ko';
+        const ends = koPlaceEnds(form);
+        let last = null;
+        for (let i = 0; i < 40; i++) {
+            const end = pickBy(ends, e => e.w, rnd);
+            const nat = pick(KO_PLACE_NAT, rnd);
+            const mod = rnd() < 0.75 ? pick(KO_PLACE_MOD, rnd) : null;
+            const stem = mod ? [mod, nat] : [{ ...nat, rd: KO_DUEUM[nat.rd] || nat.rd }];
+            const stemH = stem.map(c => c.rd).join('');
+            const hangul = stemH + end.rd;
+            const sounds = [...stem.map(c => c.rd), end.rd[0]];
+            if (new Set(sounds).size < sounds.length) continue;
+            const hanja = stem.map(c => c.t).join('') + end.t;
+            const roman = koRomanPlace(hangul, end.admin ? stem.length - 1 : -1);
+            last = {
+                name: ko ? hangul : roman,
+                kor: { hangul, hanja, roman, givenH: hangul, stem: stemH, place: true },
+                frags: [...stem, end].map(c => ({ t: c.t, rd: c.rd, en: c.en, ko: c.ko })),
+                root: 'korean', cache: true,
+            };
+            // Every two syllables in a row, except inside a two-syllable ending (사지 is "limbs" alone).
+            const inEnd = hangul.length - end.rd.length;
+            if (KO_PLACE_NOT.has(hangul) || [...hangul].some((_, k) => k < hangul.length - 1 && k < Math.max(inEnd, 1) && KO_PLACE_NOT.has(hangul.slice(k, k + 2)))) continue;
+            return last;
+        }
+        return last;
+    }
     // Place kinds → which place fragments fit (none listed = any fragment).
     const PLACE_CATS = {
         city: ['town', 'fort'], town: ['town', 'field'], street: ['town'], building: ['town', 'fort'], transit: ['water', 'coast', 'town'],
@@ -1590,14 +1716,12 @@
     function cacheNeed(form = {}) {
         if (!isCache(form)) return '';
         if (!pickedRoots(form).length) return 'roots';
-        // v0.2.58: no Korean places yet.
-        if (form.target === 'place' && pickedRoots(form).every(x => x === 'korean')) return 'koreanPlace';
         if (form.target === 'person' && !pickedKinds(form).length) return 'kinds';
         if (form.target === 'person' && pickedRoots(form).includes('korean') && !pickedKoKinds(form).length) return 'koKinds';
         return '';
     }
     function cacheRoots(form = {}) {
-        const r = (Array.isArray(form.roots) ? form.roots : []).filter(x => ARCHIVE_ROOTS.includes(x) && !(x === 'korean' && form.target === 'place'));
+        const r = (Array.isArray(form.roots) ? form.roots : []).filter(x => ARCHIVE_ROOTS.includes(x));
         return r.length ? r : ['oldenglish'];
     }
     function cacheKinds(form = {}) {
@@ -2352,7 +2476,7 @@
     }
     function cacheOneRaw(form, root, kind, rnd = Math.random, mix = null) {
         const pair = Array.isArray(mix) && mix.length === 2 && mix[0] !== mix[1] ? mix : null;
-        if (root === 'korean' && !pair && form.target !== 'place') return koreanOne(form, rnd);
+        if (root === 'korean' && !pair) return form.target === 'place' ? koreanPlace(form, rnd) : koreanOne(form, rnd);
         if (form.target === 'place') {
             const p = pair ? cachePlace(pair[0], PLACE_CATS[normalizeKind('place', form.kind)] || null, rnd, false, pair[1])
                 : cachePlace(root, PLACE_CATS[normalizeKind('place', form.kind)] || null, rnd);
@@ -2475,7 +2599,7 @@
         const headsOf = n => [...(n.frags || []), ...(n.pieces || []).flatMap(p => p.frags || [])].filter(f => HEAD_TEXTS.has(f.t) && !f.street).map(f => f.t.toLowerCase())
             .concat(isSaintPlace(n) ? ['#saint'] : [])
             // v0.2.58: a Korean given name counts each syllable (서 in three names out of 20 is too many).
-            .concat(n.kor ? [...n.kor.givenH].map(c => 'k:' + c) : []);
+            .concat(n.kor ? [...(n.kor.stem ?? n.kor.givenH)].map(c => 'k:' + c) : []);
         // v0.2.29: places spread out their endings the same way (-magus six times in 20).
         const tailsOf = n => (n.pieces || form.target === 'person' ? [] : n.frags || []).filter(f => TAIL_TEXTS.has(f.t) || f.use).map(f => (f.use || f.t).toLowerCase())
             .concat(isSaintPlace(n) ? ['#saint'] : []);
@@ -2614,7 +2738,7 @@
         // Merged names say which root each fragment came from: "Silv wood (Latin) + wick farm (Old English)".
         const one = f => {
             const mean0 = lang === 'ko' ? f.ko : f.en;
-            const mean = mean0 === f.t ? '' : mean0;
+            const mean = mean0 === f.t || (f.rd && mean0 === f.rd) ? '' : mean0;
             const from = mix && L.roots[f.r] ? ` <span class="tbd-frag-root">(${escapeHtml(L.roots[f.r])})</span>` : '';
             return `<span class="tbd-frag"><b>${escapeHtml(f.t)}</b>${f.rd ? ` ${escapeHtml(f.rd)}` : ''}${mean ? ` ${escapeHtml(mean)}` : ''}${from}</span>`;
         };
@@ -5259,7 +5383,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.62';
+    const TBD_VERSION = '0.2.63';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
@@ -5730,7 +5854,7 @@
             realMode, realRoles, realRule, mergeBlocked, realPieceRule, moreFoldHtml, formHtml, nickOn, cleanNicks, clicheHit, canonHit, answerJson, resultsHtml,
             aiRoots, aiRootsOff, aiRootsUsed, rootRule, aiRootsHtml, pickedRoots, pickedKinds, cacheNeed, cacheChipsHtml, sharedStems, polishChanged, tagsHtml, pickOrdinal, reviewText, reviewFormLine, seedLine, withSeeds, wordMode, wordOff, wordUsed, wordFrom, wordModeHtml, avoidList, promptAvoid, keepNames, aiMerge, cacheMerge, rootPairs, rootsPhrase, rerollForm, rootMixHtml, ROOT_MIXES, sameSound, meaningClash, twoAdjectives, slavicAgree, latinGiven, noAccents, newDoubleVowel, slavicSki, echoSyllable, slavicOvo, scholarFamily, oppositeClash,
             isRoster, notAi, parseRosterText, rosterText, cleanRoster, rosterPick, rosterLists, rosterNeed, rosterImport, rosterExportText, buildVaryMessages, applyVary, rosterVary, varyPlan, rosterHtml, rosterChipsHtml, ROSTER_MAX,
-            CACHE, CACHE_ROOTS, CACHE_KINDS, ARCHIVE_ROOTS, KO_GIVEN, KO_FAMILY, KO_PURE, KO_KINDS, pickedKoKinds, cacheNeed, KO_NAMES, koFamRatio, KO_NOT_NAMES, koRoman, koSoundScore, koreanOne, koMergeOff, koAltHtml, isCache, isPolish, polishRoles, foundEntry, foundKey, isFound, toggleFound, foundExportText, foundImport, foundHtml, tabsHtml, FOUND_MAX, buildPolishMessages, polishAnswers, polishOk, applyPolish, polishNames, METHODS, cacheRoots, cacheOne, cacheNames, cachePiece, cacheFamily, cacheFamilyBranch, cachePlace, royalEpithet, royalTitle, warEpithet, latinGiven, fragsHtml, aiForm, glue, sayable, soundScore,
+            CACHE, CACHE_ROOTS, CACHE_KINDS, ARCHIVE_ROOTS, KO_GIVEN, KO_FAMILY, KO_PURE, KO_KINDS, pickedKoKinds, cacheNeed, KO_NAMES, koFamRatio, KO_NOT_NAMES, koRoman, koSoundScore, koreanOne, koreanPlace, koRomanPlace, KO_PLACE_MOD, KO_PLACE_NAT, KO_PLACE_END, KO_PLACE_NOT, koMergeOff, koAltHtml, isCache, isPolish, polishRoles, foundEntry, foundKey, isFound, toggleFound, foundExportText, foundImport, foundHtml, tabsHtml, FOUND_MAX, buildPolishMessages, polishAnswers, polishOk, applyPolish, polishNames, METHODS, cacheRoots, cacheOne, cacheNames, cachePiece, cacheFamily, cacheFamilyBranch, cachePlace, royalEpithet, royalTitle, warEpithet, latinGiven, fragsHtml, aiForm, glue, sayable, soundScore,
             checkTargets, readWikiAnswer, wikiLookup, checkNames, checkHtml, checkWarns, buildCheckMessages, googleUrl,
             setResults: list => { results = list; },
         };
