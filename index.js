@@ -1734,7 +1734,9 @@
         // v0.2.67: plain words rather than street names.
         + ' 물길 꽃길 새길 큰길 돌길 앞길 뒷길 한길 뒷골목'
         // v0.2.68: front yard.
-        + ' 앞마당').split(' '));
+        + ' 앞마당'
+        // v0.2.69: noun + 들 reads as a plural (foxes, magpies), not a field.
+        + ' 밤들 감들 숯들 샘들 달들 노루들 까치들 여우들 가람들 바람들 해들 매들 모래들 범들').split(' '));
     // ㄴ added before 여/옛… after a closed syllable, as said and as written in Latin letters (학여울 Hangnyeoul).
     function koNInsert(front, end) {
         const a = koParts(front.slice(-1)), b = koParts(end[0]);
@@ -5488,7 +5490,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.68';
+    const TBD_VERSION = '0.2.69';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
