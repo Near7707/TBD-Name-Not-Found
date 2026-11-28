@@ -3477,10 +3477,15 @@
         given: 'change the given name (the first word) a little, keeping its first sound or its ending; the rest stays',
         family: 'change the family name (the last word); the given name stays',
         both: 'change both the given name and the family name; the given name only a little, keeping its first sound or its ending',
+        // v0.2.74: place names take turns too (left alone, the AI sometimes slipped in one letter: Harfleur → Harnfleur).
+        start: 'change its first part, keep its ending',
+        end: 'change its ending for another ending that language uses in place names, keep its first part',
     };
+    const VARY_PLACE_PARTS = ['start', 'end'];
     function varyPlan(list, form, rnd = Math.random) {
         const start = Math.floor(rnd() * VARY_PARTS.length);
         let k = 0;
+        if (form.target === 'place') return list.map(n => ({ ...n, change: VARY_PLACE_PARTS[(start + k++) % VARY_PLACE_PARTS.length] }));
         return list.map(n => (form.target === 'person' && /\s/.test(n.name) ? { ...n, change: VARY_PARTS[(start + k++) % VARY_PARTS.length] } : n));
     }
     function buildVaryMessages(list, form, opts = {}) {
@@ -3491,6 +3496,7 @@
         lines.push(`These ${place ? 'place names' : 'names for people'} come from the user's own list of real names.`);
         lines.push('For each, make one new name that is clearly a different name but keeps its language, naming custom, feel and about the same length: change a syllable or two, swap the ending for another one that language uses, or blend in a sound. It should still sound related to the original, not be swapped for an unrelated name. Do not hand back the original, a spelling-only change of it, or another real name you know.');
         if (full) lines.push('A full name keeps the same number of words; small words such as "de", "von", "of" or "ap" stay as they are. Each full name below says which part to change.');
+        if (place && list.some(n => VARY_TEXT[n.change])) lines.push('Each place name below says which part to change.');
         const must = String(form.mustContain || '').trim();
         if (must) lines.push(`Keep the letters "${must}" in each name.`);
         lines.push('');
@@ -5730,7 +5736,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.73';
+    const TBD_VERSION = '0.2.74';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">

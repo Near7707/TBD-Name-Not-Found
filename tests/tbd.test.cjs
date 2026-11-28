@@ -2845,7 +2845,18 @@ test('v0.2.51 Roster: pasted lists, picking as is, joining, varying, import', as
     const plan = R.varyPlan([{ name: 'A B' }, { name: 'C D' }, { name: 'E F' }, { name: 'G' }], form, seeded(5));
     assert.deepEqual(new Set(plan.slice(0, 3).map(n => n.change)).size, 3);
     assert.equal(plan[3].change, undefined);
-    assert.equal(R.varyPlan([{ name: 'Old Harbor' }], { target: 'place' })[0].change, undefined);
+    // v0.2.74: place names take turns between changing the start and the ending.
+    const pp = R.varyPlan([{ name: 'Old Harbor' }, { name: 'Westwick' }, { name: 'Saltby' }, { name: 'Harfleur' }], { target: 'place' }, seeded(5));
+    assert.deepEqual(pp.map(n => n.change).join(','), pp[0].change === 'start' ? 'start,end,start,end' : 'end,start,end,start');
+    const ppm = R.buildVaryMessages(pp, { target: 'place' }, {})[1].content;
+    assert.match(ppm, /Each place name below says which part to change\./);
+    assert.match(ppm, /"Harfleur" — change its (first part, keep its ending|ending for another ending that language uses in place names, keep its first part)/);
+    assert.doesNotMatch(ppm, /Each full name/);
+    const pv = R.applyVary(pp[1], { name: 'Westholm' }, { target: 'place' }, new Set());
+    assert.ok(pv && pv.name === 'Westholm' && pv.change === undefined);
+    // Person plans keep their old order (same rnd use).
+    const again = R.varyPlan([{ name: 'A B' }, { name: 'C D' }, { name: 'E F' }, { name: 'G' }], form, seeded(5));
+    assert.deepEqual(again.map(n => n.change || ''), plan.map(n => n.change || ''));
     const pm = R.buildVaryMessages(plan, form, {})[1].content;
     assert.match(pm, /1\. "A B" — change (the given name|the family name|both)/);
     assert.match(pm, /4\. "G"\n/);
