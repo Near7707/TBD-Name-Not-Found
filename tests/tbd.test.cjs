@@ -3424,3 +3424,66 @@ test('v0.2.73: Goryeo–Joseon era names (고려·조선풍) — today\'s family
     assert.match(html, /id="tbd_koera_tip">고려·조선풍:/);
     assert.match(html, /id="tbd_kokind_tip" hidden/);
 });
+
+test('v0.2.75: Chinese names (Archive) — names in use, Hangul sound, pinyin, family ratio, no places, Merge as Split', () => {
+    const { api } = load({ lang: 'ko' });
+    const H = api.zhHangulSyllable;
+    for (const [p, h] of [['wang', '왕'], ['zi', '쯔'], ['xiao', '샤오'], ['tian', '톈'], ['jian', '젠'], ['xuan', '쉬안'], ['yuan', '위안'], ['jun', '쥔'], ['cui', '추이'], ['zhou', '저우'], ['lü', '뤼'], ['shi', '스'], ['wei', '웨이'], ['ou', '어우'], ['guo', '궈'], ['xiong', '슝']]) {
+        assert.equal(H(p), h, p);
+    }
+    const base = { target: 'person', method: 'cache', roots: ['chinese'], parts: ['given', 'family'], ckinds: ['common'] };
+    const names = new Set([...api.ZH_NAMES].map(n => n.z));
+    for (let b = 0; b < 10; b++) {
+        for (const gender of ['masculine', 'feminine']) {
+            const list = api.cacheNames({ ...base, gender }, 20, [], seeded(2030 + b));
+            assert.equal(list.length, 20);
+            for (const n of list) {
+                const k = n.kor;
+                assert.ok(k.zh && n.root === 'chinese');
+                assert.ok(names.has(k.givenZ), k.givenZ);
+                const rec = [...api.ZH_NAMES].find(x => x.z === k.givenZ);
+                assert.ok(rec.g === 'c' || rec.g === (gender === 'masculine' ? 'm' : 'f'));
+                assert.equal(n.name, k.hangul);
+                assert.equal(k.hanja, k.famZ + k.givenZ);
+                assert.match(k.roman, /^[A-ZÜ][a-zü']+ [A-Z][a-zü']+$/);
+                assert.ok(!api.ZH_NOT.has(k.hanja));
+            }
+        }
+    }
+    // English screen: toneless pinyin, family name first; tones and characters underneath.
+    const en = load({ lang: 'en' }).api;
+    const e = en.cacheNames(base, 5, [], seeded(9))[0];
+    assert.equal(e.name, e.kor.roman);
+    assert.match(en.koAltHtml(e), new RegExp(e.kor.hanja));
+    assert.match(en.koAltHtml(e), /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/);
+    assert.match(en.reviewText([e], base), new RegExp(`${e.kor.hanja} · ${e.kor.tone}`));
+    assert.deepEqual([...en.checkTargets(e)].map(t => t.wiki + ':' + t.text), ['en:' + e.kor.roman]);
+    const fe = en.foundEntry(e);
+    assert.ok(fe.kor && fe.kor.zh && fe.kor.tone === e.kor.tone && fe.root === 'chinese');
+    // Given name only.
+    const solo = api.cacheNames({ ...base, parts: ['given'] }, 10, [], seeded(5));
+    assert.ok(solo.every(n => !n.pieces && n.frags.length && !n.kor.famZ));
+    // Family ratio: like real life gives the top five far more often than even.
+    const top = r => { let k = 0; for (let b = 0; b < 10; b++) for (const n of api.cacheNames({ ...base, zhFamRatio: r }, 20, [], seeded(400 + b))) if ('王李张刘陈'.includes(n.kor.famZ)) k++; return k; };
+    assert.ok(top('real') > 40 && top('even') < 30, `${top('real')} ${top('even')}`);
+    assert.equal(api.zhFamRatio({}), 'mid');
+    assert.equal(api.zhFamily(seeded(1), '欧阳').z, '欧阳');
+    assert.equal(api.zhFamily(seeded(1), 'zhang').z, '张');
+    // 🔄 on one part keeps it Chinese.
+    const src = api.cacheNames({ ...base, gender: 'feminine' }, 1, [], seeded(3))[0];
+    const piece = api.cachePiece(src, 0, { ...base, gender: 'feminine' }, [], seeded(4));
+    assert.ok(piece && piece._kor.zh && piece._kor.givenZ === src.kor.givenZ);
+    // No places yet: alone it asks for another root; with another root it uses that one.
+    assert.equal(api.cacheNeed({ ...base, target: 'place' }), 'zhPlace');
+    const mixed = api.cacheNames({ ...base, target: 'place', roots: ['chinese', 'latin'], kind: 'any' }, 10, [], seeded(6));
+    assert.ok(mixed.every(n => n.root === 'latin'));
+    // Merge runs as Split, with a note; the chips show the Chinese family ratio.
+    const merge = { ...base, roots: ['chinese', 'latin'], rootMix: 'merge' };
+    assert.ok(api.zhMergeOff(merge) && !api.cacheMerge(merge));
+    const html = api.cacheChipsHtml(merge);
+    assert.match(html, /id="tbd_zh_mix">/);
+    assert.match(html, /id="tbd_zhfam">/);
+    assert.match(html, /class="tbd-chip tbd-mix-off" data-chip="rootmix" data-v="merge"/);
+    assert.match(api.cacheChipsHtml({ ...base, parts: ['given'] }), /id="tbd_zhfam" hidden/);
+    assert.match(en.reviewFormLine(base), /Chinese names: family names: Balanced/);
+});
