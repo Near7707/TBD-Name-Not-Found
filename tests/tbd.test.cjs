@@ -3359,3 +3359,57 @@ test('v0.2.71: Three Kingdoms era names (삼국풍) — old family names and end
     assert.match(now, /id="tbd_koera_tip" hidden/);
     assert.doesNotMatch(now, /id="tbd_kofam" hidden/);
 });
+
+test('v0.2.73: Goryeo–Joseon era names (고려·조선풍) — today\'s family names, old given names, other eras unchanged', () => {
+    const { api } = load({ lang: 'ko' });
+    const base = { target: 'person', method: 'cache', roots: ['korean'], ckinds: ['common'], parts: ['given', 'family'] };
+    assert.equal(api.koEra({ koEra: 'joseon' }), 'joseon');
+    const fams = new Set(api.KO_FAMILY.map(f => f.h));
+    for (const g of ['masculine', 'feminine']) {
+        const want = g === 'masculine' ? 'm' : 'f';
+        for (let b = 0; b < 5; b++) {
+            const list = api.cacheNames({ ...base, gender: g, koEra: 'joseon', koKinds: ['hanja', 'pure'] }, 20, [], seeded(2030 + b));
+            assert.equal(list.length, 20);
+            for (const n of list) {
+                const h = n.kor.givenH;
+                assert.equal(n.kor.era, 'joseon');
+                assert.ok(fams.has(n.kor.famH), n.name);
+                assert.ok(!n.kor.pure, n.name);
+                assert.equal(h.length, 2, n.name);
+                assert.ok(!api.KO_JO_NOT.has(h) && !api.KO_NOT_NAMES.has(h), n.name);
+                assert.ok(!n.kor.chars.some(t => n.kor.famZ.includes(t)), n.name);
+                assert.notEqual(n.kor.famH.slice(-1), h[0], n.name);
+                // Romanized like today's names.
+                assert.ok(n.kor.givenR.includes('-'), n.kor.roman);
+                const gp = n.pieces.find(p => p.role === 'given');
+                assert.equal(gp.branch, 'joseon');
+                const [a, z] = gp.frags;
+                assert.ok(api.KO_JO_GIVEN.some(c => c.t === a.t && c.rd === a.rd && c.pos !== '2' && (c.g === 'c' || c.g === want)), n.name);
+                assert.ok(api.KO_JO_GIVEN.some(c => c.t === z.t && c.rd === z.rd && c.pos !== '1' && (c.g === 'c' || c.g === want)), n.name);
+            }
+        }
+    }
+    for (const w of ['춘향', '명월', '윤복', '홍도', '치한', '인분', '계란', '김치']) assert.ok(api.KO_JO_NOT.has(w), w);
+    // The family-name ratio still works here.
+    let common = 0;
+    for (let b = 0; b < 5; b++) common += api.cacheNames({ ...base, gender: 'any', koEra: 'joseon', koFamRatio: 'real' }, 20, [], seeded(2030 + b)).filter(n => ['김', '이', '박'].includes(n.kor.famH)).length;
+    assert.ok(common > 30, `common ${common}`);
+    // Given name only.
+    const one = api.cacheNames({ ...base, parts: ['given'], gender: 'feminine', koEra: 'joseon' }, 3, [], seeded(5))[0];
+    assert.ok(!one.pieces && one.frags.length === 2 && one.branch === 'joseon');
+    assert.ok(api.fragsHtml(one).includes('고려·조선풍'));
+    // 🔄 on one part stays in the era.
+    const src = api.cacheNames({ ...base, gender: 'feminine', koEra: 'joseon' }, 1, [], seeded(8))[0];
+    const famNext = api.cachePiece(src, 0, { ...base, koEra: 'joseon' }, [], seeded(9));
+    assert.ok(famNext && fams.has(famNext._kor.famH) && famNext._kor.era === 'joseon');
+    const givenNext = api.cachePiece(src, 1, { ...base, koEra: 'joseon' }, [], seeded(9));
+    assert.ok(givenNext && givenNext._kor.era === 'joseon' && givenNext._kor.chars.every(t => api.KO_JO_GIVEN.some(c => c.t === t)));
+    // Copy all, chips: the ratio chips show, the native-Korean note shows when native names are on.
+    assert.match(api.reviewFormLine({ ...base, koEra: 'joseon' }), /Korean names: Era: Goryeo–Joseon · family names: Balanced/);
+    const html = api.cacheChipsHtml({ ...base, koEra: 'joseon', koKinds: ['hanja', 'pure'] });
+    assert.ok(html.includes('고려·조선풍'));
+    assert.doesNotMatch(html, /id="tbd_kofam" hidden/);
+    assert.match(html, /id="tbd_koera_pure">/);
+    assert.match(html, /id="tbd_koera_tip">고려·조선풍:/);
+    assert.match(html, /id="tbd_kokind_tip" hidden/);
+});
