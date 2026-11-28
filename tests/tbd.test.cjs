@@ -3221,3 +3221,43 @@ test('v0.2.65: Korean streets as road names today (-ro, -daero, -gil), ruins wit
     assert.ok(ruins.some(n => /폐(촌|성|광)$/.test(n.name)) && ruins.some(n => /(사지|성지)$/.test(n.name)));
     assert.ok(ruins.filter(n => /폐/.test(n.name)).every(n => n.kor.stem.length === 2), 'no 노폐성');
 });
+
+test('v0.2.66: native Korean place names (밤골, 솔내), chip kept apart from names, hanja for kinds they don\'t fit', () => {
+    const { api } = load({ lang: 'ko' });
+    assert.equal(api.koNInsert('학', '여울'), '학녀울');
+    assert.equal(api.koNInsert('새', '여울'), '새여울');
+    assert.equal(api.koRomanPlace(api.koNInsert('밤', '여울')), 'Bamnyeoul');
+    assert.equal(api.koRomanPlace('솔내'), 'Sollae');
+    assert.equal(api.koRomanPlace('윗말'), 'Winmal');
+    assert.equal(api.koRomanPlace('솔길', 0), 'Sol-gil');
+    const base = { target: 'place', method: 'cache', roots: ['korean'] };
+    // Default (no chip saved): hanja only, as before.
+    assert.ok(api.cacheNames({ ...base, kind: 'town' }, 20, [], seeded(2030)).every(n => n.kor.hanja && !n.kor.native));
+    assert.deepEqual([...api.pickedKoPlaceKinds({})], ['hanja']);
+    assert.equal(api.cacheNeed({ ...base, koPlaceKinds: [] }), 'koPlaceKinds');
+    assert.equal(api.cacheNeed({ ...base, koPlaceKinds: ['pure'] }), '');
+    const ends = kind => new Set(api.KO_PURE_END.filter(e => e.kinds.includes(kind)).map(e => e.h));
+    for (const kind of ['mountain', 'water', 'sea', 'town', 'forest', 'park', 'street', 'transit', 'ruins']) {
+        for (let b = 0; b < 3; b++) {
+            const list = api.cacheNames({ ...base, kind, koPlaceKinds: ['pure'] }, 20, [], seeded(2030 + b));
+            assert.equal(list.length, 20, kind);
+            assert.equal(new Set(list.map(n => n.name)).size, 20, kind);
+            for (const n of list) {
+                assert.ok(n.kor.native && !n.kor.hanja && n.branch === 'pure', n.name);
+                assert.ok(ends(kind).has(n.frags[1].t), `${kind}: ${n.name}`);
+                assert.equal(n.frags.map(f => f.t).join(''), n.kor.hangul);
+                assert.ok(!api.KO_PURE_PLACE_NOT.has(n.kor.hangul), n.name);
+                assert.ok(/^[A-Z][a-z-]+$/.test(n.kor.roman), n.kor.roman);
+                if (kind === 'street' && n.frags[1].t === '길') assert.ok(/-gil$/.test(n.kor.roman), n.kor.roman);
+            }
+        }
+    }
+    // Kinds a native name doesn't fit stay hanja.
+    for (const kind of api.KO_PURE_NOT_KINDS) assert.ok(api.cacheNames({ ...base, kind, koPlaceKinds: ['pure'] }, 10, [], seeded(9)).every(n => n.kor.hanja), kind);
+    const both = api.cacheNames({ ...base, kind: 'town', koPlaceKinds: ['hanja', 'pure'] }, 20, [], seeded(4));
+    assert.ok(both.some(n => n.kor.native) && both.some(n => n.kor.hanja));
+    const one = api.cacheNames({ ...base, kind: 'water', koPlaceKinds: ['pure'] }, 1, [], seeded(3))[0];
+    assert.ok(api.fragsHtml(one).includes('순우리말'));
+    assert.ok(api.reviewText([{ ...one, form: { ...base, koPlaceKinds: ['pure'] } }]).includes('native Korean'));
+    assert.ok(api.reviewText([{ ...one, form: { ...base, koPlaceKinds: ['pure'] } }]).includes('Korean places: Native Korean places'));
+});
