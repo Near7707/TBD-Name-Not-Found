@@ -1578,7 +1578,7 @@
     const KO_PLACE_END = [
         '山=산=mountain=산=mountain=4', '峰=봉=peak=봉우리=mountain=1', '嶺=령=mountain pass=고개=mountain=1', '岳=악=crag=큰 산=mountain=1',
         '江=강=river=강=water=3', '川=천=stream=내=water=2', '湖=호=lake=호수=water=2', '池=지=pond=못=water=1', '溪=계=brook=시내=water/forest=1', '淵=연=deep pool=소=water=1',
-        '島=도=island=섬=sea=3', '海=해=sea=바다=sea=1', '灣=만=bay=물굽이=sea=1', '浦=포=inlet=포구=sea/transit/town=2', '串=곶=cape=곶=sea=1', '臺=대=cliff terrace=높은 터=sea/park=1',
+        '島=도=island=섬=sea=3', '海=해=sea=바다=sea=3', '灣=만=bay=물굽이=sea=1', '浦=포=inlet=포구=sea/transit/town=2', '串=곶=cape=곶=sea=1', '臺=대=cliff terrace=높은 터=sea/park=1',
         '里=리=village=마을=town=3=admin', '洞=동=neighbourhood=동네=town=2=admin', '村=촌=hamlet=마을=town=1', '邑=읍=town=고을=town/city=1=admin', '谷=곡=valley=골짜기=town/forest=1', '坪=평=plain=들=town/park=1',
         '州=주=province=고을=city/region=3', '城=성=walled town=성=city/fort=2', '原=원=plain=벌판=city/region=1', '國=국=country=나라=region=1',
         // v0.2.65: street names as road-name addresses today (중앙로, 평화대로, 매화길), written Jungang-ro.
@@ -1618,6 +1618,8 @@
         '유지 유연 유도 유해 유포 유대 유리 유동 유성 유원 유로 유가 유사 유관 유당 유정 유역 유림 유보 유영 국산 국악 국호 국지 국도 국대 국가 국사 국정 국궁',
         '국보 국영 하산 하악 하강 하지 하대 하관 하루 하역 파산 파악 파도 파리 파동 파국 파당 사산 사령 사악 사지 사계 사연 사도 사포 사리 사촌 사주 사원 사관',
         '사당 사각 사정 사역 사항 사진 노령 노천 노포 노동 노성 노사 노각 노루 노역 노림 계산 계도 계곡 계주 계가 계정 계보',
+        // v0.2.68: 露營 is the word for camping out; with more 海, words ending in 해 (사해 Dead Sea, 연해 coastal, 풍해 wind damage).
+        '노영 사해 연해 풍해 도해 계해',
     ].join(' ').split(' '));
     // Initial-sound rule: a place can't start with ㄹ (룡산 → 용산, 류천 → 유천).
     const KO_DUEUM = { 룡: '용', 련: '연', 록: '녹', 류: '유', 로: '노', 림: '임', 령: '영' };
@@ -1656,7 +1658,8 @@
             }
         }
         const parts = syl.map((p, k) => ini[k] + KO_MED[p.m] + fin[k]);
-        const s = parts.map((x, k) => (k === hyphenAt + 1 && hyphenAt >= 0 ? '-' : '') + x).join('');
+        // v0.2.68: a final t/k/p before the same tense sound is written once (숯뜰 Sutteul, not Suttteul).
+        const s = parts.map((x, k) => (k === hyphenAt + 1 && hyphenAt >= 0 ? '-' : '') + x).join('').replace(/([ktp])\1\1/g, '$1$1');
         return s[0].toUpperCase() + s.slice(1);
     }
     function koPlaceEnds(form) {
@@ -1729,7 +1732,9 @@
         + '잔재 잔여 잔말 윗목 아랫목 안개 안내 안실 안목 한말 한마당 한개 한목 버들들 해골 해내 해실 해못 별말 별개 별들 별실 '
         + '물개 물들 물말 꽃말 꽃들 매실 매개 매여 갈길 곰들 앞말 뒷말 뒷목 뒷골'
         // v0.2.67: plain words rather than street names.
-        + ' 물길 꽃길 새길 큰길 돌길 앞길 뒷길 한길 뒷골목').split(' '));
+        + ' 물길 꽃길 새길 큰길 돌길 앞길 뒷길 한길 뒷골목'
+        // v0.2.68: front yard.
+        + ' 앞마당').split(' '));
     // ㄴ added before 여/옛… after a closed syllable, as said and as written in Latin letters (학여울 Hangnyeoul).
     function koNInsert(front, end) {
         const a = koParts(front.slice(-1)), b = koParts(end[0]);
@@ -5483,7 +5488,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.67';
+    const TBD_VERSION = '0.2.68';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">

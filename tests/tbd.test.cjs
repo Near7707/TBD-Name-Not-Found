@@ -3263,3 +3263,23 @@ test('v0.2.66: native Korean place names (밤골, 솔내), chip kept apart from 
     assert.ok(api.reviewText([{ ...one, form: { ...base, koPlaceKinds: ['pure'] } }]).includes('native Korean'));
     assert.ok(api.reviewText([{ ...one, form: { ...base, koPlaceKinds: ['pure'] } }]).includes('Korean places: Native Korean places'));
 });
+
+test('v0.2.68: more 海 on sea boards, 노영 and 앞마당 skipped, no tripled letters in Latin', () => {
+    const { api } = load();
+    assert.equal(api.KO_PLACE_END.find(e => e.t === '海').w, 3);
+    for (const w of ['노영', '사해', '연해', '풍해']) assert.ok(api.KO_PLACE_NOT.has(w), w);
+    assert.ok(api.KO_PURE_PLACE_NOT.has('앞마당'));
+    assert.equal(api.koRomanPlace('숯뜰'), 'Sutteul');
+    assert.equal(api.koRomanPlace('아랫뜸'), 'Araetteum');
+    assert.equal(api.koRomanPlace('곰뜰'), 'Gomtteul');
+    const base = { target: 'place', method: 'cache', roots: ['korean'], kind: 'sea' };
+    let sea = 0, all = 0;
+    for (let b = 0; b < 5; b++) {
+        for (const n of api.cacheNames(base, 20, [], seeded(2030 + b))) {
+            all++;
+            if (n.kor.hanja.endsWith('海')) sea++;
+            assert.ok(!/([a-z])\1\1/i.test(n.kor.roman), n.kor.roman);
+        }
+    }
+    assert.ok(sea >= 10, `海 ${sea}/${all}`);
+});
