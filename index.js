@@ -1496,60 +1496,54 @@
     // name-like names; strong words (sword, thunder, hawk) belong to an epithet, not the name.
     // Characters: "character=pinyin=Korean reading=English=Korean".
     const ZH_WX_GIVEN = [
-        '怀=huái=회=cherish=품다', '瑾=jǐn=근=fine jade=아름다운 옥', '远=yuǎn=원=far=멀다', '安=ān=안=peace=편안', '信=xìn=신=trust=믿음',
-        '行=xíng=행=go=가다', '之=zhī=지=(name ending)=(어조사)', '知=zhī=지=know=알다', '白=bái=백=white=희다', '景=jǐng=경=view=경치',
-        '渊=yuān=연=deep water=못', '澄=chéng=징=clear water=맑다', '慕=mù=모=admire=그리다', '言=yán=언=word=말', '川=chuān=천=river=내',
-        '书=shū=서=book=글', '恒=héng=항=constant=늘', '君=jūn=군=noble=군자', '衡=héng=형=balance=저울', '子=zǐ=자=child, sage=아들·스승',
-        '谦=qiān=겸=modest=겸손', '昭=zhāo=소=bright=밝다', '修=xiū=수=cultivate=닦다', '文=wén=문=writing=글', '然=rán=연=so=그러하다',
-        '竹=zhú=죽=bamboo=대나무', '守=shǒu=수=keep=지키다', '拙=zhuō=졸=plain=소박하다', '一=yī=일=one=하나', '承=chéng=승=carry on=잇다',
-        '德=dé=덕=virtue=덕', '恩=ēn=은=grace=은혜', '明=míng=명=bright=밝다', '彦=yàn=언=gifted man=선비', '少=shào=소=young=젊다',
-        '卿=qīng=경=noble=벼슬', '长=cháng=장=long=길다', '庚=gēng=경=seventh stem=일곱째 천간', '青=qīng=청=blue-green=푸르다', '崖=yá=애=cliff=벼랑',
-        '云=yún=운=cloud=구름', '起=qǐ=기=rise=일어나다', '舟=zhōu=주=boat=배', '峥=zhēng=쟁=towering=가파르다', '越=yuè=월=cross over=넘다',
-        '允=yǔn=윤=true=진실로', '中=zhōng=중=middle=가운데', '思=sī=사=thought=생각', '逸=yì=일=at ease=편안하다', '清=qīng=청=clear=맑다',
-        '晏=yàn=안=calm=편안하다', '谨=jǐn=근=careful=삼가다', '寒=hán=한=cold=차다', '敛=liǎn=렴=restrained=거두다', '煦=xù=후=warm=따뜻하다',
-        '惟=wéi=유=only=오직', '世=shì=세=world=세상', '潜=qián=잠=hidden=잠기다', '默=mò=묵=silent=잠잠하다', '观=guān=관=watch=보다',
-        '澜=lán=란=great wave=물결', '听=tīng=청=listen=듣다', '叔=shū=숙=third brother=셋째', '仲=zhòng=중=second brother=둘째', '季=jì=계=youngest=막내',
-        '孟=mèng=맹=eldest=맏', '鹤=hè=학=crane=학', '年=nián=년=year=해', '鸣=míng=명=call=울다', '鸿=hóng=홍=wild goose=기러기',
-        '归=guī=귀=return=돌아가다', '剑=jiàn=검=sword=칼', '秋=qiū=추=autumn=가을', '平=píng=평=level=평평하다', '啸=xiào=소=roar=휘파람',
-        '风=fēng=풍=wind=바람', '惊=jīng=경=startle=놀라다', '澈=chè=철=clear=맑다', '钧=jūn=균=great weight=무거운 무게', '珩=héng=형=jade pendant=패옥',
-        '琛=chēn=침=treasure=보배', '骁=xiāo=효=valiant=날래다', '朔=shuò=삭=north=북녘', '衍=yǎn=연=spread=넘치다', '砚=yàn=연=inkstone=벼루',
+        '怀=huái=회=cherish=품다', '瑾=jǐn=근=fine jade=아름다운 옥', '远=yuǎn=원=far=멀다', '安=ān=안=peace=편안', '行=xíng=행=go=가다',
+        '之=zhī=지=(name ending)=(어조사)', '知=zhī=지=know=알다', '白=bái=백=white=희다', '景=jǐng=경=view=경치', '渊=yuān=연=deep water=못',
+        '澄=chéng=징=clear water=맑다', '慕=mù=모=admire=그리다', '言=yán=언=word=말', '川=chuān=천=river=내', '书=shū=서=book=글',
+        '恒=héng=항=constant=늘', '君=jūn=군=noble=군자', '衡=héng=형=balance=저울', '子=zǐ=자=child, sage=아들·스승', '谦=qiān=겸=modest=겸손',
+        '昭=zhāo=소=bright=밝다', '修=xiū=수=cultivate=닦다', '文=wén=문=writing=글', '然=rán=연=so=그러하다', '竹=zhú=죽=bamboo=대나무',
+        '守=shǒu=수=keep=지키다', '拙=zhuō=졸=plain=소박하다', '一=yī=일=one=하나', '承=chéng=승=carry on=잇다', '德=dé=덕=virtue=덕',
+        '明=míng=명=bright=밝다', '彦=yàn=언=gifted man=선비', '少=shào=소=young=젊다', '卿=qīng=경=noble=벼슬', '长=cháng=장=long=길다',
+        '庚=gēng=경=seventh stem=일곱째 천간', '青=qīng=청=blue-green=푸르다', '崖=yá=애=cliff=벼랑', '云=yún=운=cloud=구름', '舟=zhōu=주=boat=배',
+        '峥=zhēng=쟁=towering=가파르다', '越=yuè=월=cross over=넘다', '允=yǔn=윤=true=진실로', '中=zhōng=중=middle=가운데', '清=qīng=청=clear=맑다',
+        '晏=yàn=안=calm=편안하다', '谨=jǐn=근=careful=삼가다', '寒=hán=한=cold=차다', '惟=wéi=유=only=오직', '默=mò=묵=silent=잠잠하다',
+        '观=guān=관=watch=보다', '澜=lán=란=great wave=물결', '听=tīng=청=listen=듣다', '叔=shū=숙=third brother=셋째', '仲=zhòng=중=second brother=둘째',
+        '季=jì=계=youngest=막내', '孟=mèng=맹=eldest=맏', '鹤=hè=학=crane=학', '鸿=hóng=홍=wild goose=기러기', '归=guī=귀=return=돌아가다',
+        '剑=jiàn=검=sword=칼', '秋=qiū=추=autumn=가을', '平=píng=평=level=평평하다', '惊=jīng=경=startle=놀라다', '澈=chè=철=clear=맑다',
+        '珩=héng=형=jade pendant=패옥', '骁=xiāo=효=valiant=날래다', '朔=shuò=삭=north=북녘', '衍=yǎn=연=spread=넘치다', '砚=yàn=연=inkstone=벼루',
         '晚=wǎn=만=evening=저녁', '晴=qíng=청=clear sky=개다', '疏=shū=소=sparse=성기다', '影=yǐng=영=shadow=그림자', '映=yìng=영=reflect=비치다',
         '雪=xuě=설=snow=눈', '月=yuè=월=moon=달', '梦=mèng=몽=dream=꿈', '蝶=dié=접=butterfly=나비', '采=cǎi=채=gather=캐다',
         '薇=wēi=미=wild pea=고비', '如=rú=여=like=같다', '霜=shuāng=상=frost=서리', '烟=yān=연=mist=안개', '凌=líng=릉=rise above=업신여기다',
         '惜=xī=석=cherish=아끼다', '暮=mù=모=dusk=저물다', '雨=yǔ=우=rain=비', '华=huá=화=splendor=빛나다', '琴=qín=금=zither=거문고',
-        '心=xīn=심=heart=마음', '鸾=luán=란=phoenix=난새', '音=yīn=음=sound=소리', '锦=jǐn=금=brocade=비단', '瑟=sè=슬=zither=비파',
-        '芷=zhǐ=지=fragrant herb=구릿대', '兰=lán=란=orchid=난초', '静=jìng=정=quiet=고요하다', '姝=shū=주=beautiful=예쁘다', '婉=wǎn=완=gentle=순하다',
-        '宁=níng=녕=peaceful=편안하다', '歌=gē=가=song=노래', '初=chū=초=first=처음', '念=niàn=념=think of=생각', '岚=lán=람=mountain mist=남기',
-        '沐=mù=목=bathe=머리 감다', '棠=táng=당=crabapple=팥배나무', '玉=yù=옥=jade=옥', '笙=shēng=생=reed pipe=생황', '凝=níng=응=still=엉기다',
-        '香=xiāng=향=fragrance=향기', '绾=wǎn=관=tie up=얽다', '荷=hé=하=lotus=연꽃', '莲=lián=련=lotus=연꽃', '素=sù=소=plain white=희다',
+        '心=xīn=심=heart=마음', '鸾=luán=란=phoenix=난새', '音=yīn=음=sound=소리', '芷=zhǐ=지=fragrant herb=구릿대', '兰=lán=란=orchid=난초',
+        '静=jìng=정=quiet=고요하다', '姝=shū=주=beautiful=예쁘다', '婉=wǎn=완=gentle=순하다', '宁=níng=녕=peaceful=편안하다', '歌=gē=가=song=노래',
+        '念=niàn=념=think of=생각', '岚=lán=람=mountain mist=남기', '沐=mù=목=bathe=머리 감다', '棠=táng=당=crabapple=팥배나무', '玉=yù=옥=jade=옥',
+        '笙=shēng=생=reed pipe=생황', '凝=níng=응=still=엉기다', '香=xiāng=향=fragrance=향기', '莲=lián=련=lotus=연꽃', '素=sù=소=plain white=희다',
         '衣=yī=의=clothes=옷', '若=ruò=약=like=같다', '鸢=yuān=연=kite (bird)=솔개', '紫=zǐ=자=purple=자줏빛', '苏=sū=소=revive=깨어나다',
         '碧=bì=벽=jade green=푸르다', '桐=tóng=동=paulownia=오동나무', '落=luò=락=fall=떨어지다', '兮=xī=혜=(poem sigh)=(어조사)', '漪=yī=의=ripple=잔물결',
-        '绮=qǐ=기=patterned silk=비단', '霁=jì=제=clearing sky=개다', '汐=xī=석=evening tide=저녁 조수', '芸=yún=운=rue=향풀', '英=yīng=영=flower=꽃부리',
-        '拂=fú=불=brush off=떨치다', '萝=luó=라=vine=덩굴', '柳=liǔ=류=willow=버드나무', '絮=xù=서=catkin=솜', '杏=xìng=행=apricot=살구',
-        '桃=táo=도=peach=복숭아', '夭=yāo=요=young and lovely=아리땁다', '琼=qióng=경=fine jade=옥', '微=wēi=미=slight=작다', '萦=yíng=영=wind around=얽히다',
-        '灵=líng=령=spirit=신령', '犀=xī=서=rhinoceros=무소', '珂=kē=가=white jade=흰 옥', '依=yī=의=lean on=기대다', '怜=lián=련=tender=어여삐 여기다',
-        '筝=zhēng=쟁=zither=쟁', '苓=líng=령=herb=도꼬마리', '菀=wǎn=원=lush=무성하다', '婵=chán=선=graceful=곱다', '黛=dài=대=dark eyebrow=눈썹먹',
-        '绯=fēi=비=crimson=붉은빛', '蓁=zhēn=진=luxuriant=우거지다', '霓=ní=예=rainbow=무지개', '衿=jīn=금=collar=옷깃', '欢=huān=환=joy=기쁨',
-        '墨=mò=묵=ink=먹', '予=yǔ=여=give=주다', '辞=cí=사=words=말', '寄=jì=기=send=부치다', '阑=lán=란=late, railing=난간',
-        '梧=wú=오=parasol tree=벽오동', '岫=xiù=수=mountain cave=산굴', '南=nán=남=south=남녘', '乔=qiáo=교=tall=높다', '无=wú=무=without=없다',
+        '霁=jì=제=clearing sky=개다', '汐=xī=석=evening tide=저녁 조수', '芸=yún=운=rue=향풀', '英=yīng=영=flower=꽃부리', '萝=luó=라=vine=덩굴',
+        '杏=xìng=행=apricot=살구', '桃=táo=도=peach=복숭아', '夭=yāo=요=young and lovely=아리땁다', '琼=qióng=경=fine jade=옥', '微=wēi=미=slight=작다',
+        '灵=líng=령=spirit=신령', '犀=xī=서=rhinoceros=무소', '珂=kē=가=white jade=흰 옥', '筝=zhēng=쟁=zither=쟁', '苓=líng=령=herb=도꼬마리',
+        '菀=wǎn=원=lush=무성하다', '婵=chán=선=graceful=곱다', '黛=dài=대=dark eyebrow=눈썹먹', '绯=fēi=비=crimson=붉은빛', '蓁=zhēn=진=luxuriant=우거지다',
+        '霓=ní=예=rainbow=무지개', '衿=jīn=금=collar=옷깃', '欢=huān=환=joy=기쁨', '墨=mò=묵=ink=먹', '予=yǔ=여=give=주다',
+        '阑=lán=란=late, railing=난간', '梧=wú=오=parasol tree=벽오동', '南=nán=남=south=남녘', '乔=qiáo=교=tall=높다', '无=wú=무=without=없다',
         '尘=chén=진=dust=티끌', '吟=yín=음=chant=읊다', '星=xīng=성=star=별',
     ].map(s => { const [t, p, dk, en, ko] = s.split('='); return { t, p, dk, en, ko }; });
-    // Whole names: m / f / c (either).
+    // Whole names: m / f / c (either). v0.2.81: names whose Korean reading is a word (잠지, 세안, 유서, 소동) are out.
     const ZH_WX_NAMES = [
-        ...'怀瑾 怀远 怀安 怀信 行之 知行 知远 知白 景渊 景澄 慕言 慕远 慕川 书远 书恒 君衡'.split(' ').map(z => ({ z, g: 'm' })),
-        ...'君远 子衡 子谦 子昭 修文 修然 修竹 守拙 守一 承远 承德 承恩 明远 明渊 文渊 文昭'.split(' ').map(z => ({ z, g: 'm' })),
-        ...'文彦 少衡 长卿 长庚 青衡 青崖 云舟 云峥 越之 彦卿 允之 允中 思衡 清晏 晏之 谨言'.split(' ').map(z => ({ z, g: 'm' })),
-        ...'寒舟 舟行 敛之 煦之 惟中 世安 安之 潜之 默之 承之 观澜 听澜 叔衡 仲远 季川 孟川'.split(' ').map(z => ({ z, g: 'm' })),
-        ...'云崖 鹤川 鹤鸣 鹤归 鸿远 剑秋 剑平 惊鸿 景言 君安 慕安 承衡 书衡 明衡 文衡 安澜'.split(' ').map(z => ({ z, g: 'm' })),
-        ...'衡 峥 澈 恒 昭 钧 珩 琛 骁 朔 渊 衍 晏 砚 越'.split(' ').map(z => ({ z, g: 'm' })),
-        ...'晚晴 疏影 映雪 映月 梦蝶 采薇 如霜 如烟 凌霜 惜月 暮雪 暮云 听雪 听雨 霜华 琴心'.split(' ').map(z => ({ z, g: 'f' })),
-        ...'青鸾 鸾音 锦瑟 芷兰 静姝 婉宁 清歌 初晴 念雪 晴岚 沐雪 月棠 玉笙 凝霜 凝香 秋棠'.split(' ').map(z => ({ z, g: 'f' })),
-        ...'绾青 采莲 素衣 若烟 若云 雪鸢 紫苏 碧桐 碧落 素婉 婉兮 清漪 霁月 霁雪 兰心 兰汐'.split(' ').map(z => ({ z, g: 'f' })),
-        ...'芸香 落英 拂衣 疏雨 烟萝 云萝 香凝 柳絮 杏雨 桃夭 琼华 月吟 姝影 微澜 萦心 灵犀'.split(' ').map(z => ({ z, g: 'f' })),
-        ...'灵珂 素言 依依 若素 雪棠 晚棠 清棠 月笙 婉音 兰音'.split(' ').map(z => ({ z, g: 'f' })),
-        ...'漪 绾 琼 鸢 筝 澜 苓 菀 婵 姝 黛 绯 瑾 蓁 霓'.split(' ').map(z => ({ z, g: 'f' })),
-        ...'子衿 清欢 云笙 墨白 归鸿 听风 予安 疏桐 言川 寄远 晏清 星阑 青梧 云岫 南乔 知微'.split(' ').map(z => ({ z, g: 'c' })),
-        ...'静渊 惜之 无尘'.split(' ').map(z => ({ z, g: 'c' })),
+        ...'怀瑾 怀远 怀安 行之 知行 知远 知白 景安 景澄 慕言 慕远 慕川 书恒 君衡 君远 子衡'.split(' ').map(z => ({ z, g: 'm' })),
+        ...'子谦 子昭 修然 修竹 守拙 守一 承远 承德 明远 明渊 文渊 文昭 文彦 少衡 长卿 长庚'.split(' ').map(z => ({ z, g: 'm' })),
+        ...'青衡 青崖 云舟 云峥 越之 彦卿 允之 允中 清晏 晏之 谨言 寒舟 惟中 安之 默之 观澜'.split(' ').map(z => ({ z, g: 'm' })),
+        ...'听澜 叔衡 仲远 季川 孟川 云崖 鹤川 鹤归 鸿远 剑秋 剑平 惊鸿 景言 君安 慕安 承衡'.split(' ').map(z => ({ z, g: 'm' })),
+        ...'书衡 明衡 文衡 安澜 怀谦 景衡 承言 君言 明谦 文谦 修言 云衡 允言 承安 怀衡 君谦'.split(' ').map(z => ({ z, g: 'm' })),
+        ...'允恒 季安'.split(' ').map(z => ({ z, g: 'm' })),
+        ...'衡 峥 澈 恒 昭 珩 骁 朔 渊 衍 晏 砚 越'.split(' ').map(z => ({ z, g: 'm' })),
+        ...'雪笙 疏影 映雪 梦蝶 采薇 如霜 如烟 凌霜 惜月 暮雪 暮云 听雪 听雨 霜华 琴心 青鸾'.split(' ').map(z => ({ z, g: 'f' })),
+        ...'鸾音 芷兰 婉宁 清歌 念雪 晴岚 沐雪 月棠 玉笙 凝霜 凝香 秋棠 采莲 素衣 若烟 若云'.split(' ').map(z => ({ z, g: 'f' })),
+        ...'雪鸢 紫苏 碧桐 碧落 素婉 婉兮 清漪 霁月 兰心 兰汐 芸香 落英 疏雨 烟萝 云萝 杏雨'.split(' ').map(z => ({ z, g: 'f' })),
+        ...'桃夭 月吟 姝影 微澜 灵犀 灵珂 素言 雪棠 晚棠 清棠 月笙 婉音 兰音 晚吟 清婉 映棠'.split(' ').map(z => ({ z, g: 'f' })),
+        ...'若笙 雪吟 月漪 兰漪 凝烟 暮棠 婉棠 霜吟 月婵 惜棠 若漪'.split(' ').map(z => ({ z, g: 'f' })),
+        ...'漪 琼 鸢 筝 澜 苓 菀 婵 姝 黛 绯 瑾 蓁 霓'.split(' ').map(z => ({ z, g: 'f' })),
+        ...'清欢 云笙 墨白 归鸿 予安 言川 晏清 星阑 青梧 南乔 知微 静渊 惜之 无尘 云衿 清言'.split(' ').map(z => ({ z, g: 'c' })),
     ];
     // Names to skip, by their Korean reading: Korean words the reading spells (무기 "weapon", 고기 "meat",
     // 소설 "novel", 야설, 자지), wuxia terms (경공, 운기, 소협) and well-known characters (청명, 소봉).
@@ -1569,7 +1563,7 @@
         자상 자연 자지 자란 자청 자기 자금 자성 자백 홍옥 홍기 홍련 홍성 홍백 옥상 옥란 빙설 빙상 빙심 벽상 벽지 벽란 벽옥
         만월 만용 만연 만지 만청 만기 만심 만성 응용 응기 응접 유상 유월 유령 유용 유연 유지 유빙 유청 유기 유심 유영 유성
         화풍 용한 원한 호소 사소 인용 양호 연호 양봉 연봉 양도 연도 인도 유도 사도 사악 양해 연해 유해 사해 화해 송해 사진 송진 방비 관비 연비 사비 설비 한우 원기 연기 인기 연연 인연 사연 원천 인천 온천 방명 호명 문명 인명 사명 송영 양성 백성 화성 사백 광도 고파 소파 한파 소경 관창 사창 고전 백전 화전 연설 연월 용지 궁지 고지 방지 보지 연지 인지 백지 단지 사지 진지 연옥 연금 송금 인심 방만 원만 소만 사만 풍만 연유 소유
-        백수 원수 화학 화대 화류 소주 용서 유령 화석 용의 사주 송사 사정 인후 한의 양주 호주 소비 설비 방비 사비 고비 목사 소란 풍경화
+        단군 풍수 백수 원수 화학 화대 화류 소주 용서 유령 화석 용의 사주 송사 사정 인후 한의 양주 호주 소비 설비 방비 사비 고비 목사 소란 풍경화
         유난 뇌낭 호령 원령 연령 사령 문란 방랑 호랑 관련 목련 공룡 공란 백련 심란 단련 강령 유랑 육룡 사랑 화랑 악령 부랑 맹랑 곽란 마련 고령 당랑 능란 화룡 보령 능지 백도 사마천
         사기 백설 당기 단기 진기 고기 강도 강기 방기 탁기 송기 진상 설사 온기 맹기 화상 화기 소장 엽기
     `.trim().split(/\s+/));
@@ -6184,7 +6178,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.80';
+    const TBD_VERSION = '0.2.81';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
