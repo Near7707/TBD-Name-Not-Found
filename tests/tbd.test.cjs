@@ -3540,3 +3540,79 @@ test('v0.2.77: Chinese names carry the Korean reading of their characters', () =
     api.setResults([{ ...api.chineseOne({ parts: ['given', 'family'], gender: 'm' }, seeded(11)), form: { target: 'person', method: 'cache', roots: ['chinese'] } }]);
     assert.match(api.reviewText(), /Korean reading [가-힣]+/);
 });
+
+test('v0.2.79: Chinese wuxia era names', () => {
+    const { api } = load({ lang: 'ko' });
+    const base = { target: 'person', method: 'cache', roots: ['chinese'], parts: ['given', 'family'] };
+    assert.equal(api.zhEra({}), 'now');
+    assert.equal(api.zhEra({ zhEra: 'wuxia' }), 'wuxia');
+    assert.equal(api.zhEra({ zhEra: 'odd' }), 'now');
+    const fams = new Set(api.ZH_WX_FAMILY.map(f => f.z));
+    let one = 0, total = 0, compound = 0;
+    for (const gender of ['masculine', 'feminine']) {
+        for (let b = 0; b < 10; b++) {
+            const list = api.cacheNames({ ...base, gender, zhEra: 'wuxia' }, 20, [], seeded(2030 + b));
+            assert.equal(list.length, 20);
+            // one list doesn't repeat a family name
+            assert.equal(new Set(list.map(n => n.kor.famZ)).size, 20);
+            for (const n of list) {
+                total++;
+                if (n.kor.chars.length === 1) one++;
+                if (n.kor.famZ.length === 2) compound++;
+                assert.ok(fams.has(n.kor.famZ), n.kor.hanja);
+                assert.equal(n.kor.era, 'wuxia');
+                // shown by its Korean reading on the Korean screen; copying gives the reading too
+                assert.ok(n.kor.dok && n.name === n.kor.dok, n.kor.hanja);
+                assert.equal(api.copyName(n), n.kor.dok);
+                const g = n.kor.chars.map(c => api.ZH_WX_GIVEN.find(x => x.t === c));
+                assert.ok(g.every(x => x && (x.g === 'c' || x.g === gender[0])), n.kor.hanja);
+                const famK = n.pieces[0].text, givenK = n.pieces[1].text;
+                assert.equal(famK + givenK, n.kor.dok);
+                assert.equal(givenK, n.kor.chars.map(c => api.ZH_KO.get(c)).join(''));
+                assert.ok(!api.ZH_WX_NOT.has(n.kor.chars.join('')) && !api.ZH_WX_NOT.has(n.kor.hanja), n.kor.hanja);
+                assert.ok(!(givenK.length > 1 && api.ZH_WX_NOT_KO.has(givenK)) && !api.ZH_WX_NOT_KO.has(famK.slice(-1) + givenK[0]) && !api.ZH_WX_NOT_KO.has(n.kor.dok), n.kor.dok);
+                assert.ok(![...givenK].some(x => famK.includes(x)), n.kor.dok);
+                assert.equal(n.pieces[1].branch, 'wuxia');
+            }
+        }
+    }
+    assert.ok(one / total > 0.3 && one / total < 0.55, `one-character ${one}/${total}`);
+    assert.ok(compound / total > 0.25 && compound / total < 0.55, `compound ${compound}/${total}`);
+    // after a family name the given name keeps its original sound (초류향), alone it takes the initial rule
+    const fam = api.ZH_WX_FAMILY.find(f => f.z === '楚');
+    assert.equal(api.wxGiven('f', () => 0.01, fam).length, 1);
+    assert.equal(api.wxGiven('f', () => 0.99, fam).length, 2);
+    assert.equal(api.wxFamily(seeded(1), '남궁').z, '南宫');
+    assert.equal(api.wxFamily(seeded(1), 'murong').z, '慕容');
+    assert.equal(api.wxFamily(seeded(1), '영호').z, '令狐');
+    assert.equal(api.wxFamily(seeded(1), '王').z, '王');
+    const solo = api.cacheNames({ ...base, parts: ['given'], gender: 'feminine', zhEra: 'wuxia' }, 20, [], seeded(7));
+    assert.ok(solo.every(n => n.branch === 'wuxia' && n.name === n.kor.dok && !n.pieces));
+    // the line under it: characters and pinyin, then the Chinese sound in Hangul
+    const n = api.cacheNames({ ...base, gender: 'masculine', zhEra: 'wuxia' }, 1, [], seeded(11))[0];
+    const alt = api.koAltHtml(n);
+    assert.ok(alt.includes(n.kor.hanja) && alt.includes(n.kor.tone) && alt.includes('중국어 소리') && alt.includes(`data-v="${n.kor.hangul}"`));
+    assert.ok(!alt.includes('>독음<'));
+    // 🔎 also looks the reading up on the Korean Wikipedia
+    assert.deepEqual([...api.checkTargets(n, 'ko').map(t => t.wiki)], ['ko', 'en']);
+    // 🔄 on a part keeps to wuxia names
+    for (const k of [0, 1]) {
+        const p = api.cachePiece(n, k, { ...base, zhEra: 'wuxia' }, [], seeded(5 + k));
+        assert.ok(p && p._kor.era === 'wuxia' && p._name === p._kor.dok);
+        assert.ok(fams.has(p._kor.famZ));
+    }
+    // the review line says the era; Found keeps it
+    api.setResults([{ ...n, form: { ...base, zhEra: 'wuxia', gender: 'masculine' } }]);
+    assert.match(api.reviewText(), /Chinese names: Era: Wuxia/);
+    assert.equal(api.foundEntry(n).kor.era, 'wuxia');
+    // the family-name ratio chips hide for wuxia; the era chips show for Chinese people
+    assert.ok(/id="tbd_zhera"(?! hidden)/.test(api.cacheChipsHtml({ ...base, zhEra: 'wuxia' })));
+    assert.ok(/id="tbd_zhfam" hidden/.test(api.cacheChipsHtml({ ...base, zhEra: 'wuxia' })));
+    assert.ok(/id="tbd_zhfam"(?! hidden)/.test(api.cacheChipsHtml({ ...base })));
+    assert.ok(/id="tbd_zhera" hidden/.test(api.cacheChipsHtml({ ...base, roots: ['latin'] })));
+    // English screen: pinyin, copy as is
+    const en = load({ lang: 'en' }).api;
+    const e = en.cacheNames({ ...base, gender: 'feminine', zhEra: 'wuxia' }, 5, [], seeded(3));
+    assert.ok(e.every(x => /^[A-Z][a-z]+ [A-Z][a-z]+$/.test(x.name) && en.copyName(x) === x.name));
+    assert.ok(!en.koAltHtml(e[0]).includes('중국어 소리'));
+});
