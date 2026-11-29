@@ -1680,7 +1680,8 @@
             仙子=Xiānzǐ=선자=Fairy_{x}=f 仙子=Xiānzǐ=선자=Fairy_{x}=f 元君=Yuánjūn=원군=Lady_{x}=f`),
     };
     // Titles that are famous already (凌波仙子 is a name for the narcissus, 抱一子 a real Daoist's name).
-    const ZH_TITLE_NOT = new Set('凌波仙子 抱一子 东方不败 独孤求败 天山童姥 赤练仙子 玉面郎君'.split(' '));
+    // v0.2.87: and two that read as Korean words for a horse (만리마, 탈 백마).
+    const ZH_TITLE_NOT = new Set('凌波仙子 抱一子 东方不败 独孤求败 天山童姥 赤练仙子 玉面郎君 万里魔 夺魄魔'.split(' '));
     // One title for a name: the ending fits the gender, no character from the name again, and no Korean word in the reading.
     function wxTitle(era, g, rnd = Math.random, used = '') {
         const e0 = era === 'xianxia' ? 'xianxia' : 'wuxia';
@@ -3423,6 +3424,9 @@
         const familiesOf = n => (n.kor && n.kor.era !== 'sam' && !isWx(n.kor.era) ? [] : n.pieces || []).filter(p => (p.role === 'family' || p.role === 'patronymic') && !p.fixed)
             .map(familyKey);
         const epithets = n => (n.pieces || []).filter(p => p.role === 'epithet' && !ORDINAL_TEXTS.has(p.text)).map(p => p.text.toLowerCase());
+        // v0.2.87: one list doesn't give the same epithet / Dao name front twice (问心子 twice, 无极 three times in 20).
+        const usedTitles = new Set();
+        const titleFront = n => (n.title && n.title.z ? n.title.z.slice(0, 2) : '');
         for (let i = 0; i < count; i++) {
             const pair = pairs ? pairs[i % pairs.length] : null;
             const root = pair ? null : roots[(start + i) % roots.length];
@@ -3457,6 +3461,8 @@
             if (freshEpi.length) best = freshEpi;
             const freshFamily = best.filter(n => !familiesOf(n).some(f => usedFamilies.has(f)));
             if (freshFamily.length) best = freshFamily;
+            const freshTitle = best.filter(n => !usedTitles.has(titleFront(n)));
+            if (freshTitle.length) best = freshTitle;
             const fewest = leastUse(best);
             best = best.filter(n => useScore(n) === fewest);
             if (form.sound && form.sound !== 'any') {
@@ -3470,6 +3476,7 @@
             for (const e of endsOf(n)) usedEnds.set(e, (usedEnds.get(e) || 0) + 1);
             for (const w of streetsOf(n)) usedStreets.set(w, (usedStreets.get(w) || 0) + 1);
             for (const f of familiesOf(n)) usedFamilies.add(f);
+            if (titleFront(n)) usedTitles.add(titleFront(n));
             for (const t of memoryNames(n)) banned.add(t.toLowerCase());
             out.push(n);
         }
@@ -6294,7 +6301,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.86';
+    const TBD_VERSION = '0.2.87';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">

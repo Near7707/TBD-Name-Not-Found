@@ -3740,3 +3740,15 @@ test('v0.2.86: epithets and Dao names (Titles chip)', () => {
     const [m] = en.cacheNames({ ...base, zhEra: 'xianxia', zhTitle: 'on', gender: 'feminine' }, 1, [], seeded(9));
     assert.ok(en.titleHtml(m).includes(`「${m.title.en}」`) && en.titleHtml(m).includes(m.title.p) && /^(Master|Perfected|Fairy|Lady) /.test(m.title.en));
 });
+
+test('v0.2.87: one list keeps its title fronts apart; 万里魔 and 夺魄魔 never come', () => {
+    const { api } = load();
+    const base = { target: 'person', method: 'cache', roots: ['chinese'], ckinds: ['common'], parts: ['given', 'family'] };
+    for (const era of ['wuxia', 'xianxia']) for (const gender of ['any', 'masculine', 'feminine']) for (let b = 0; b < 15; b++) {
+        const list = api.cacheNames({ ...base, zhEra: era, zhTitle: 'on', gender }, 20, [], seeded(2030 + b));
+        const fronts = list.map(n => n.title.z.slice(0, 2));
+        assert.equal(new Set(fronts).size, fronts.length, `${era} ${gender} ${fronts.join(' ')}`);
+        assert.ok(list.every(n => !['万里魔', '夺魄魔'].includes(n.title.z)));
+    }
+    assert.ok(api.ZH_TITLE_NOT.has('万里魔') && api.ZH_TITLE_NOT.has('夺魄魔'));
+});
