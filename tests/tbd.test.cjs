@@ -3599,7 +3599,7 @@ test('v0.2.79: Chinese wuxia era names', () => {
     // the line under it: characters and pinyin, then the Chinese sound in Hangul
     const n = api.cacheNames({ ...base, gender: 'masculine', zhEra: 'wuxia' }, 1, [], seeded(11))[0];
     const alt = api.koAltHtml(n);
-    assert.ok(alt.includes(n.kor.hanja) && alt.includes(n.kor.tone) && alt.includes('중국어 소리') && alt.includes(`data-v="${n.kor.hangul}"`));
+    assert.ok(alt.includes(n.kor.hanja) && alt.includes(n.kor.tone.split("'")[0]) && alt.includes('중국어 소리') && alt.includes(`data-v="${n.kor.hangul}"`));
     assert.ok(!alt.includes('>독음<'));
     // 🔎 also looks the reading up on the Korean Wikipedia
     assert.deepEqual([...api.checkTargets(n, 'ko').map(t => t.wiki)], ['ko', 'en']);
@@ -3680,6 +3680,11 @@ test('v0.2.83: Chinese xianxia era names', () => {
     assert.equal(api.foundEntry(n).kor.era, 'xianxia');
     const html = api.cacheChipsHtml({ ...base, zhEra: 'xianxia' });
     assert.ok(/data-v="xianxia"/.test(html) && html.includes('선협') && /id="tbd_zhfam" hidden/.test(html));
+    // v0.2.84: 육신, 악운, 악성 and 풍경 are skipped; 慕真 (모진) is gone; 雷 comes up about a third as often
+    assert.ok(['육신', '악운', '악성', '풍경'].every(w => api.ZH_WX_NOT_KO.has(w)) && !xx.has('慕真'));
+    let lei = 0, all = 0;
+    for (let b = 0; b < 150; b++) for (const x of api.cacheNames({ ...base, gender: b % 2 ? 'masculine' : 'feminine', zhEra: b % 3 ? 'wuxia' : 'xianxia' }, 20, [], seeded(500 + b))) { all++; if (x.kor.famZ === '雷') lei++; }
+    assert.ok(lei / all > 0.001 && lei / all < 0.012, `雷 ${lei}/${all}`);
     // English screen: pinyin
     const en = load({ lang: 'en' }).api;
     const e = en.cacheNames({ ...base, gender: 'masculine', zhEra: 'xianxia' }, 5, [], seeded(3));

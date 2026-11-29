@@ -1570,7 +1570,7 @@
         화풍 용한 원한 호소 사소 인용 양호 연호 양봉 연봉 양도 연도 인도 유도 사도 사악 양해 연해 유해 사해 화해 송해 사진 송진 방비 관비 연비 사비 설비 한우 원기 연기 인기 연연 인연 사연 원천 인천 온천 방명 호명 문명 인명 사명 송영 양성 백성 화성 사백 광도 고파 소파 한파 소경 관창 사창 고전 백전 화전 연설 연월 용지 궁지 고지 방지 보지 연지 인지 백지 단지 사지 진지 연옥 연금 송금 인심 방만 원만 소만 사만 풍만 연유 소유
         단군 풍수 백수 원수 화학 화대 화류 소주 용서 유령 화석 용의 사주 송사 사정 인후 한의 양주 호주 소비 설비 방비 사비 고비 목사 소란 풍경화
         유난 뇌낭 호령 원령 연령 사령 문란 방랑 호랑 관련 목련 공룡 공란 백련 심란 단련 강령 유랑 육룡 사랑 화랑 악령 부랑 맹랑 곽란 마련 고령 당랑 능란 화룡 보령 능지 백도 사마천
-        고자 사기 백설 당기 단기 진기 고기 강도 강기 방기 탁기 송기 진상 설사 온기 맹기 화상 화기 소장 엽기
+        육신 악운 악성 풍경 고자 사기 백설 당기 단기 진기 고기 강도 강기 방기 탁기 송기 진상 설사 온기 맹기 화상 화기 소장 엽기
     `.trim().split(/\s+/));
     // Whole names and given names to skip, in characters: famous wuxia characters (沈浪, 欧阳锋, 傅红雪, 风清扬),
     // and given names that read as plain Chinese words (天空, 风云, 清明, 云霄).
@@ -1583,7 +1583,7 @@
     // v0.2.83: xianxia (선협) given names, taken whole like the wuxia ones: names of immortals and cultivators
     // (玄, 瑶, 璃, 霄) that sound pretty in their Korean reading. None is also a wuxia name.
     const ZH_XX_NAMES = [
-        ...'清玄 云真 昭玄 玄夜 星衍 玄一 天璇 辰玄 清夜 清泽 清晖 云夜 云衍 云一 云璇 云澈 云晖 云珩 云泽 云玄 昭夜 玄衍 玄曜 玄晖 玄隐 玄云 星真 星曜 星舟 辰夜 辰霄 辰晖 辰衍 天隐 天澄 景玄 景夜 景曜 明真 墨玄 墨霄 墨真 慕玄 慕真 宸玄 宸夜 宸晖 宸衍 曦玄 黎玄'.split(' ').map(z => ({ z, g: 'm' })),
+        ...'清玄 云真 昭玄 玄夜 星衍 玄一 天璇 辰玄 清夜 清泽 清晖 云夜 云衍 云一 云璇 云澈 云晖 云珩 云泽 云玄 昭夜 玄衍 玄曜 玄晖 玄隐 玄云 星真 星曜 星舟 辰夜 辰霄 辰晖 辰衍 天隐 天澄 景玄 景夜 景曜 明真 墨玄 墨霄 墨真 慕玄 宸玄 宸夜 宸晖 宸衍 曦玄 黎玄'.split(' ').map(z => ({ z, g: 'm' })),
         ...'清瑶 雪鸾 青璃 月璃 瑶华 绛雪 素霓 清璇 月灵 寒璃 幽兰 若璃 灵烟 灵瑶 青鸢 灵雪 清莹 清汐 雪曦 雪霓 雪月 雪云 雪莹 瑶曦 瑶雪 瑶月 瑶云 瑶莹 瑶璇 绛月 绛鸾 素岚 灵云 寒雪 幽云 若璇 云霓 云灵 冰霓 冰月 冰烟 冰华 紫雪 芷霓 芷雪 兰曦 兰莹 梦鸾 梦烟'.split(' ').map(z => ({ z, g: 'f' })),
         ...'昭隐 云隐 曦真 曦衍'.split(' ').map(z => ({ z, g: 'c' })),
         ...'玄 曜 宸 辰 煜 晖 墨'.split(' ').map(z => ({ z, g: 'm' })),
@@ -1606,7 +1606,10 @@
             const g = zhFamily(rnd, w);
             if (g.fixed) return g;
         }
-        return pick(ZH_WX_FAMILY, rnd);
+        // v0.2.84: 雷 (뇌) comes up a third as often; in Korean it reads like "brain" and stood out.
+        let f = pick(ZH_WX_FAMILY, rnd);
+        if (f.z === '雷' && rnd() < 2 / 3) f = pick(ZH_WX_FAMILY, rnd);
+        return f;
     }
     // The Korean reading of the family name and of the given name (first syllables by the initial rule).
     // After a family name the given name keeps its original sound, as Korean wuxia books write 초류향 (楚留香).
@@ -6196,7 +6199,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.83';
+    const TBD_VERSION = '0.2.84';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
