@@ -3624,3 +3624,64 @@ test('v0.2.79: Chinese wuxia era names', () => {
     assert.ok(e.every(x => /^[A-Z][a-z]+ [A-Z][a-z]+$/.test(x.name) && en.copyName(x) === x.name));
     assert.ok(!en.koAltHtml(e[0]).includes('중국어 소리'));
 });
+
+test('v0.2.83: Chinese xianxia era names', () => {
+    const { api } = load({ lang: 'ko' });
+    const base = { target: 'person', method: 'cache', roots: ['chinese'], parts: ['given', 'family'] };
+    assert.equal(api.zhEra({ zhEra: 'xianxia' }), 'xianxia');
+    const fams = new Set(api.ZH_WX_FAMILY.map(f => f.z));
+    const wx = new Set(api.ZH_WX_NAMES.map(x => x.z));
+    // the list: no name twice, none also a wuxia name or a famous one, all characters known, no skipped word in the reading
+    assert.equal(new Set(api.ZH_XX_NAMES.map(x => x.z)).size, api.ZH_XX_NAMES.length);
+    for (const x of api.ZH_XX_NAMES) {
+        assert.ok(!wx.has(x.z) && !api.ZH_WX_NOT.has(x.z), x.z);
+        assert.ok([...x.z].every(c => api.ZH_WX_GIVEN.some(y => y.t === c) && api.ZH_KO.has(c)), x.z);
+        assert.ok(x.z.length === 1 || (!api.ZH_WX_NOT_KO.has(api.zhKoWord([...x.z])) && !api.ZH_WX_NOT_KO.has([...x.z].map(c => api.ZH_KO.get(c)).join(''))), x.z);
+    }
+    assert.ok(api.ZH_XX_NAMES.length >= 110 && ['m', 'f'].every(g => api.ZH_XX_NAMES.filter(x => x.g === g).length >= 50));
+    assert.ok(api.ZH_WX_NOT.has('魏无羡') && api.ZH_WX_NOT.has('千骨') && api.ZH_WX_NOT.has('玄霄'));
+    const xx = new Set(api.ZH_XX_NAMES.map(x => x.z));
+    let one = 0, total = 0;
+    for (const gender of ['masculine', 'feminine']) {
+        for (let b = 0; b < 10; b++) {
+            const list = api.cacheNames({ ...base, gender, zhEra: 'xianxia' }, 20, [], seeded(4040 + b));
+            assert.equal(list.length, 20);
+            assert.equal(new Set(list.map(n => n.kor.famZ)).size, 20);
+            for (const n of list) {
+                total++;
+                const z = n.kor.chars.join('');
+                if (z.length === 1) one++;
+                assert.ok(fams.has(n.kor.famZ) && xx.has(z), n.kor.hanja);
+                const whole = api.ZH_XX_NAMES.find(x => x.z === z);
+                assert.ok(whole.g === 'c' || whole.g === gender[0], n.kor.hanja);
+                assert.equal(n.kor.era, 'xianxia');
+                assert.equal(n.pieces[1].branch, 'xianxia');
+                assert.ok(n.kor.dok && n.name === n.kor.dok && api.copyName(n) === n.kor.dok, n.kor.hanja);
+                const famK = n.pieces[0].text, givenK = n.pieces[1].text;
+                assert.ok(!api.ZH_WX_NOT_KO.has(famK.slice(-1) + givenK[0]) && !api.ZH_WX_NOT_KO.has(n.kor.dok), n.kor.dok);
+            }
+        }
+    }
+    assert.ok(one / total > 0.1 && one / total < 0.45, `one-character ${one}/${total}`);
+    const solo = api.cacheNames({ ...base, parts: ['given'], gender: 'any', zhEra: 'xianxia' }, 20, [], seeded(9));
+    assert.ok(solo.every(n => n.branch === 'xianxia' && n.name === n.kor.dok && xx.has(n.kor.chars.join(''))));
+    // the line under it, 🔎, 🔄, the review line and Found work as for wuxia
+    const n = api.cacheNames({ ...base, gender: 'feminine', zhEra: 'xianxia' }, 1, [], seeded(12))[0];
+    const alt = api.koAltHtml(n);
+    assert.ok(alt.includes(n.kor.hanja) && alt.includes('중국어 소리') && !alt.includes('>독음<'));
+    assert.deepEqual([...api.checkTargets(n, 'ko').map(t => t.wiki)], ['ko', 'en']);
+    for (const k of [0, 1]) {
+        const p = api.cachePiece(n, k, { ...base, zhEra: 'xianxia' }, [], seeded(6 + k));
+        assert.ok(p && p._kor.era === 'xianxia' && p._name === p._kor.dok);
+        if (k === 1) assert.ok(xx.has(p._kor.chars.join('')));
+    }
+    api.setResults([{ ...n, form: { ...base, zhEra: 'xianxia', gender: 'feminine' } }]);
+    assert.match(api.reviewText(), /Chinese names: Era: Xianxia/);
+    assert.equal(api.foundEntry(n).kor.era, 'xianxia');
+    const html = api.cacheChipsHtml({ ...base, zhEra: 'xianxia' });
+    assert.ok(/data-v="xianxia"/.test(html) && html.includes('선협') && /id="tbd_zhfam" hidden/.test(html));
+    // English screen: pinyin
+    const en = load({ lang: 'en' }).api;
+    const e = en.cacheNames({ ...base, gender: 'masculine', zhEra: 'xianxia' }, 5, [], seeded(3));
+    assert.ok(e.every(x => /^[A-Z][a-z]+ [A-Z][a-z]+$/.test(x.name) && en.copyName(x) === x.name));
+});
