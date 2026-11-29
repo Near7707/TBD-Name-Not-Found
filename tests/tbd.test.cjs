@@ -3581,6 +3581,9 @@ test('v0.2.79: Chinese wuxia era names', () => {
     assert.equal(new Set(api.ZH_WX_NAMES.map(x => x.z)).size, api.ZH_WX_NAMES.length);
     // v0.2.81: no name in the list reads as a skipped word, alone or after a family name
     for (const x of api.ZH_WX_NAMES) assert.ok(x.z.length === 1 || (!api.ZH_WX_NOT_KO.has(api.zhKoWord([...x.z])) && !api.ZH_WX_NOT_KO.has([...x.z].map(c => api.ZH_KO.get(c)).join(''))), x.z);
+    // v0.2.82: 고 + 子 (고자) is skipped, 菀 reads 완
+    assert.ok(api.ZH_WX_NOT_KO.has('고자') && api.ZH_KO.get('菀') === '완');
+    for (const z of ['承衡', '仲远', '灵珂', '婉棠']) assert.ok(!api.ZH_WX_NAMES.some(x => x.z === z), z);
     assert.ok(api.ZH_WX_NAMES.length >= 200 && api.ZH_WX_NAMES.every(x => [...x.z].every(c => api.ZH_WX_GIVEN.some(y => y.t === c) && api.ZH_KO.has(c))));
     assert.ok(compound / total > 0.25 && compound / total < 0.55, `compound ${compound}/${total}`);
     // after a family name the given name keeps its original sound (초류향), alone it takes the initial rule

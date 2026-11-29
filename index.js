@@ -1523,27 +1523,30 @@
         '霁=jì=제=clearing sky=개다', '汐=xī=석=evening tide=저녁 조수', '芸=yún=운=rue=향풀', '英=yīng=영=flower=꽃부리', '萝=luó=라=vine=덩굴',
         '杏=xìng=행=apricot=살구', '桃=táo=도=peach=복숭아', '夭=yāo=요=young and lovely=아리땁다', '琼=qióng=경=fine jade=옥', '微=wēi=미=slight=작다',
         '灵=líng=령=spirit=신령', '犀=xī=서=rhinoceros=무소', '珂=kē=가=white jade=흰 옥', '筝=zhēng=쟁=zither=쟁', '苓=líng=령=herb=도꼬마리',
-        '菀=wǎn=원=lush=무성하다', '婵=chán=선=graceful=곱다', '黛=dài=대=dark eyebrow=눈썹먹', '绯=fēi=비=crimson=붉은빛', '蓁=zhēn=진=luxuriant=우거지다',
+        '菀=wǎn=완=lush=무성하다', '婵=chán=선=graceful=곱다', '黛=dài=대=dark eyebrow=눈썹먹', '绯=fēi=비=crimson=붉은빛', '蓁=zhēn=진=luxuriant=우거지다',
         '霓=ní=예=rainbow=무지개', '衿=jīn=금=collar=옷깃', '欢=huān=환=joy=기쁨', '墨=mò=묵=ink=먹', '予=yǔ=여=give=주다',
         '阑=lán=란=late, railing=난간', '梧=wú=오=parasol tree=벽오동', '南=nán=남=south=남녘', '乔=qiáo=교=tall=높다', '无=wú=무=without=없다',
         '尘=chén=진=dust=티끌', '吟=yín=음=chant=읊다', '星=xīng=성=star=별',
+        '飞=fēi=비=fly=날다', '羽=yǔ=우=feather=깃', '天=tiān=천=sky=하늘', '佑=yòu=우=protect=돕다', '啸=xiào=소=roar=휘파람·울부짖다', '野=yě=야=wild field=들', '霄=xiāo=소=sky=하늘', '朗=lǎng=랑=bright=밝다', '瑶=yáo=요=jade=아름다운 옥', '画=huà=화=painting=그림', '眉=méi=미=eyebrow=눈썹', '玄=xuán=현=dark, deep=그윽하다', '弦=xián=현=string=줄', '时=shí=시=time=때', '舒=shū=서=ease=펴다', '辰=chén=진=star, time=별·때', '以=yǐ=이=by=써', '隐=yǐn=은=hidden=숨다', '洁=jié=결=pure=깨끗하다', '曙=shǔ=서=dawn=새벽', '辉=huī=휘=radiance=빛나다', '振=zhèn=진=rouse=떨치다', '赫=hè=혁=glorious=빛나다', '泰=tài=태=great, peaceful=크다', '河=hé=하=river=강', '湖=hú=호=lake=호수', '霖=lín=림=long rain=장마비',
     ].map(s => { const [t, p, dk, en, ko] = s.split('='); return { t, p, dk, en, ko }; });
     // Whole names: m / f / c (either). v0.2.81: names whose Korean reading is a word (잠지, 세안, 유서, 소동) are out.
     const ZH_WX_NAMES = [
-        ...'怀瑾 怀远 怀安 行之 知行 知远 知白 景安 景澄 慕言 慕远 慕川 书恒 君衡 君远 子衡'.split(' ').map(z => ({ z, g: 'm' })),
-        ...'子谦 子昭 修然 修竹 守拙 守一 承远 承德 明远 明渊 文渊 文昭 文彦 少衡 长卿 长庚'.split(' ').map(z => ({ z, g: 'm' })),
+        ...'怀瑾 怀远 怀安 行之 知行 知远 知白 景澄 慕言 慕远 慕川 书恒 君衡 君远'.split(' ').map(z => ({ z, g: 'm' })),
+        ...'子谦 子昭 修然 修竹 承远 明远 明渊 文渊 文昭 文彦 长卿 长庚'.split(' ').map(z => ({ z, g: 'm' })),
         ...'青衡 青崖 云舟 云峥 越之 彦卿 允之 允中 清晏 晏之 谨言 寒舟 惟中 安之 默之 观澜'.split(' ').map(z => ({ z, g: 'm' })),
-        ...'听澜 叔衡 仲远 季川 孟川 云崖 鹤川 鹤归 鸿远 剑秋 剑平 惊鸿 景言 君安 慕安 承衡'.split(' ').map(z => ({ z, g: 'm' })),
-        ...'书衡 明衡 文衡 安澜 怀谦 景衡 承言 君言 明谦 文谦 修言 云衡 允言 承安 怀衡 君谦'.split(' ').map(z => ({ z, g: 'm' })),
-        ...'允恒 季安'.split(' ').map(z => ({ z, g: 'm' })),
+        ...'听澜 云崖 鹤川 鹤归 鸿远 剑秋 剑平 惊鸿 景言 君安 慕安'.split(' ').map(z => ({ z, g: 'm' })),
+        ...'安澜'.split(' ').map(z => ({ z, g: 'm' })),
+        // v0.2.82: livelier names that sound pretty in their Korean reading
+        ...'云飞 无影 白羽 天佑 啸天 慕云 星野 霄云 白川 天野 天朗 玄羽 无弦 时雨 舒辰 以安 隐洁 曙辉 振赫 衍辉 隐玄 振云 泰允 河辰 云洁 允羽 知云 隐湖 辉云 静玄 玄辰 云霖'.split(' ').map(z => ({ z, g: 'm' })),
         ...'衡 峥 澈 恒 昭 珩 骁 朔 渊 衍 晏 砚 越'.split(' ').map(z => ({ z, g: 'm' })),
         ...'雪笙 疏影 映雪 梦蝶 采薇 如霜 如烟 凌霜 惜月 暮雪 暮云 听雪 听雨 霜华 琴心 青鸾'.split(' ').map(z => ({ z, g: 'f' })),
         ...'鸾音 芷兰 婉宁 清歌 念雪 晴岚 沐雪 月棠 玉笙 凝霜 凝香 秋棠 采莲 素衣 若烟 若云'.split(' ').map(z => ({ z, g: 'f' })),
         ...'雪鸢 紫苏 碧桐 碧落 素婉 婉兮 清漪 霁月 兰心 兰汐 芸香 落英 疏雨 烟萝 云萝 杏雨'.split(' ').map(z => ({ z, g: 'f' })),
-        ...'桃夭 月吟 姝影 微澜 灵犀 灵珂 素言 雪棠 晚棠 清棠 月笙 婉音 兰音 晚吟 清婉 映棠'.split(' ').map(z => ({ z, g: 'f' })),
-        ...'若笙 雪吟 月漪 兰漪 凝烟 暮棠 婉棠 霜吟 月婵 惜棠 若漪'.split(' ').map(z => ({ z, g: 'f' })),
+        ...'桃夭 月吟 姝影 微澜 灵犀 素言 雪棠 晚棠 清棠 月笙 婉音 兰音 晚吟 清婉 映棠'.split(' ').map(z => ({ z, g: 'f' })),
+        ...'若笙 雪吟 月漪 兰漪 凝烟 暮棠 霜吟 月婵 惜棠 若漪'.split(' ').map(z => ({ z, g: 'f' })),
+        ...'月华 清月 雪烟 寒烟 云瑶 寒月 晴雪 月影 烟雨 采月 画眉 雪瑶'.split(' ').map(z => ({ z, g: 'f' })),
         ...'漪 琼 鸢 筝 澜 苓 菀 婵 姝 黛 绯 瑾 蓁 霓'.split(' ').map(z => ({ z, g: 'f' })),
-        ...'清欢 云笙 墨白 归鸿 予安 言川 晏清 星阑 青梧 南乔 知微 静渊 惜之 无尘 云衿 清言'.split(' ').map(z => ({ z, g: 'c' })),
+        ...'清欢 云笙 墨白 归鸿 予安 言川 晏清 星阑 青梧 南乔 知微 静渊 惜之 无尘 云衿 清言 以然'.split(' ').map(z => ({ z, g: 'c' })),
     ];
     // Names to skip, by their Korean reading: Korean words the reading spells (무기 "weapon", 고기 "meat",
     // 소설 "novel", 야설, 자지), wuxia terms (경공, 운기, 소협) and well-known characters (청명, 소봉).
@@ -1565,7 +1568,7 @@
         화풍 용한 원한 호소 사소 인용 양호 연호 양봉 연봉 양도 연도 인도 유도 사도 사악 양해 연해 유해 사해 화해 송해 사진 송진 방비 관비 연비 사비 설비 한우 원기 연기 인기 연연 인연 사연 원천 인천 온천 방명 호명 문명 인명 사명 송영 양성 백성 화성 사백 광도 고파 소파 한파 소경 관창 사창 고전 백전 화전 연설 연월 용지 궁지 고지 방지 보지 연지 인지 백지 단지 사지 진지 연옥 연금 송금 인심 방만 원만 소만 사만 풍만 연유 소유
         단군 풍수 백수 원수 화학 화대 화류 소주 용서 유령 화석 용의 사주 송사 사정 인후 한의 양주 호주 소비 설비 방비 사비 고비 목사 소란 풍경화
         유난 뇌낭 호령 원령 연령 사령 문란 방랑 호랑 관련 목련 공룡 공란 백련 심란 단련 강령 유랑 육룡 사랑 화랑 악령 부랑 맹랑 곽란 마련 고령 당랑 능란 화룡 보령 능지 백도 사마천
-        사기 백설 당기 단기 진기 고기 강도 강기 방기 탁기 송기 진상 설사 온기 맹기 화상 화기 소장 엽기
+        고자 사기 백설 당기 단기 진기 고기 강도 강기 방기 탁기 송기 진상 설사 온기 맹기 화상 화기 소장 엽기
     `.trim().split(/\s+/));
     // Whole names and given names to skip, in characters: famous wuxia characters (沈浪, 欧阳锋, 傅红雪, 风清扬),
     // and given names that read as plain Chinese words (天空, 风云, 清明, 云霄).
@@ -6178,7 +6181,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.81';
+    const TBD_VERSION = '0.2.82';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
