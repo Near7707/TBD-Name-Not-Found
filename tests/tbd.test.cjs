@@ -3564,8 +3564,8 @@ test('v0.2.79: Chinese wuxia era names', () => {
                 // shown by its Korean reading on the Korean screen; copying gives the reading too
                 assert.ok(n.kor.dok && n.name === n.kor.dok, n.kor.hanja);
                 assert.equal(api.copyName(n), n.kor.dok);
-                const g = n.kor.chars.map(c => api.ZH_WX_GIVEN.find(x => x.t === c));
-                assert.ok(g.every(x => x && (x.g === 'c' || x.g === gender[0])), n.kor.hanja);
+                const whole = api.ZH_WX_NAMES.find(x => x.z === n.kor.chars.join(''));
+                assert.ok(whole && (whole.g === 'c' || whole.g === gender[0]), n.kor.hanja);
                 const famK = n.pieces[0].text, givenK = n.pieces[1].text;
                 assert.equal(famK + givenK, n.kor.dok);
                 assert.equal(givenK, n.kor.chars.map(c => api.ZH_KO.get(c)).join(''));
@@ -3576,7 +3576,10 @@ test('v0.2.79: Chinese wuxia era names', () => {
             }
         }
     }
-    assert.ok(one / total > 0.3 && one / total < 0.55, `one-character ${one}/${total}`);
+    assert.ok(one / total > 0.15 && one / total < 0.5, `one-character ${one}/${total}`);
+    // v0.2.80: every name's characters are in the table, no name twice in the list
+    assert.equal(new Set(api.ZH_WX_NAMES.map(x => x.z)).size, api.ZH_WX_NAMES.length);
+    assert.ok(api.ZH_WX_NAMES.length >= 200 && api.ZH_WX_NAMES.every(x => [...x.z].every(c => api.ZH_WX_GIVEN.some(y => y.t === c) && api.ZH_KO.has(c))));
     assert.ok(compound / total > 0.25 && compound / total < 0.55, `compound ${compound}/${total}`);
     // after a family name the given name keeps its original sound (초류향), alone it takes the initial rule
     const fam = api.ZH_WX_FAMILY.find(f => f.z === '楚');
