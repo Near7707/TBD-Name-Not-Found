@@ -1571,10 +1571,12 @@
         단군 풍수 백수 원수 화학 화대 화류 소주 용서 유령 화석 용의 사주 송사 사정 인후 한의 양주 호주 소비 설비 방비 사비 고비 목사 소란 풍경화
         유난 뇌낭 호령 원령 연령 사령 문란 방랑 호랑 관련 목련 공룡 공란 백련 심란 단련 강령 유랑 육룡 사랑 화랑 악령 부랑 맹랑 곽란 마련 고령 당랑 능란 화룡 보령 능지 백도 사마천
         육신 악운 악성 풍경 고자 사기 백설 당기 단기 진기 고기 강도 강기 방기 탁기 송기 진상 설사 온기 맹기 화상 화기 소장 엽기
+        방귀 풍선 임의 연예 맹주 사월리
     `.trim().split(/\s+/));
     // Whole names and given names to skip, in characters: famous wuxia characters (沈浪, 欧阳锋, 傅红雪, 风清扬),
     // and given names that read as plain Chinese words (天空, 风云, 清明, 云霄).
-    const ZH_WX_NOT = new Set('柳如烟 沈浪 欧阳锋 傅红雪 风清扬 清扬 红雪 天空 天龙 风云 风尘 风浪 风寒 风雷 清明 清白 清空 清风 清心 青海 清海 云霄 云烟 云海 冰霜 玉兰 碧玉 红玉 青霜 清霜 剑刀 剑锋 天鹰 夜莺 秋香 红心 海风'.split(' '));
+    // v0.2.85: 傅恒, a well-known Qing-era figure (from dramas).
+    const ZH_WX_NOT = new Set('柳如烟 傅恒 沈浪 欧阳锋 傅红雪 风清扬 清扬 红雪 天空 天龙 风云 风尘 风浪 风寒 风雷 清明 清白 清空 清风 清心 青海 清海 云霄 云烟 云海 冰霜 玉兰 碧玉 红玉 青霜 清霜 剑刀 剑锋 天鹰 夜莺 秋香 红心 海风'.split(' '));
     const ZH_WX_CHARS = new Map(ZH_WX_GIVEN.map(c => [c.t, c]));
     // Their Korean readings join ZH_KO (characters it already has keep their reading).
     for (const f of ZH_WX_FAMILY) if (!ZH_KO.has(f.z)) ZH_KO.set(f.z, f.ko);
@@ -1584,7 +1586,7 @@
     // (玄, 瑶, 璃, 霄) that sound pretty in their Korean reading. None is also a wuxia name.
     const ZH_XX_NAMES = [
         ...'清玄 云真 昭玄 玄夜 星衍 玄一 天璇 辰玄 清夜 清泽 清晖 云夜 云衍 云一 云璇 云澈 云晖 云珩 云泽 云玄 昭夜 玄衍 玄曜 玄晖 玄隐 玄云 星真 星曜 星舟 辰夜 辰霄 辰晖 辰衍 天隐 天澄 景玄 景夜 景曜 明真 墨玄 墨霄 墨真 慕玄 宸玄 宸夜 宸晖 宸衍 曦玄 黎玄'.split(' ').map(z => ({ z, g: 'm' })),
-        ...'清瑶 雪鸾 青璃 月璃 瑶华 绛雪 素霓 清璇 月灵 寒璃 幽兰 若璃 灵烟 灵瑶 青鸢 灵雪 清莹 清汐 雪曦 雪霓 雪月 雪云 雪莹 瑶曦 瑶雪 瑶月 瑶云 瑶莹 瑶璇 绛月 绛鸾 素岚 灵云 寒雪 幽云 若璇 云霓 云灵 冰霓 冰月 冰烟 冰华 紫雪 芷霓 芷雪 兰曦 兰莹 梦鸾 梦烟'.split(' ').map(z => ({ z, g: 'f' })),
+        ...'清瑶 雪鸾 青璃 月璃 瑶华 绛雪 素霓 清璇 月灵 寒璃 幽兰 若璃 灵烟 灵瑶 青鸢 灵雪 清莹 清汐 雪曦 雪霓 雪月 雪云 雪莹 瑶曦 瑶月 瑶云 瑶莹 瑶璇 绛月 绛鸾 素岚 灵云 寒雪 幽云 若璇 云霓 云灵 冰霓 冰月 冰烟 冰华 紫雪 芷霓 芷雪 兰曦 兰莹 梦鸾 梦烟'.split(' ').map(z => ({ z, g: 'f' })),
         ...'昭隐 云隐 曦真 曦衍'.split(' ').map(z => ({ z, g: 'c' })),
         ...'玄 曜 宸 辰 煜 晖 墨'.split(' ').map(z => ({ z, g: 'm' })),
         ...'瑶 汐 鸾 璇 曦'.split(' ').map(z => ({ z, g: 'f' })),
@@ -6199,7 +6201,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.84';
+    const TBD_VERSION = '0.2.85';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
