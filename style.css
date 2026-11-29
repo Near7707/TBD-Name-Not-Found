@@ -198,13 +198,13 @@
 }
 #tbd_panel .tbd-chip[aria-pressed="false"] { color: var(--tbd-dim); }
 /* Parts of a found name: tap to copy one, 🔄 to swap one. Wraps on phones. */
-.tbd-pieces { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+/* v0.2.86: pieces look as small as the ARCHIVE tag; each button keeps a taller invisible tap area (::after). */
+.tbd-pieces { display: flex; flex-wrap: wrap; gap: 10px 4px; margin-top: 6px; }
 .tbd-piece {
     display: inline-flex;
     max-width: 100%;
     border: 1px solid var(--tbd-line);
-    border-radius: 6px;
-    overflow: hidden;
+    border-radius: 4px;
 }
 #tbd_panel .tbd-piece button {
     background: transparent;
@@ -212,23 +212,36 @@
     margin: 0;
     color: var(--tbd-fg);
     font-family: inherit;
-    font-size: 13px;
-    min-height: 30px;
+    font-size: 11px;
+    min-height: 20px;
+    line-height: 18px;
+    position: relative;
     cursor: pointer;
     touch-action: manipulation;
 }
+#tbd_panel .tbd-piece button::after { content: ''; position: absolute; left: 0; right: 0; top: -5px; bottom: -5px; }
 /* Two clearly separate parts: [⧉ name | 🔄]. The swap side gets its own tint and a solid divider. */
-#tbd_panel .tbd-piece-copy { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; min-width: 0; }
-#tbd_panel .tbd-piece-copy i { flex: none; font-size: 10px; color: var(--tbd-dim); }
+#tbd_panel .tbd-piece-copy { display: inline-flex; align-items: center; gap: 4px; padding: 0 6px; min-width: 0; border-radius: 3px 0 0 3px; }
+#tbd_panel .tbd-piece-copy:last-child { border-radius: 3px; }
+#tbd_panel .tbd-piece-copy i { flex: none; font-size: 9px; color: var(--tbd-dim); }
 #tbd_panel .tbd-piece-copy span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #tbd_panel .tbd-piece-roll {
-    flex: none; width: 32px; padding: 0;
+    flex: none; width: 22px; padding: 0; border-radius: 0 3px 3px 0;
     border-left: 1px solid var(--tbd-dim) !important;
     background: rgba(127, 127, 127, .14) !important;
     background: color-mix(in srgb, var(--tbd-accent) 14%, transparent) !important;
     color: var(--tbd-fg); font-size: 11px;
 }
-#tbd_panel .tbd-piece-roll i { font-size: 11px; }
+#tbd_panel .tbd-piece-roll i { font-size: 9px; }
+/* v0.2.86: epithet / Dao name above the name. */
+.tbd-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; margin-bottom: 1px; }
+#tbd_panel .tbd-title-btn {
+    background: transparent; border: 0; padding: 0; margin: 0; min-height: 0;
+    font-family: inherit; font-size: 15px; font-weight: bold; letter-spacing: .5px;
+    color: var(--tbd-accent); cursor: pointer; text-align: left; touch-action: manipulation;
+}
+#tbd_panel .tbd-title-btn:hover, #tbd_panel .tbd-title-btn:focus-visible { text-decoration: underline; }
+.tbd-title-sub { font-size: 12px; font-weight: normal; color: var(--tbd-dim); }
 #tbd_panel .tbd-piece-copy:hover i { color: var(--tbd-accent); }
 #tbd_panel .tbd-piece button:hover { color: var(--tbd-accent); }
 #tbd_panel .tbd-piece-roll[disabled] { opacity: .35; cursor: default; }

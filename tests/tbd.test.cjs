@@ -3692,3 +3692,51 @@ test('v0.2.83: Chinese xianxia era names', () => {
     const e = en.cacheNames({ ...base, gender: 'masculine', zhEra: 'xianxia' }, 5, [], seeded(3));
     assert.ok(e.every(x => /^[A-Z][a-z]+ [A-Z][a-z]+$/.test(x.name) && en.copyName(x) === x.name));
 });
+
+test('v0.2.86: epithets and Dao names (Titles chip)', () => {
+    const { api } = load({ lang: 'ko' });
+    const base = { target: 'person', method: 'cache', roots: ['chinese'], ckinds: ['common'], parts: ['given', 'family'] };
+    assert.ok(api.ZH_TITLE_FRONT.wuxia.length >= 50 && api.ZH_TITLE_FRONT.xianxia.length >= 40);
+    for (const e of ['wuxia', 'xianxia']) for (const f of api.ZH_TITLE_FRONT[e]) {
+        assert.ok(f.z.length === 2 && f.ko.length === 2 && f.p && f.en && ['c', 'm', 'f'].includes(f.g), f.z);
+        assert.ok(!api.ZH_WX_NOT_KO.has(f.ko), f.ko);
+    }
+    // Off by default, and off changes nothing; Today names never get one.
+    const off = api.cacheNames({ ...base, zhEra: 'wuxia', gender: 'masculine' }, 20, [], seeded(2030));
+    assert.ok(off.every(n => !n.title));
+    assert.deepEqual(api.cacheNames({ ...base, zhEra: 'wuxia', zhTitle: 'off', gender: 'masculine' }, 20, [], seeded(2030)).map(n => n.name), off.map(n => n.name));
+    assert.ok(api.cacheNames({ ...base, zhEra: 'now', zhTitle: 'on' }, 20, [], seeded(2030)).every(n => !n.title));
+    for (const era of ['wuxia', 'xianxia']) for (let b = 0; b < 20; b++) {
+        const g = b % 2 ? 'masculine' : 'feminine';
+        for (const n of api.cacheNames({ ...base, parts: b % 4 ? ['given', 'family'] : ['given'], zhEra: era, zhTitle: 'on', gender: g }, 20, [], seeded(2030 + b))) {
+            const t = n.title;
+            assert.ok(t && t.era === era && t.z.length >= 3 && t.ko.length === t.z.length && t.en && t.p, JSON.stringify(n.name));
+            const used = (n.kor.famZ || '') + n.kor.chars.join('');
+            assert.ok(![...t.z].some(c => used.includes(c)), `${n.name} ${t.z}`);
+            assert.ok(!api.ZH_TITLE_NOT.has(t.z) && !api.ZH_WX_NOT_KO.has(t.ko), t.z);
+            if (g === 'masculine') assert.ok(!/仙子|女侠|魔女|罗刹|元君/.test(t.z), t.z);
+            else assert.ok(!/公子|魔君|剑客|道人|散人|郎|王/.test(t.z), t.z);
+        }
+    }
+    // Shown above the name, copied alone, kept in Found and in Copy all.
+    const form = { ...base, zhEra: 'wuxia', zhTitle: 'on', gender: 'masculine' };
+    const [n] = api.cacheNames(form, 1, [], seeded(41));
+    const html = api.titleHtml(n);
+    assert.ok(html.includes(`「${n.title.ko}」`) && html.includes(n.title.z) && html.includes(`data-v="${n.title.ko}"`));
+    api.setResults([{ ...n, form }]);
+    const res = api.resultsHtml();
+    assert.ok(res.indexOf('tbd-title-btn') > 0 && res.indexOf('tbd-title-btn') < res.indexOf('class="tbd-name"'));
+    assert.match(api.reviewText(), /Era: Wuxia, titles/);
+    assert.ok(api.reviewText().includes(`title: ${n.title.z} · ${n.title.p} · ${n.title.ko} · ${n.title.en}`));
+    assert.equal(api.foundEntry({ ...n, form }).title.ko, n.title.ko);
+    // The chip: only for Wuxia / Xianxia, tip only when on.
+    const chip = api.zhTitleHtml({ ...base, zhEra: 'xianxia', zhTitle: 'on' });
+    assert.ok(/data-chip="zhtitle" data-v="on" aria-pressed="true"/.test(chip) && !/id="tbd_zhtitle" hidden/.test(chip) && !/id="tbd_zhtitle_tip" hidden/.test(chip) && chip.includes('도호'));
+    assert.ok(/id="tbd_zhtitle" hidden/.test(api.zhTitleHtml({ ...base, zhEra: 'now' })));
+    assert.ok(/id="tbd_zhtitle_tip" hidden/.test(api.zhTitleHtml({ ...base, zhEra: 'wuxia' })));
+    assert.ok(api.cacheChipsHtml({ ...base, zhEra: 'wuxia' }).includes('id="tbd_zhtitle"'));
+    // English screen: the English title is big, pinyin small.
+    const en = load({ lang: 'en' }).api;
+    const [m] = en.cacheNames({ ...base, zhEra: 'xianxia', zhTitle: 'on', gender: 'feminine' }, 1, [], seeded(9));
+    assert.ok(en.titleHtml(m).includes(`「${m.title.en}」`) && en.titleHtml(m).includes(m.title.p) && /^(Master|Perfected|Fairy|Lady) /.test(m.title.en));
+});
