@@ -3956,7 +3956,7 @@ test('v0.2.92: Latin Today gives real Italian names (Archive)', () => {
     assert.ok(old.every(n => !n.latNow));
     assert.equal(api.rootEra({}), 'old');
     assert.equal(api.rootEra({ rootEra: { latin: 'bogus' } }), 'old');
-    assert.deepEqual({ ...api.rootEraClean({ rootEra: { latin: 'now', greek: 'now' } }) }, { latin: 'now', germanic: 'now' });
+    assert.deepEqual({ ...api.rootEraClean({ rootEra: { latin: 'now', greek: 'now' } }) }, { latin: 'now', germanic: 'now', norman: 'now' });
     assert.deepEqual({ ...api.rootEraClean({ rootEra: { latin: 'old' } }) }, {});
     // Today boards: real names from the lists, gender fits, no doubles, no famous pairs.
     const base = { target: 'person', method: 'cache', roots: ['latin'], ckinds: ['common'], rootEra: { latin: 'now' } };
@@ -4077,8 +4077,8 @@ test('v0.2.94: Germanic Today gives real German names; one Era row for the Weste
     }
     assert.ok(!D.m.some(x => D.f.some(y => y.t === x.t)));
     // One switch: Today turns on every root with a list; old saved values still read.
-    assert.deepEqual({ ...api.rootEraClean({ rootEra: { latin: 'now' } }) }, { latin: 'now', germanic: 'now' });
-    assert.deepEqual({ ...api.rootEraClean({ rootEra: { germanic: 'now' } }) }, { latin: 'now', germanic: 'now' });
+    assert.deepEqual({ ...api.rootEraClean({ rootEra: { latin: 'now' } }) }, { latin: 'now', germanic: 'now', norman: 'now' });
+    assert.deepEqual({ ...api.rootEraClean({ rootEra: { germanic: 'now' } }) }, { latin: 'now', germanic: 'now', norman: 'now' });
     assert.equal(api.rootEra({ rootEra: { latin: 'now' } }, 'germanic'), 'now');
     assert.equal(api.rootEra({ rootEra: { latin: 'now' } }, 'norse'), 'old');
     // Old (default) stays old.
@@ -4175,4 +4175,92 @@ test('v0.2.95: German Today lists give one form of a given name (Sophia or Sophi
         for (const n of list) { const k = key[n.pieces[0].text]; if (k === undefined) continue; if (seen.has(k)) pairs++; seen.add(k); }
     }
     assert.equal(pairs, 0);
+});
+
+test('v0.2.96: Norman Today gives real French names (Jean-Pierre, Le Gall, one Lefebvre)', () => {
+    const { api } = load({ lang: 'ko' });
+    const en = load({ lang: 'en' }).api;
+    const D = api.FRENCH_NOW.fr;
+    // Data: enough names, no doubles, every row has a meaning and a known origin; French spelling kept.
+    assert.ok(D.m.length >= 90 && D.f.length >= 90 && D.family.length >= 100, `${D.m.length} ${D.f.length} ${D.family.length}`);
+    const word = /^[A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ]+(?:[- ][A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ]+)?$/;
+    for (const list of [D.m, D.f, D.family]) {
+        assert.equal(new Set(list.map(x => x.t)).size, list.length);
+        for (const x of list) assert.ok(word.test(x.t) && x.en && x.ko && x.from && !/\(/.test(x.en), JSON.stringify(x));
+    }
+    assert.ok(!D.m.some(x => D.f.some(y => y.t === x.t)));
+    assert.ok(D.m.some(x => x.t === 'Jean-Pierre') && D.f.some(x => x.t === 'Anne-Sophie') && D.family.some(x => x.t === 'Le Gall'));
+    assert.ok(D.f.some(x => x.t === 'Chloé') && D.family.some(x => x.t === 'Lefèvre'));
+    // Every origin has a name on screen.
+    for (const x of [...D.m, ...D.f, ...D.family]) assert.ok(x.from === 'fr' || api.LAT_FROM[x.from], x.t + ' ' + x.from);
+    // One switch turns Norman on too; old (default) stays old.
+    assert.equal(api.rootEra({ rootEra: { latin: 'now' } }, 'norman'), 'now');
+    const nform = { target: 'person', method: 'cache', roots: ['norman'], ckinds: ['common'], parts: ['given', 'family'] };
+    assert.ok(api.cacheNames(nform, 20, [], seeded(2030)).every(n => !n.latNow));
+    // Today boards: names from the lists, gender fits, no doubles, one spelling of a family name and one form of a given name.
+    const base = { ...nform, rootEra: { latin: 'now', germanic: 'now', norman: 'now' } };
+    const key = {};
+    api.FR_SAME.forEach((g, i) => g.split(' ').forEach(t => { key[t] = i; }));
+    for (const t of Object.keys(key)) assert.ok(D.m.some(x => x.t === t) || D.f.some(x => x.t === t), t);
+    let pairs = 0;
+    for (const gender of ['any', 'masculine', 'feminine']) for (let b = 0; b < 5; b++) {
+        const list = api.cacheNames({ ...base, gender }, 20, [], seeded(2030 + b));
+        assert.equal(list.length, 20);
+        assert.equal(new Set(list.map(n => n.name)).size, 20);
+        assert.equal(new Set(list.map(n => api.frFamKey(n.pieces[n.pieces.length - 1]))).size, 20, list.map(n => n.name).join(', '));
+        const seen = new Set();
+        for (const n of list) {
+            assert.ok(n.latNow === 'fr' && n.root === 'norman' && n.cache && n.kind === 'common', JSON.stringify(n));
+            const [gv, fm] = n.pieces;
+            assert.ok(D[n.gender].some(x => x.t === gv.text), gv.text);
+            assert.ok(D.family.some(x => x.t === fm.text), fm.text);
+            if (gender === 'masculine') assert.equal(n.gender, 'm');
+            if (gender === 'feminine') assert.equal(n.gender, 'f');
+            assert.equal(fm.branch, 'nowfr');
+            assert.ok(!api.FR_NOW_NOT.has(n.name.toLowerCase()), n.name);
+            assert.notEqual(gv.text, fm.text);
+            const k = key[gv.text];
+            if (k !== undefined) { if (seen.has(k)) pairs++; seen.add(k); }
+        }
+    }
+    assert.equal(pairs, 0);
+    for (const [a, b] of [['Lefèvre', 'Lefebvre'], ['Leroux', 'Le Roux'], ['Roux', 'Le Roux'], ['Leclerc', 'Leclercq'], ['Gautier', 'Gauthier'], ['Renaud', 'Renault'], ['Dupuy', 'Dupuis'], ['Dupont', 'Dupond']])
+        assert.equal(api.frFamKey({ text: a }), api.frFamKey({ text: b }), a + b);
+    assert.notEqual(api.frFamKey({ text: 'Fabre' }), api.frFamKey({ text: 'Faure' }));
+    assert.notEqual(api.frFamKey({ text: 'Lemoine' }), api.frFamKey({ text: 'Lecomte' }));
+    // German lists keep their own groups (Sophia / Sophie) and Italian ones none.
+    assert.ok(api.DE_SAME.includes('Sophia Sophie') && !api.NOW_SAME.it);
+    // Given name only; 🔄 on one part stays French and the same gender.
+    const solo = api.cacheNames({ ...base, parts: ['given'] }, 20, [], seeded(2030));
+    for (const n of solo) assert.ok(!n.pieces && n.branch === 'nowfr' && n.latNow === 'fr', JSON.stringify(n));
+    const src = api.cacheNames({ ...base, gender: 'feminine' }, 1, [], seeded(2036))[0];
+    for (let k = 0; k < 2; k++) for (let i = 0; i < 8; i++) {
+        const p = api.cachePiece(src, k, base, [], seeded(2040 + i));
+        assert.ok(p && p.text !== src.pieces[k].text && (k ? D.family : D.f).some(x => x.t === p.text), JSON.stringify(p));
+    }
+    // Merge runs as Split; Latin + Germanic + Norman Split gives each its country.
+    const mform = { ...base, roots: ['norman', 'celtic'], rootMix: 'merge' };
+    assert.equal(api.latMergeOff(mform), true);
+    const three = api.cacheNames({ ...base, roots: ['latin', 'germanic', 'norman'], rootMix: 'split' }, 21, [], seeded(2032));
+    for (const c of ['it', 'de', 'fr']) assert.ok(three.some(n => n.latNow === c), c);
+    // Places stay as before.
+    const pl = { target: 'place', method: 'cache', roots: ['norman'], kind: 'town' };
+    assert.equal(JSON.stringify(api.cacheNames({ ...pl, rootEra: { norman: 'now' } }, 20, [], seeded(2035))), JSON.stringify(api.cacheNames(pl, 20, [], seeded(2035))));
+    // Screens: France today once; origins in the fragment line; Copy all; Found; the Era note names France.
+    const n = { ...api.nowOne({ ...base, gender: 'masculine' }, 'norman', seeded(5)), form: base };
+    n.pieces[0] = { role: 'given', text: 'Louis', frags: [{ t: 'Louis', en: 'famous in battle (Germanic)', ko: '싸움에서 이름난 (게르만어)' }] };
+    const fh = api.fragsHtml(n);
+    assert.equal((fh.match(/요즘 프랑스/g) || []).length, 1);
+    assert.match(en.fragsHtml(n), /France today/);
+    const rv = api.reviewText([n]);
+    assert.match(rv, /Norman \/ French names: Era: Today \(France, common names\)/);
+    assert.match(rv, /real name list: France today/);
+    const fe = api.foundEntry(n);
+    assert.ok(fe.latNow === 'fr' && fe.pieces[1].branch === 'nowfr');
+    const fs = api.foundEntry({ ...solo[0], form: base });
+    assert.ok(fs.latNow === 'fr' && fs.branch === 'nowfr');
+    assert.match(api.latEraHtml({ ...base, roots: ['norman', 'celtic'] }), /노르만은 프랑스/);
+    assert.match(api.latEraHtml({ ...base, roots: ['norman', 'celtic'] }), /켈트: 아직 요즘 목록이 없어서 옛날로 뽑아요/);
+    assert.doesNotMatch(api.latEraHtml({ ...base, roots: ['norman'] }), /아직 요즘 목록이 없어서/);
+    assert.match(en.latEraHtml({ ...base, roots: ['norman'] }), /Norman: France/);
 });
