@@ -117,7 +117,7 @@
             cacheEmpty: 'No new names left in the archive for these choices. Try other roots or conditions.',
             needPick: { roots: 'Pick at least one root.', kinds: 'Pick at least one kind of name.', koreanPlace: 'Korean has no place names yet. Pick another root too.', zhPlace: 'Chinese has no place names yet. Pick another root too.', koKinds: 'Pick at least one kind of Korean name.', koPlaceKinds: 'Pick at least one kind of Korean place name.' },
             koRare: 'rare family name', koRareTip: 'Fewer than 10,000 people have this family name (2015 Korean census).',
-            koNote: { mix: 'Using Split for now: Korean names can\'t be blended with another root.', place: 'Native Korean names don\'t fit countries, cities, buildings, forts or planets; those boards use hanja names.', kind: 'The kinds of name above are for the other roots. Korean names are family + given only; middle names and special names aren\'t added.' }, koKindLabel: 'Korean names', koKind: { hanja: 'Hanja names', pure: 'Native Korean names' }, koKindTip: 'Both on: mixed.', koPlaceLabel: 'Korean places', koPlaceKind: { hanja: 'Hanja places', pure: 'Native Korean places' }, koEraLabel: 'Era', koEra: { now: 'Today', sam: 'Three Kingdoms', joseon: 'Goryeo–Joseon' }, koEraTip: { now: '', sam: 'Three Kingdoms: old family names like Eulji and Heukchi, old endings like -bu and -hui. Famous figures of the time are left out.', joseon: 'Goryeo–Joseon: hanja names like old scholar families; women get old endings like -ok, -hyang, -wol, -rye. Famous figures of the time are left out.' }, koEraPure: 'Old-era names are hanja names only, so native Korean names aren\'t used now.', zhNote: { mix: 'Using Split for now: Chinese names and places can\'t be blended with another root.', place: 'Chinese has no place names yet; place boards use the other roots.', kind: 'The kinds of name above are for the other roots. Chinese names are family + given only.' }, zhDok: 'Korean reading', zhEra: { now: 'Today', wuxia: 'Wuxia', xianxia: 'Xianxia' }, zhEraTip: { now: '', wuxia: 'Wuxia: two-character family names like Murong and Nangong, and martial-story characters for sword, wind and snow. Famous wuxia characters are left out.', xianxia: 'Xianxia: the same two-character family names, with names of immortals and cultivators (玄, 瑶, 璃, 霄). Famous xianxia characters are left out.' }, zhTitleLabel: 'Titles', zhTitle: { off: 'Off', on: 'On', only: 'Titles only' }, zhTitleTip: { wuxia: 'On: an epithet like Iron-Blood Sword above each name. Tap it to copy just the epithet.', xianxia: 'On: a Dao name like Master Clear Void above each name. Tap it to copy just the Dao name.' }, zhTitleOnlyTip: { wuxia: 'Titles only: just epithets like Iron-Blood Sword, no names. Family and given name aren\'t used.', xianxia: 'Titles only: just Dao names like Master Clear Void, no names. Family and given name aren\'t used.' }, titleKind: { wuxia: 'Epithet', xianxia: 'Dao name' }, zhSound: 'Chinese sound', zhSoundTip: 'The Chinese sound written in Hangul.', zhDokTip: 'The characters read the Korean way.', zhFamLabel: 'Chinese family names', zhFamTip: { real: 'Like real life: Wang, Li, Zhang, Liu and Chen about one in three.', mid: 'Balanced: Wang, Li, Zhang, Liu and Chen about one in seven; the rest spread out.', even: 'Even: all 105 family names equally.' }, koFamLabel: 'Family names', koFam: { real: 'Like real life', mid: 'Balanced', even: 'Even' }, koFamTip: { real: 'Like real life: mostly Kim, Lee, Park; rare family names hardly ever.', mid: 'Balanced: common family names like Kim, Lee, Park about one in three; rare ones now and then.', even: 'Even: all 115 family names equally; rare ones come up often.' }, needErr: m => `400 — ${m}`,
+            koNote: { mix: 'Using Split for now: Korean names can\'t be blended with another root.', place: 'Native Korean names don\'t fit countries, cities, buildings, forts or planets; those boards use hanja names.', kind: 'The kinds of name above are for the other roots. Korean names are family + given only; middle names and special names aren\'t added.' }, koKindLabel: 'Korean names', koKind: { hanja: 'Hanja names', pure: 'Native Korean names' }, koKindTip: 'Both on: mixed.', koPlaceLabel: 'Korean places', koPlaceKind: { hanja: 'Hanja places', pure: 'Native Korean places' }, koEraLabel: 'Era', koEra: { now: 'Today', sam: 'Three Kingdoms', joseon: 'Goryeo–Joseon' }, koEraTip: { now: '', sam: 'Three Kingdoms: old family names like Eulji and Heukchi, old endings like -bu and -hui. Famous figures of the time are left out.', joseon: 'Goryeo–Joseon: hanja names like old scholar families; women get old endings like -ok, -hyang, -wol, -rye. Famous figures of the time are left out.' }, koEraPure: 'Old-era names are hanja names only, so native Korean names aren\'t used now.', zhNote: { mix: 'Using Split for now: Chinese names and places can\'t be blended with another root.', place: 'Chinese has no place names yet; place boards use the other roots.', kind: 'The kinds of name above are for the other roots. Chinese names are family + given only.' }, zhDok: 'Korean reading', zhEra: { now: 'Today', wuxia: 'Wuxia', xianxia: 'Xianxia' }, zhEraTip: { now: '', wuxia: 'Wuxia: two-character family names like Murong and Nangong, and martial-story characters for sword, wind and snow. Famous wuxia characters are left out.', xianxia: 'Xianxia: the same two-character family names, with names of immortals and cultivators (玄, 瑶, 璃, 霄). Famous xianxia characters are left out.' }, zhTitleLabel: 'Titles', zhTitle: { off: 'Off', on: 'On', only: 'Titles only' }, zhTitleTip: { wuxia: 'On: an epithet like Iron-Blood Sword above each name. Tap it to copy just the epithet.', xianxia: 'On: a Dao name like Master Clear Void above each name. Tap it to copy just the Dao name.' }, zhTitleOnlyTip: { wuxia: 'Titles only: just epithets like Iron-Blood Sword, no names. Family and given name aren\'t used.', xianxia: 'Titles only: just Dao names like Master Clear Void, no names. Family and given name aren\'t used.' }, titleKind: { wuxia: 'Epithet', xianxia: 'Dao name' }, zhPlaceEraTip: { now: '', wuxia: 'Wuxia places: martial-story names like Qingyun Valley and Luoyan Peak. About one in ten is a famous place of the genre (Mount Hua, Peach Blossom Island), kept and marked. The Korean screen shows the Korean reading.', xianxia: 'Xianxia places: immortal realms, palaces and grotto abodes. About one in ten is a famous place of myth or story (Penglai, Kunlun), kept and marked. The Korean screen shows the Korean reading.' }, famousTag: { wuxia: 'famous in wuxia', xianxia: 'famous in xianxia' }, famousTip: { real: 'A real place, well known from wuxia stories.', story: 'A place from well-known stories of the genre.', myth: 'A place from Chinese myth and legend.' }, zhSound: 'Chinese sound', zhSoundTip: 'The Chinese sound written in Hangul.', zhDokTip: 'The characters read the Korean way.', zhFamLabel: 'Chinese family names', zhFamTip: { real: 'Like real life: Wang, Li, Zhang, Liu and Chen about one in three.', mid: 'Balanced: Wang, Li, Zhang, Liu and Chen about one in seven; the rest spread out.', even: 'Even: all 105 family names equally.' }, koFamLabel: 'Family names', koFam: { real: 'Like real life', mid: 'Balanced', even: 'Even' }, koFamTip: { real: 'Like real life: mostly Kim, Lee, Park; rare family names hardly ever.', mid: 'Balanced: common family names like Kim, Lee, Park about one in three; rare ones now and then.', even: 'Even: all 115 family names equally; rare ones come up often.' }, needErr: m => `400 — ${m}`,
             polishTag: 'AI polished', polishTip: 'Built from name fragments, then the AI smoothed the sound a little. The meanings are from the archive, not the AI.',
             keptTip: 'Built from name fragments. The AI read it and left the spelling as it was; the reading and note are from the AI.',
             polishWas: 'was', polishing: 'Polishing…',
@@ -256,7 +256,7 @@
             cacheEmpty: '이 조건으론 아카이브에서 새 이름을 더 못 찾았어요. 뿌리나 조건을 바꿔 보세요.',
             needPick: { roots: '뿌리를 하나 이상 골라 주세요.', kinds: '이름 종류를 하나 이상 골라 주세요.', koreanPlace: '한국 지명은 아직 없어요. 다른 뿌리도 골라 주세요.', zhPlace: '중국 지명은 아직 없어요. 다른 뿌리도 골라 주세요.', koKinds: '한국 이름 종류를 하나 이상 골라 주세요.', koPlaceKinds: '한국 지명 종류를 하나 이상 골라 주세요.' },
             koRare: '희귀 성', koRareTip: '이 성을 가진 사람이 1만 명이 안 돼요(2015년 인구주택총조사).',
-            koNote: { mix: '지금은 Split로 뽑아요: 한국 이름은 다른 뿌리와 섞을 수 없어요.', place: '나라·도시·건물·요새·행성 판에선 순우리말 지명이 안 어울려서 한자 지명으로 뽑아요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 한국 이름은 성 + 이름으로만 만들고, 미들네임·특수한 이름은 안 붙어요.' }, koKindLabel: '한국 이름', koKind: { hanja: '한자 이름', pure: '순우리말 이름' }, koKindTip: '둘 다 켜면 섞어서 뽑아요.', koPlaceLabel: '한국 지명', koPlaceKind: { hanja: '한자 지명', pure: '순우리말 지명' }, koEraLabel: '시대 느낌', koEra: { now: '요즘', sam: '삼국풍', joseon: '고려·조선풍' }, koEraTip: { now: '', sam: '삼국풍: 을지·흑치 같은 옛 성과 -부·-희 같은 옛 이름 끝. 그 시대 유명 인물 이름은 안 나와요.', joseon: '고려·조선풍: 옛 양반 이름 같은 한자 조합, 여자는 -옥·-향·-월·-례 같은 옛 끝. 그 시대 유명 인물 이름은 안 나와요.' }, koEraPure: '옛 시대 느낌은 한자 이름으로만 뽑아요. 지금은 순우리말 이름을 안 써요.', zhNote: { mix: '지금은 Split로 뽑아요: 중국 이름·지명은 다른 뿌리와 섞을 수 없어요.', place: '중국 지명은 아직 없어요. 장소 판에선 다른 뿌리만 써요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 중국 이름은 성 + 이름으로만 만들어요.' }, zhDok: '독음', zhEra: { now: '요즘', wuxia: '무협', xianxia: '선협' }, zhEraTip: { now: '', wuxia: '무협: 모용·남궁 같은 복성과 검·풍·설 같은 무협 글자. 한국어 화면에선 한국식 독음으로 크게 보이고, 복사도 독음으로 해요. 유명 무협 인물 이름은 안 나와요.', xianxia: '선협: 무협과 같은 복성에 현·요·리·소 같은 신선·수도자 느낌 이름. 한국어 화면에선 한국식 독음으로 크게 보이고, 복사도 독음으로 해요. 유명 선협 인물 이름은 안 나와요.' }, zhTitleLabel: '호 붙이기', zhTitle: { off: '안 붙임', on: '붙임', only: '호만' }, zhTitleTip: { wuxia: '붙임: 이름 위에 철혈검 같은 별호가 붙어요. 누르면 별호만 복사돼요.', xianxia: '붙임: 이름 위에 청허자 같은 도호가 붙어요. 누르면 도호만 복사돼요.' }, zhTitleOnlyTip: { wuxia: '호만: 이름 없이 철혈검 같은 별호만 뽑아요. 성·이름 칸은 안 써요.', xianxia: '호만: 이름 없이 청허자 같은 도호만 뽑아요. 성·이름 칸은 안 써요.' }, titleKind: { wuxia: '별호', xianxia: '도호' }, zhSound: '중국어 소리', zhSoundTip: '중국어 소리를 한글로 적은 것이에요.', zhDokTip: '한자를 한국식으로 읽은 것이에요. 복사하면 이름 뒤 괄호에 같이 들어가요.', zhFamLabel: '중국 성 비율', zhFamTip: { real: '실제처럼: 왕·리·장·류·천이 셋에 하나쯤 나와요.', mid: '적당히: 왕·리·장·류·천이 일곱에 하나쯤, 나머지는 고르게.', even: '골고루: 105개 성을 모두 같은 비율로 뽑아요.' }, koFamLabel: '성 비율', koFam: { real: '실제처럼', mid: '적당히', even: '골고루' }, koFamTip: { real: '실제처럼: 김·이·박이 대부분이고, 희귀 성은 거의 안 나와요.', mid: '적당히: 김·이·박 같은 흔한 성이 셋에 하나쯤, 희귀 성은 가끔.', even: '골고루: 115개 성을 모두 같은 비율로 뽑아요. 희귀 성도 자주 나와요.' }, needErr: m => `400 — ${m}`,
+            koNote: { mix: '지금은 Split로 뽑아요: 한국 이름은 다른 뿌리와 섞을 수 없어요.', place: '나라·도시·건물·요새·행성 판에선 순우리말 지명이 안 어울려서 한자 지명으로 뽑아요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 한국 이름은 성 + 이름으로만 만들고, 미들네임·특수한 이름은 안 붙어요.' }, koKindLabel: '한국 이름', koKind: { hanja: '한자 이름', pure: '순우리말 이름' }, koKindTip: '둘 다 켜면 섞어서 뽑아요.', koPlaceLabel: '한국 지명', koPlaceKind: { hanja: '한자 지명', pure: '순우리말 지명' }, koEraLabel: '시대 느낌', koEra: { now: '요즘', sam: '삼국풍', joseon: '고려·조선풍' }, koEraTip: { now: '', sam: '삼국풍: 을지·흑치 같은 옛 성과 -부·-희 같은 옛 이름 끝. 그 시대 유명 인물 이름은 안 나와요.', joseon: '고려·조선풍: 옛 양반 이름 같은 한자 조합, 여자는 -옥·-향·-월·-례 같은 옛 끝. 그 시대 유명 인물 이름은 안 나와요.' }, koEraPure: '옛 시대 느낌은 한자 이름으로만 뽑아요. 지금은 순우리말 이름을 안 써요.', zhNote: { mix: '지금은 Split로 뽑아요: 중국 이름·지명은 다른 뿌리와 섞을 수 없어요.', place: '중국 지명은 아직 없어요. 장소 판에선 다른 뿌리만 써요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 중국 이름은 성 + 이름으로만 만들어요.' }, zhDok: '독음', zhEra: { now: '요즘', wuxia: '무협', xianxia: '선협' }, zhEraTip: { now: '', wuxia: '무협: 모용·남궁 같은 복성과 검·풍·설 같은 무협 글자. 한국어 화면에선 한국식 독음으로 크게 보이고, 복사도 독음으로 해요. 유명 무협 인물 이름은 안 나와요.', xianxia: '선협: 무협과 같은 복성에 현·요·리·소 같은 신선·수도자 느낌 이름. 한국어 화면에선 한국식 독음으로 크게 보이고, 복사도 독음으로 해요. 유명 선협 인물 이름은 안 나와요.' }, zhTitleLabel: '호 붙이기', zhTitle: { off: '안 붙임', on: '붙임', only: '호만' }, zhTitleTip: { wuxia: '붙임: 이름 위에 철혈검 같은 별호가 붙어요. 누르면 별호만 복사돼요.', xianxia: '붙임: 이름 위에 청허자 같은 도호가 붙어요. 누르면 도호만 복사돼요.' }, zhTitleOnlyTip: { wuxia: '호만: 이름 없이 철혈검 같은 별호만 뽑아요. 성·이름 칸은 안 써요.', xianxia: '호만: 이름 없이 청허자 같은 도호만 뽑아요. 성·이름 칸은 안 써요.' }, titleKind: { wuxia: '별호', xianxia: '도호' }, zhPlaceEraTip: { now: '', wuxia: '무협 지명: 청운곡·낙안봉 같은 무협풍 이름. 열에 하나쯤은 화산·도화도 같은 유명한 무협 명소가 그대로 나오고 표시가 붙어요. 한국어 화면에선 독음으로 보여요.', xianxia: '선협 지명: 신선 사는 궁·봉우리·동부 같은 이름. 열에 하나쯤은 봉래·곤륜 같은 신화·작품 속 명소가 그대로 나오고 표시가 붙어요. 한국어 화면에선 독음으로 보여요.' }, famousTag: { wuxia: '무협 명소', xianxia: '선협 명소' }, famousTip: { real: '실제 장소예요. 무협에 자주 나와요.', story: '작품 속 장소예요.', myth: '신화·전설 속 장소예요.' }, zhSound: '중국어 소리', zhSoundTip: '중국어 소리를 한글로 적은 것이에요.', zhDokTip: '한자를 한국식으로 읽은 것이에요. 복사하면 이름 뒤 괄호에 같이 들어가요.', zhFamLabel: '중국 성 비율', zhFamTip: { real: '실제처럼: 왕·리·장·류·천이 셋에 하나쯤 나와요.', mid: '적당히: 왕·리·장·류·천이 일곱에 하나쯤, 나머지는 고르게.', even: '골고루: 105개 성을 모두 같은 비율로 뽑아요.' }, koFamLabel: '성 비율', koFam: { real: '실제처럼', mid: '적당히', even: '골고루' }, koFamTip: { real: '실제처럼: 김·이·박이 대부분이고, 희귀 성은 거의 안 나와요.', mid: '적당히: 김·이·박 같은 흔한 성이 셋에 하나쯤, 희귀 성은 가끔.', even: '골고루: 115개 성을 모두 같은 비율로 뽑아요. 희귀 성도 자주 나와요.' }, needErr: m => `400 — ${m}`,
             polishTag: 'AI 다듬음', polishTip: '이름 조각으로 만든 뒤 AI가 소리를 살짝 다듬었어요. 뜻은 AI가 아니라 아카이브 자료예요.',
             keptTip: '이름 조각으로 만든 이름이에요. AI가 보고 철자는 그대로 뒀어요. 읽는 법과 설명은 AI가 썼어요.',
             polishWas: '원래', polishing: '다듬는 중…',
@@ -451,6 +451,8 @@
         // v0.2.75: a Chinese name is looked up in pinyin on the English Wikipedia.
         // v0.2.79: a wuxia name read the Korean way is also looked up on the Korean Wikipedia.
         // v0.2.89: a Chinese place on the Korean screen is looked up by its Chinese sound on the Korean Wikipedia first (바이윈산).
+        // v0.2.91: a wuxia / xianxia place on the Korean screen goes by its Korean reading first (화산, 청운곡).
+        if (r.kor && r.kor.zh && r.kor.place && isWx(r.kor.era)) return [...(lang === 'ko' ? [{ role: 'full', text: r.kor.dok, wiki: 'ko' }] : []), { role: 'full', text: r.kor.roman, wiki: 'en' }];
         if (r.kor && r.kor.zh && r.kor.place) return [...(lang === 'ko' ? [{ role: 'full', text: r.kor.hangul, wiki: 'ko' }] : []), { role: 'full', text: r.kor.roman, wiki: 'en' }];
         if (r.kor && r.kor.zh) return [...(isWx(r.kor.era) && r.kor.dok && lang === 'ko' ? [{ role: 'full', text: r.kor.dok, wiki: 'ko' }] : []), { role: 'full', text: r.kor.roman, wiki: 'en' }];
         if (r.kor && r.kor.hangul) return [{ role: 'full', text: r.kor.hangul, wiki: 'ko' }];
@@ -2514,6 +2516,9 @@
     // A Korean reading that spells a Korean word (화산 volcano, 대학, 소주) is skipped like a Korean place.
     const zhDokWord = s => ZH_PLACE_NOT_KO.has(s) || KO_PLACE_NOT.has(s) || KO_NOT_NAMES.has(s) || ZH_WX_NOT_KO.has(s);
     function chinesePlace(form, rnd = Math.random) {
+        // v0.2.91: Wuxia and Xianxia on the place Era chip; Today is as before.
+        const pera = zhPlaceEra(form);
+        if (isWx(pera)) return wxPlace(form, pera, rnd);
         const ko = detectLang() === 'ko';
         const kind = zhPlaceKind(form);
         const ends = zhPlaceEnds(form);
@@ -2558,6 +2563,252 @@
             const inEnd = dok.length - (end ? end.dk.length : 0);
             if (word) { if (zhDokWord(dok)) continue; return last; }
             if (zhDokWord(dok) || [...dok].some((_, k) => k < dok.length - 1 && k < Math.max(inEnd, 1) && zhDokWord(dok.slice(k, k + 2)))) continue;
+            return last;
+        }
+        return last;
+    }
+    // ---------- v0.2.91: wuxia and xianxia places (무협·선협 지명): [two-character name] + [ending] ----------
+    // 青云 + 谷 → 青云谷 청운곡. Shown like wuxia names: the Korean reading big on the Korean screen, copied alone.
+    // "characters=pinyin syllables=Korean reading=English=Korean". The reading already has 두음법칙 (낙안, not 락안).
+    const zhWxpParse = list => list.map(x => { const [t, p, dk, en, ko] = x.split('='); return { t, p, dk, en: en.replace(/_/g, ' '), ko }; });
+    const ZH_WXP_FRONT = {
+        wuxia: zhWxpParse([
+        '青云=qīng yún=청운=Blue_Cloud=푸른 구름',
+        '流云=liú yún=유운=Drifting_Cloud=흐르는 구름',
+        '白云=bái yún=백운=White_Cloud=흰 구름',
+        '紫云=zǐ yún=자운=Purple_Cloud=자줏빛 구름',
+        '凌云=líng yún=능운=Cloud-Piercing=구름을 넘는',
+        '暮云=mù yún=모운=Evening_Cloud=저녁 구름',
+        '归云=guī yún=귀운=Returning_Cloud=돌아오는 구름',
+        '寒烟=hán yān=한연=Cold_Mist=찬 안개',
+        '落雁=luò yàn=낙안=Landing_Geese=내려앉는 기러기',
+        '回雁=huí yàn=회안=Returning_Geese=돌아오는 기러기',
+        '栖霞=qī xiá=서하=Resting_Glow=노을이 머무는',
+        '惊鸿=jīng hóng=경홍=Startled_Swan=놀란 고니',
+        '苍松=cāng sōng=창송=Green_Pine=푸른 소나무',
+        '紫竹=zǐ zhú=자죽=Purple_Bamboo=자줏빛 대나무',
+        '冷月=lěng yuè=냉월=Cold_Moon=차가운 달',
+        '残阳=cán yáng=잔양=Last_Sun=지는 해',
+        '苍鹰=cāng yīng=창응=Grey_Hawk=잿빛 매',
+        '卧龙=wò lóng=와룡=Sleeping_Dragon=누운 용',
+        '盘龙=pán lóng=반룡=Coiled_Dragon=서린 용',
+        '伏虎=fú hǔ=복호=Crouching_Tiger=엎드린 범',
+        '试剑=shì jiàn=시검=Sword-Testing=칼을 시험하는',
+        '洗剑=xǐ jiàn=세검=Sword-Washing=칼을 씻는',
+        '藏锋=cáng fēng=장봉=Hidden_Edge=숨은 칼날',
+        '听雨=tīng yǔ=청우=Rain-Listening=비 소리 듣는',
+        '观澜=guān lán=관란=Wave-Watching=물결 보는',
+        '望月=wàng yuè=망월=Moon-Gazing=달 바라보는',
+        '揽月=lǎn yuè=남월=Moon-Grasping=달을 잡는',
+        '落英=luò yīng=낙영=Fallen_Petals=떨어진 꽃잎',
+        '黑风=hēi fēng=흑풍=Black_Wind=검은 바람',
+        '赤焰=chì yàn=적염=Red_Flame=붉은 불꽃',
+        '雷霆=léi tíng=뇌정=Thunder=천둥',
+        '惊雷=jīng léi=경뢰=Thunderclap=놀란 우레',
+        '天龙=tiān lóng=천룡=Heavenly_Dragon=하늘 용',
+        '凤鸣=fèng míng=봉명=Phoenix_Call=봉황 우는',
+        '飞鹤=fēi hè=비학=Flying_Crane=나는 학',
+        '白鹤=bái hè=백학=White_Crane=흰 학',
+        '桃源=táo yuán=도원=Peach_Spring=복숭아 물가',
+        '柳岸=liǔ àn=유안=Willow_Bank=버들 언덕',
+        '沧浪=cāng làng=창랑=Blue_Waves=푸른 물결',
+        '碧波=bì bō=벽파=Jade_Waves=푸른 물결',
+        '烟波=yān bō=연파=Misty_Waves=안개 물결',
+        '九曲=jiǔ qū=구곡=Nine-Bend=아홉 굽이',
+        '落凤=luò fèng=낙봉=Fallen_Phoenix=떨어진 봉황',
+        '清风=qīng fēng=청풍=Clear_Wind=맑은 바람',
+        '明月=míng yuè=명월=Bright_Moon=밝은 달',
+        '金顶=jīn dǐng=금정=Golden_Summit=금빛 꼭대기',
+        '龙门=lóng mén=용문=Dragon_Gate=용의 문',
+        '凌霄=líng xiāo=능소=Sky-Scaling=하늘을 넘는',
+        '栖凤=qī fèng=서봉=Phoenix_Rest=봉황 깃드는',
+        '寒月=hán yuè=한월=Cold_Moon=찬 달',
+        '霜叶=shuāng yè=상엽=Frosted_Leaf=서리 잎',
+        '红叶=hóng yè=홍엽=Red_Leaf=붉은 잎',
+        '大漠=dà mò=대막=Great_Desert=큰 사막',
+        '铁血=tiě xuè=철혈=Iron-Blood=쇠와 피',
+        '孤鸿=gū hóng=고홍=Lone_Swan=외로운 고니',
+        '夜雨=yè yǔ=야우=Night_Rain=밤비',
+        '飞雪=fēi xuě=비설=Flying_Snow=날리는 눈',
+        '风雷=fēng léi=풍뢰=Wind_and_Thunder=바람과 우레',
+        '血枫=xuè fēng=혈풍=Blood_Maple=피빛 단풍',
+        '青锋=qīng fēng=청봉=Blue_Edge=푸른 칼날'
+        ]),
+        xianxia: zhWxpParse([
+        '太虚=tài xū=태허=Great_Void=크게 빈',
+        '紫霄=zǐ xiāo=자소=Purple_Sky=자줏빛 하늘',
+        '玄天=xuán tiān=현천=Dark_Heaven=검은 하늘',
+        '瑶光=yáo guāng=요광=Jade_Light=옥빛',
+        '九霄=jiǔ xiāo=구소=Ninth_Heaven=아홉 하늘',
+        '碧落=bì luò=벽락=Blue_Sky=푸른 하늘',
+        '太清=tài qīng=태청=Great_Clarity=크게 맑은',
+        '上清=shàng qīng=상청=Upper_Clarity=위의 맑음',
+        '玉清=yù qīng=옥청=Jade_Clarity=옥처럼 맑은',
+        '灵虚=líng xū=영허=Spirit_Void=신령한 빔',
+        '星罗=xīng luó=성라=Starlit=별이 늘어선',
+        '浮玉=fú yù=부옥=Floating_Jade=뜬 옥',
+        '浮云=fú yún=부운=Floating_Cloud=뜬구름',
+        '万象=wàn xiàng=만상=Myriad_Forms=온갖 모습',
+        '无涯=wú yá=무애=Boundless=끝없는',
+        '丹霞=dān xiá=단하=Red_Glow=붉은 노을',
+        '青鸾=qīng luán=청란=Blue_Luan=푸른 난새',
+        '玄冰=xuán bīng=현빙=Dark_Ice=검은 얼음',
+        '清虚=qīng xū=청허=Clear_Void=맑은 빔',
+        '冲虚=chōng xū=충허=Rising_Void=텅 빈',
+        '霁月=jì yuè=제월=Clear_Moon=비 갠 달',
+        '映雪=yìng xuě=영설=Snowlit=눈빛 비치는',
+        '沧溟=cāng míng=창명=Deep_Sea=넓은 바다',
+        '鸿蒙=hóng méng=홍몽=Primordial=태초의 기운',
+        '混元=hùn yuán=혼원=Primal_Unity=뒤섞인 근원',
+        '云霓=yún ní=운예=Cloud_Rainbow=구름과 무지개',
+        '洞玄=dòng xuán=동현=Mystery-Seeing=깊은 이치 꿰뚫는',
+        '明霞=míng xiá=명하=Bright_Glow=밝은 노을',
+        '凌虚=líng xū=능허=Void-Treading=허공을 넘는',
+        '望仙=wàng xiān=망선=Immortal-Watching=신선 바라보는',
+        '迎仙=yíng xiān=영선=Immortal-Greeting=신선 맞는',
+        '栖仙=qī xiān=서선=Immortal_Rest=신선 깃드는',
+        '扶摇=fú yáo=부요=Whirlwind=회오리바람',
+        '碧霄=bì xiāo=벽소=Jade_Sky=푸른 하늘',
+        '琅琊=láng yá=낭야=Langya=옥돌',
+        '玉京=yù jīng=옥경=Jade_Capital=옥 서울',
+        '金阙=jīn què=금궐=Golden_Gate=금빛 궁문',
+        '白鹿=bái lù=백록=White_Deer=흰 사슴',
+        '星辰=xīng chén=성신=Stars=별',
+        '紫微=zǐ wēi=자미=Purple_Star=북극성',
+        '琼霄=qióng xiāo=경소=Jade_Heaven=옥 하늘',
+        '云渺=yún miǎo=운묘=Faraway_Cloud=아득한 구름',
+        '栖梧=qī wú=서오=Parasol_Rest=오동에 깃드는',
+        '幻月=huàn yuè=환월=Illusory_Moon=꿈속 달',
+        '太和=tài hé=태화=Great_Harmony=큰 어울림',
+        '寒璃=hán lí=한리=Cold_Glass=찬 유리',
+        '玉衡=yù héng=옥형=Jade_Balance=옥 저울',
+        '天璇=tiān xuán=천선=Heavenly_Jade=하늘 옥',
+        '归元=guī yuán=귀원=Return_to_Origin=근원으로 돌아가는',
+        '云台=yún tái=운대=Cloud_Terrace=구름 대'
+        ]),
+    };
+    // Endings as in ZH_PLACE_END: "characters=pinyin=Korean reading=English=Korean=place kinds=weight".
+    // A kind with no ending here (street, station, park) uses today's endings for that kind.
+    const zhWxpEnds = list => list.map(x => { const [t, p, dk, en, ko, kinds, w] = x.split('='); return { t, p, dk, en, ko, kinds: kinds.split('/'), w: Number(w) }; });
+    const ZH_WXP_END = {
+        wuxia: zhWxpEnds([
+            '山=shān=산=mountain=산=mountain=3', '峰=fēng=봉=peak=봉우리=mountain=2', '岭=lǐng=령=ridge=고개=mountain=1', '崖=yá=애=cliff=벼랑=mountain=1',
+            '谷=gǔ=곡=valley=골짜기=forest/mountain=2', '林=lín=림=forest=숲=forest=2', '坡=pō=파=slope=비탈=forest=1',
+            '江=jiāng=강=river=강=water=2', '湖=hú=호=lake=호수=water=2', '溪=xī=계=brook=시내=water=1', '潭=tán=담=deep pool=소=water=1', '渡=dù=도=ferry=나루=water/transit=1',
+            '岛=dǎo=도=island=섬=sea=3', '湾=wān=만=bay=물굽이=sea=1', '屿=yǔ=서=islet=작은 섬=sea=1',
+            '山庄=shān zhuāng=산장=manor=산장=town/building=3', '镇=zhèn=진=town=읍내=town=2', '坞=wù=오=walled hamlet=둑 마을=town=1', '村=cūn=촌=village=마을=town=1',
+            '城=chéng=성=walled city=성=city/fort=2', '州=zhōu=주=prefecture=고을=city/region=2', '府=fǔ=부=prefecture seat=고을=city=1', '原=yuán=원=plain=벌판=region=1',
+            '关=guān=관=pass=관문=fort=2', '堡=bǎo=보=fort=작은 성=fort=2', '寨=zhài=채=stronghold=산채=fort/town=2',
+            '宫=gōng=궁=palace=궁=building=2', '阁=gé=각=pavilion=누각=building=2', '楼=lóu=루=tower=다락집=building=2', '殿=diàn=전=hall=전각=building=1',
+            '寺=sì=사=temple=절=building=1', '观=guàn=관=Daoist temple=도관=building=1', '庵=ān=암=hermitage=암자=building=1',
+            '故城=gù chéng=고성=old city=옛 성=ruins=1', '废寺=fèi sì=폐사=ruined temple=버려진 절=ruins=1', '荒村=huāng cūn=황촌=deserted village=버려진 마을=ruins=1', '古墓=gǔ mù=고묘=old tomb=옛 무덤=ruins=1',
+        ]),
+        xianxia: zhWxpEnds([
+            '峰=fēng=봉=peak=봉우리=mountain=3', '山=shān=산=mountain=산=mountain=2', '崖=yá=애=cliff=벼랑=mountain=1', '洞府=dòng fǔ=동부=grotto abode=동굴 거처=mountain/building=2',
+            '宫=gōng=궁=palace=궁=building=3', '殿=diàn=전=hall=전각=building=2', '阁=gé=각=pavilion=누각=building=1', '观=guàn=관=Daoist temple=도관=building=1', '台=tái=대=terrace=높은 터=building/park=1',
+            '谷=gǔ=곡=valley=골짜기=forest=2', '林=lín=림=forest=숲=forest=1', '秘境=mì jìng=비경=secret realm=숨은 땅=forest/ruins/region=2',
+            '池=chí=지=pool=못=water=2', '渊=yuān=연=abyss=깊은 못=water=2', '泉=quán=천=spring=샘=water=1', '湖=hú=호=lake=호수=water=1',
+            '岛=dǎo=도=island=섬=sea=2', '洲=zhōu=주=isle=물 가운데 땅=sea/region=2', '海=hǎi=해=sea=바다=sea=1',
+            '墟=xū=허=ruins=옛터=ruins=2', '遗迹=yí jì=유적=remains=유적=ruins=1',
+            '境=jìng=경=realm=경계 안의 땅=region=2', '界=jiè=계=world=세계=region/planet=2', '天=tiān=천=heaven=하늘=planet/region=2', '域=yù=역=domain=땅=region/planet=1',
+            '城=chéng=성=walled city=성=city=2', '京=jīng=경=capital=서울=city=1', '镇=zhèn=진=town=읍내=town=2', '坊=fāng=방=quarter=동네=town=1',
+            '关=guān=관=pass=관문=fort=2', '门=mén=문=gate=문=fort/building=1',
+        ]),
+    };
+    // Famous places of the genre, kept and marked (무협 명소 / 선협 명소), never filtered out.
+    // "characters=pinyin syllables=Korean reading=English=place kinds=real|story|myth=syllables before the ending (0 = none)".
+    const zhWxpFamous = list => list.map(x => { const [t, p, dk, en, kinds, src, cut] = x.split('='); return { t, p, dk, en, kinds: kinds.split('/'), src, cut: Number(cut) }; });
+    const ZH_WXP_FAMOUS = {
+        wuxia: zhWxpFamous([
+            '华山=huà shān=화산=Mount Hua=mountain=real=1', '武当山=wǔ dāng shān=무당산=Mount Wudang=mountain=real=2', '少林寺=shào lín sì=소림사=Shaolin Temple=building=real=2',
+            '峨眉山=é méi shān=아미산=Mount Emei=mountain=real=2', '昆仑山=kūn lún shān=곤륜산=Kunlun Mountains=mountain=real=2', '青城山=qīng chéng shān=청성산=Mount Qingcheng=mountain=real=2',
+            '崆峒山=kōng tóng shān=공동산=Mount Kongtong=mountain=real=2', '嵩山=sōng shān=숭산=Mount Song=mountain=real=1', '泰山=tài shān=태산=Mount Tai=mountain=real=1',
+            '衡山=héng shān=형산=Mount Heng=mountain=real=1', '终南山=zhōng nán shān=종남산=Zhongnan Mountains=mountain=real=2', '天山=tiān shān=천산=Tian Shan=mountain=real=1',
+            '点苍山=diǎn cāng shān=점창산=Diancang Mountain=mountain=real=2', '雁门关=yàn mén guān=안문관=Yanmen Pass=fort=real=2', '天龙寺=tiān lóng sì=천룡사=Tianlong Temple=building=real=2',
+            '洛阳=luò yáng=낙양=Luoyang=city=real=0', '襄阳=xiāng yáng=양양=Xiangyang=city/fort=real=0', '开封=kāi fēng=개봉=Kaifeng=city=real=0',
+            '大理=dà lǐ=대리=Dali=city/region=real=0', '姑苏=gū sū=고소=Gusu=city=real=0', '扬州=yáng zhōu=양주=Yangzhou=city=real=1', '长安=cháng ān=장안=Chang\'an=city=real=0',
+            '桃花岛=táo huā dǎo=도화도=Peach Blossom Island=sea=story=2', '黑木崖=hēi mù yá=흑목애=Blackwood Cliff=mountain=story=2', '光明顶=guāng míng dǐng=광명정=Bright Summit=mountain=story=2',
+            '绝情谷=jué qíng gǔ=절정곡=Heartless Valley=forest/mountain=story=2', '侠客岛=xiá kè dǎo=협객도=Island of Heroes=sea=story=2', '白驼山=bái tuó shān=백타산=White Camel Mountain=mountain=story=2',
+            '冰火岛=bīng huǒ dǎo=빙화도=Ice and Fire Island=sea=story=2', '灵鹫宫=líng jiù gōng=영취궁=Vulture Palace=building=story=2', '缥缈峰=piāo miǎo fēng=표묘봉=Piaomiao Peak=mountain=story=2',
+            '聚贤庄=jù xián zhuāng=취현장=Gathering Heroes Manor=town/building=story=2', '万劫谷=wàn jié gǔ=만겁곡=Valley of Myriad Calamities=forest=story=2', '燕子坞=yàn zi wù=연자오=Swallow Dock=town/water=story=2',
+            '思过崖=sī guò yá=사과애=Repentance Cliff=mountain=story=2', '活死人墓=huó sǐ rén mù=활사인묘=Tomb of the Living Dead=ruins=story=3',
+        ]),
+        xianxia: zhWxpFamous([
+            '昆仑=kūn lún=곤륜=Kunlun=mountain/region=myth=0', '蓬莱=péng lái=봉래=Penglai=sea=myth=0', '瀛洲=yíng zhōu=영주=Yingzhou=sea=myth=1', '方丈=fāng zhàng=방장=Fangzhang=sea=myth=0',
+            '瑶池=yáo chí=요지=Jade Pool=water=myth=1', '不周山=bù zhōu shān=부주산=Mount Buzhou=mountain=myth=2', '青丘=qīng qiū=청구=Qingqiu=region/forest=myth=0', '归墟=guī xū=귀허=Guixu=sea=myth=0',
+            '南天门=nán tiān mén=남천문=South Gate of Heaven=building/fort=myth=2', '广寒宫=guǎng hán gōng=광한궁=Moon Palace=building=myth=2', '兜率宫=dōu shuài gōng=도솔궁=Tushita Palace=building=myth=2',
+            '凌霄宝殿=líng xiāo bǎo diàn=능소보전=Hall of Divine Mists=building=myth=2', '花果山=huā guǒ shān=화과산=Flower-Fruit Mountain=mountain=myth=2', '九幽=jiǔ yōu=구유=Nine Netherworlds=region=myth=0',
+            '天庭=tiān tíng=천정=Heavenly Court=region/planet=myth=0', '碧游宫=bì yóu gōng=벽유궁=Biyou Palace=building=myth=2', '玉虚宫=yù xū gōng=옥허궁=Jade Void Palace=building=myth=2',
+            '蜀山=shǔ shān=촉산=Shushan=mountain=story=1', '长留=cháng liú=장류=Changliu=mountain=story=0', '青云山=qīng yún shān=청운산=Mount Qingyun=mountain=story=2', '小竹峰=xiǎo zhú fēng=소죽봉=Little Bamboo Peak=mountain=story=2',
+            '云深不知处=yún shēn bù zhī chù=운심부지처=Cloud Recesses=building=story=2', '莲花坞=lián huā wù=연화오=Lotus Pier=town/water=story=2', '不夜天=bù yè tiān=불야천=Nightless City=city=story=2',
+        ]),
+    };
+    // Korean readings across the name and its ending that spell a Korean word (안전 safety, 소문 rumor, 오전 morning),
+    // found by listing every pair these names can make.
+    const ZH_WXP_NOT_KO = new Set(('검도 검사 검산 검진 경계 경관 경도 경비 경연 경전 경주 광각 광경 광대 광산 광역 대동 대문 대비 대역 대전 대지 막강 막부 막사 명곡 명도 명부 명사 명암 '
+        + '묘비 묘역 묘연 묘지 문전 문진 문호 미각 미곡 미대 미비 미성 미역 미연 미주 미천 봉황 상경 상관 상대 상봉 상전 상해 선곡 선동 선비 선산 선전 선주 선지 '
+        + '선천 선호 설령 설문 설비 설사 설전 설파 소각 소경 소계 소관 소대 소동 소문 소방 소비 소원 소진 소파 송사 송전 신경 신곡 신도 신문 신봉 신호 안도 안보 '
+        + '안전 안채 애도 애비 애호 야동 야비 야유 야해 양계 양궁 양도 양봉 양산 양서 양성 양주 양호 연계 연고 연관 연도 연루 연사 연산 염도 염산 염원 염전 염주 '
+        + '엽서 엽전 영계 영사 영전 예각 예방 예비 예산 예전 오산 오역 오전 오진 오해 요도 요동 요지 우사 우호 우황 운동 운전 원곡 원만 원문 원사 원서 원성 원유 '
+        + '원전 원천 원해 월경 월부 응고 응원 정각 정계 정곡 정관 정도 정보 정부 정사 정산 정서 정성 정오 정전 정파 정황 천대 천성 천연 천주 청각 청도 청동 청문 '
+        + '파산 파전 파채 풍만 풍부 풍성 풍채 하강 하대 하루 하부 하사 학계 학도 학령 학보 학부 학사 학원 허비 허연 허전 현관 현대 현역 현지 혈관 혈도 혈서 혈전 '
+        + '형성 호령 호봉 호전 홍보 화대 화산 화성 화전 화해').split(' '));
+    const ZH_WXP_FAMOUS_MAP = { wuxia: new Map(ZH_WXP_FAMOUS.wuxia.map(f => [f.t, f])), xianxia: new Map(ZH_WXP_FAMOUS.xianxia.map(f => [f.t, f])) };
+    // v0.2.91: the Era chip for places, saved apart from the one for people.
+    function zhPlaceEra(form = {}) {
+        return ZH_ERAS.includes(form.zhPlaceEra) ? form.zhPlaceEra : 'now';
+    }
+    function wxpEnds(form, era) {
+        const kind = zhPlaceKind(form);
+        const own = ZH_WXP_END[era].filter(e => e.kinds.includes(kind));
+        if (own.length) return own;
+        const today = ZH_PLACE_END.filter(e => e.kinds.includes(kind));
+        return today.length ? today : ZH_WXP_END[era];
+    }
+    // Spelled as Chinese place names are: the name and its ending apart, joined when the name is one syllable.
+    function wxpSpell(syl, cut) {
+        if (!cut || cut === 1 || cut >= syl.length) return zhCap(zhJoin(syl));
+        return `${zhCap(zhJoin(syl.slice(0, cut)))} ${zhCap(zhJoin(syl.slice(cut)))}`;
+    }
+    function wxpResult(era, hanja, syl, cut, dok, frags, stem, famous) {
+        const ko = detectLang() === 'ko';
+        const tone = wxpSpell(syl, cut);
+        const roman = zhPlain(tone);
+        const hangul = syl.map(s => zhHangulSyllable(zhPlain(s))).join('');
+        const kor = { zh: true, place: true, era, hangul, hanja, roman, tone, dok, givenH: hangul, givenZ: hanja, givenR: roman.replace(/[\s']/g, ''), stem };
+        if (famous) kor.famous = famous;
+        return { name: ko ? dok : roman, kor, frags, root: 'chinese', cache: true, branch: era };
+    }
+    function wxpFamousOne(f, era) {
+        const syl = f.p.split(' ');
+        return wxpResult(era, f.t, syl, f.cut, f.dk, [{ t: f.t, rd: syl.join(''), en: f.en, ko: f.dk }], f.t, f.src);
+    }
+    // A wuxia or xianxia place: about one in ten is a famous place of that kind; the rest are made.
+    function wxPlace(form, era, rnd = Math.random) {
+        const kind = zhPlaceKind(form);
+        const famous = ZH_WXP_FAMOUS[era].filter(f => kind === 'any' || f.kinds.includes(kind));
+        if (famous.length && rnd() < 0.1) return wxpFamousOne(pick(famous, rnd), era);
+        const ends = wxpEnds(form, era);
+        let last = null;
+        for (let i = 0; i < 40; i++) {
+            const front = pick(ZH_WXP_FRONT[era], rnd);
+            const end = pickBy(ends, e => e.w, rnd);
+            const fs = front.p.split(' '), es = end.p.split(' ');
+            const syl = [...fs, ...es];
+            const plain = syl.map(zhPlain);
+            if (new Set(plain).size < plain.length) continue;
+            if ([...end.t].some(c => front.t.includes(c))) continue;
+            const hanja = front.t + end.t;
+            const dok = front.dk + end.dk;
+            const hit = ZH_WXP_FAMOUS_MAP[era].get(hanja);
+            last = wxpResult(era, hanja, syl, fs.length, dok,
+                [{ t: front.t, rd: fs.join(''), en: front.en, ko: front.ko }, { t: end.t, rd: es.join(''), en: end.en, ko: end.ko }], front.t, hit ? hit.src : '');
+            if (hit) return last;
+            if ([...dok].some((c, k) => k && c === dok[k - 1])) continue;
+            if ([...hanja].some((_, k) => k < hanja.length - 1 && ZH_PLACE_NOT.has(hanja.slice(k, k + 2)))) continue;
+            // Every two syllables in a row, except inside a two-syllable ending; the name itself is from a checked list.
+            const inEnd = dok.length - end.dk.length;
+            if (zhDokWord(dok) || ZH_WXP_NOT_KO.has(dok) || [...dok].some((_, k) => k >= 1 && k < dok.length - 1 && k < inEnd && (zhDokWord(dok.slice(k, k + 2)) || ZH_WXP_NOT_KO.has(dok.slice(k, k + 2))))) continue;
             return last;
         }
         return last;
@@ -3923,6 +4174,7 @@
             if (r.kor.rare) k.rare = true;
             if (r.kor.zh) k.zh = true;
             if (isWx(r.kor.era)) k.era = r.kor.era;
+            if (['real', 'story', 'myth'].includes(r.kor.famous)) k.famous = r.kor.famous;
             if (k.hangul && k.roman) e.kor = k;
         }
         if (r.title && typeof r.title === 'object') {
@@ -4291,7 +4543,7 @@
         extrasOpen: false,
         moreOpen: false,
         wordNames: 'mark',
-        form: { target: 'person', vibe: 'fantasy', customVibe: '', gender: 'any', kind: 'any', kindText: '', length: 'any', sound: 'any', mustContain: '', likeText: '', likeMode: 'sound', realNames: 'invented', placeReal: 'invented', parts: ['given'], extras: [], fixedFamily: '', method: 'ai', roots: ['oldenglish'], ckinds: ['common'], koKinds: ['hanja'], koPlaceKinds: ['hanja'], koFamRatio: 'mid', koEra: 'now', zhEra: 'now', zhTitle: 'off', aiRoots: [], rootMix: 'split', aiRootMix: 'split', wordMode: 'avoid', rosterIds: [], rosterUse: 'asis' },
+        form: { target: 'person', vibe: 'fantasy', customVibe: '', gender: 'any', kind: 'any', kindText: '', length: 'any', sound: 'any', mustContain: '', likeText: '', likeMode: 'sound', realNames: 'invented', placeReal: 'invented', parts: ['given'], extras: [], fixedFamily: '', method: 'ai', roots: ['oldenglish'], ckinds: ['common'], koKinds: ['hanja'], koPlaceKinds: ['hanja'], koFamRatio: 'mid', koEra: 'now', zhEra: 'now', zhPlaceEra: 'now', zhTitle: 'off', aiRoots: [], rootMix: 'split', aiRootMix: 'split', wordMode: 'avoid', rosterIds: [], rosterUse: 'asis' },
     };
 
     // "Thinking effort": SillyTavern's own reasoning_effort values. 'default' sends nothing (some APIs reject the field).
@@ -4329,6 +4581,7 @@
         st.form.koFamRatio = koFamRatio(st.form);
         st.form.zhFamRatio = zhFamRatio(st.form);
         st.form.zhEra = zhEra(st.form);
+        st.form.zhPlaceEra = zhPlaceEra(st.form);
         st.form.zhTitle = ZH_TITLE_MODES.includes(st.form.zhTitle) ? st.form.zhTitle : 'off';
         st.form.koEra = koEra(st.form);
         st.form.aiRoots = (Array.isArray(st.form.aiRoots) ? st.form.aiRoots : []).filter(x => CACHE_ROOTS.includes(x));
@@ -5240,7 +5493,7 @@
             <div class="tbd-chips">${ARCHIVE_ROOTS.map(v => chipHtml('root', v, L.roots[v], roots.includes(v))).join('')}</div>
             ${need('tbd_root_need', 'roots', !roots.length)}
             ${koMergeOff(form) || zhMergeOff(form) ? rootMixHtml('rootmix', 'tbd_rootmix', form.rootMix, roots.length > 1).replace(/class="tbd-chip"( data-chip="rootmix" data-v="merge")/, 'class="tbd-chip tbd-mix-off"$1') : rootMixHtml('rootmix', 'tbd_rootmix', form.rootMix, roots.length > 1)}
-            ${koNoteHtml(form, 'mix')}${zhNoteHtml(form, 'mix')}${koPlaceKindsHtml(form)}${koNoteHtml(form, 'place')}${zhNoteHtml(form, 'place')}
+            ${koNoteHtml(form, 'mix')}${zhNoteHtml(form, 'mix')}${koPlaceKindsHtml(form)}${koNoteHtml(form, 'place')}${zhNoteHtml(form, 'place')}${zhPlaceEraHtml(form)}
             ${form.target === 'person' ? `<div class="tbd-chips-label">${escapeHtml(L.ckLabel)}</div>
             <div class="tbd-chips">${CACHE_KINDS.map(v => chipHtml('ckind', v, L.ck[v], kinds.includes(v))).join('')}</div>
             ${need('tbd_ckind_need', 'kinds', !kinds.length)}${koKindsHtml(form)}${koNoteHtml(form, 'kind')}${zhEraHtml(form)}${zhTitleHtml(form)}${zhFamHtml(form)}${zhNoteHtml(form, 'kind')}` : ''}</div>`;
@@ -5324,6 +5577,15 @@
             <div class="tbd-chips">${ZH_ERAS.map(v => chipHtml('zhera', v, L.zhEra[v], era === v)).join('')}</div>
             <div class="tbd-note" id="tbd_zhera_tip"${era !== 'now' ? '' : ' hidden'}>${escapeHtml(L.zhEraTip[era] || '')}</div></div>`;
     }
+    // v0.2.91: the same Era chips on place boards, saved apart (zhPlaceEra), so a wuxia person board doesn't change places.
+    const zhPlaceEraShow = form => pickedRoots(form).includes('chinese') && form.target === 'place';
+    function zhPlaceEraHtml(form) {
+        const L = T();
+        const era = zhPlaceEra(form);
+        return `<div id="tbd_zhpera"${zhPlaceEraShow(form) ? '' : ' hidden'}><div class="tbd-chips-label">${escapeHtml(L.koEraLabel)}</div>
+            <div class="tbd-chips">${ZH_ERAS.map(v => chipHtml('zhpera', v, L.zhEra[v], era === v)).join('')}</div>
+            <div class="tbd-note" id="tbd_zhpera_tip"${era !== 'now' ? '' : ' hidden'}>${escapeHtml(L.zhPlaceEraTip[era] || '')}</div></div>`;
+    }
     // v0.2.86: Titles chip, under Era; only for Wuxia and Xianxia.
     function zhTitleShow(form) { return zhNoteOn(form, 'kind') && isWx(zhEra(form)); }
     function zhTitleHtml(form) {
@@ -5350,6 +5612,7 @@
     }
     function refreshKoNotes(form) {
         $('#tbd_zhera').prop('hidden', !zhNoteOn(form, 'kind'));
+        $('#tbd_zhpera').prop('hidden', !zhPlaceEraShow(form));
         $('#tbd_zhtitle').prop('hidden', !zhTitleShow(form));
         $('#tbd_partset').prop('hidden', partsHidden(form));
         $('#tbd_fixed_wrap').prop('hidden', partsHidden(form) || !(form.parts || []).includes('family'));
@@ -5510,7 +5773,7 @@
             : one(r.cache, r.polished ? L.keptTip : L.cacheTip, L.cacheTag);
         // A word name shows its own meaning and language; the plain English word mark would say the same thing twice.
         const wordName = r.word && (r.word.meaning || r.word.lang) ? one(true, L.wordMeanTip, L.wordMeanTag(r.word.meaning, r.word.lang)) : '';
-        return tag + cacheTag + one(!!r.kor?.rare, L.koRareTip, L.koRare) + one(r.real, r.form?.target === 'place' ? L.realPlaceTip : L.realTip, L.realTag) + (wordName || (words.length ? one(true, L.wordTip, L.wordTag(words)) : ''))
+        return tag + cacheTag + one(!!r.kor?.rare, L.koRareTip, L.koRare) + one(!!r.kor?.famous, L.famousTip[r.kor?.famous] || '', L.famousTag[r.kor?.era] || '') + one(r.real, r.form?.target === 'place' ? L.realPlaceTip : L.realTip, L.realTag) + (wordName || (words.length ? one(true, L.wordTip, L.wordTag(words)) : ''))
             + one(clicheHit(r), L.clicheTip, L.clicheTag) + one(canonHit(r), L.canonTip, L.canonTag);
     }
     function nicksHtml(r, L = T()) {
@@ -5718,6 +5981,7 @@
             const roots = cacheRoots(form);
             bits.push(`Roots: ${roots.map(r => en.roots[r]).join(', ')}${roots.length > 1 ? ` (${cacheMerge(form) ? 'Merge' : 'Split'})` : ''}`);
             if (form.target === 'person') bits.push(`Kind of name: ${cacheKinds(form).map(k => en.ck[k]).join(', ')}`);
+            if (form.target === 'place' && roots.includes('chinese') && isWx(zhPlaceEra(form))) bits.push(`Chinese places: Era: ${en.zhEra[zhPlaceEra(form)]}`);
             if (form.target === 'place' && roots.includes('korean')) bits.push(`Korean places: ${koPlaceKinds(form).map(k => en.koPlaceKind[k]).join(', ')}`);
             if (form.target === 'person' && roots.includes('chinese') && isWx(zhEra(form))) bits.push(`Chinese names: Era: ${en.zhEra[zhEra(form)]}${zhTitleOn(form) ? ', titles' : zhTitleOnly(form) ? ', titles only' : ''}`);
             else if (form.target === 'person' && roots.includes('chinese') && (form.parts || []).includes('family')) bits.push(`Chinese names: family names: ${en.koFam[zhFamRatio(form)]}`);
@@ -5752,6 +6016,7 @@
             if (polishChanged(r)) marks.push('AI polished'); else if (r.polished) marks.push('ARCHIVE, AI read only'); else if (r.cache) marks.push('ARCHIVE');
             if (r.real) marks.push('real');
             if (r.kor?.rare) marks.push('rare family name');
+            if (r.kor?.famous) marks.push(`${en.famousTag[r.kor.era] || 'famous'} (${r.kor.famous})`);
             if (r.word) marks.push(`word: ${[r.word.meaning, r.word.lang].filter(Boolean).join(', ')}`);
             else if (!own && wordHits(r, r.form).length) marks.push(`plain word: ${wordHits(r, r.form).map(w => w.word).join(', ')}`);
             if (!own && clicheHit(r)) marks.push('AI favorite');
@@ -5891,6 +6156,7 @@
             koFamRatio: koFamRatio(st.form),
             zhFamRatio: zhFamRatio(st.form),
             zhEra: zhEra(st.form),
+            zhPlaceEra: zhPlaceEra(st.form),
             zhTitle: ZH_TITLE_MODES.includes(st.form.zhTitle) ? st.form.zhTitle : 'off',
             koEra: koEra(st.form),
             aiRoots: (Array.isArray(st.form.aiRoots) ? st.form.aiRoots : []).filter(x => CACHE_ROOTS.includes(x)),
@@ -6492,7 +6758,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.90';
+    const TBD_VERSION = '0.2.91';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
@@ -6724,6 +6990,15 @@
                     $(this).attr('aria-pressed', String($(this).data('v')) === form.koEra ? 'true' : 'false');
                 });
                 refreshKoEra(form);
+                save();
+                return;
+            }
+            if (group === 'zhpera') {
+                form.zhPlaceEra = ZH_ERAS.includes(v0) ? v0 : 'now';
+                $(this).closest('.tbd-chips').find('.tbd-chip').each(function () {
+                    $(this).attr('aria-pressed', String($(this).data('v')) === form.zhPlaceEra ? 'true' : 'false');
+                });
+                $('#tbd_zhpera_tip').text(T().zhPlaceEraTip[form.zhPlaceEra] || '').prop('hidden', form.zhPlaceEra === 'now');
                 save();
                 return;
             }
@@ -7021,7 +7296,7 @@
             realMode, realRoles, realRule, mergeBlocked, realPieceRule, moreFoldHtml, formHtml, nickOn, cleanNicks, clicheHit, canonHit, answerJson, resultsHtml,
             aiRoots, aiRootsOff, aiRootsUsed, rootRule, aiRootsHtml, pickedRoots, pickedKinds, cacheNeed, cacheChipsHtml, sharedStems, polishChanged, tagsHtml, pickOrdinal, reviewText, reviewFormLine, seedLine, withSeeds, wordMode, wordOff, wordUsed, wordFrom, wordModeHtml, avoidList, promptAvoid, keepNames, aiMerge, cacheMerge, rootPairs, rootsPhrase, rerollForm, rootMixHtml, ROOT_MIXES, sameSound, meaningClash, twoAdjectives, slavicAgree, latinGiven, noAccents, newDoubleVowel, slavicSki, echoSyllable, slavicOvo, scholarFamily, oppositeClash,
             isRoster, notAi, parseRosterText, rosterText, cleanRoster, rosterPick, rosterLists, rosterNeed, rosterImport, rosterExportText, buildVaryMessages, applyVary, rosterVary, varyPlan, rosterHtml, rosterChipsHtml, ROSTER_MAX,
-            CACHE, CACHE_ROOTS, CACHE_KINDS, ARCHIVE_ROOTS, ZH_FAMILY, ZH_NAMES, ZH_CHARS, ZH_NOT, ZH_KO, ZH_PLACE_MOD, ZH_PLACE_NAT, ZH_PLACE_END, ZH_CITY_TAIL, ZH_STREET_WORD, ZH_PLACE_NOT, ZH_PLACE_NOT_KO, chinesePlace, koDueum, zhKoWord, copyName, ZH_XX_NAMES, isWx, ZH_WX_FAMILY, ZH_WX_GIVEN, ZH_WX_NAMES, ZH_WX_NOT, ZH_WX_NOT_KO, ZH_TITLE_FRONT, ZH_TITLE_END, ZH_TITLE_NOT, wxTitle, zhTitleOn, zhTitleOnly, titleOnlyOne, titlePiece, cachePiece, partsHidden, checkTargets, personPartsHtml, titleHtml, zhTitleHtml, zhEra, wxGiven, wxFamily, zhHangulSyllable, zhFamily, zhGiven, chineseOne, zhFamRatio, zhMergeOff, KO_SAM_FAMILY, KO_SAM_GIVEN, KO_SAM_NOT, koEra, samGiven, samRoman, KO_JO_GIVEN, KO_JO_NOT, joGiven, KO_GIVEN, KO_FAMILY, KO_PURE, KO_KINDS, pickedKoKinds, cacheNeed, KO_NAMES, koFamRatio, KO_NOT_NAMES, koRoman, koSoundScore, koreanOne, koreanPlace, koRomanPlace, koreanPurePlace, koNInsert, KO_PURE_FRONT, KO_PURE_END, KO_PURE_PLACE_NOT, KO_PURE_NOT_KINDS, pickedKoPlaceKinds, KO_PLACE_MOD, KO_PLACE_NAT, KO_PLACE_END, KO_PLACE_NOT, koMergeOff, koAltHtml, isCache, isPolish, polishRoles, foundEntry, foundKey, isFound, toggleFound, foundExportText, foundImport, foundHtml, tabsHtml, FOUND_MAX, buildPolishMessages, polishAnswers, polishOk, applyPolish, polishNames, METHODS, cacheRoots, cacheOne, cacheNames, cachePiece, cacheFamily, cacheFamilyBranch, cachePlace, royalEpithet, royalTitle, warEpithet, latinGiven, fragsHtml, aiForm, glue, sayable, soundScore,
+            CACHE, CACHE_ROOTS, CACHE_KINDS, ARCHIVE_ROOTS, ZH_FAMILY, ZH_NAMES, ZH_CHARS, ZH_NOT, ZH_KO, ZH_PLACE_MOD, ZH_PLACE_NAT, ZH_PLACE_END, ZH_CITY_TAIL, ZH_STREET_WORD, ZH_PLACE_NOT, ZH_PLACE_NOT_KO, chinesePlace, ZH_WXP_FRONT, ZH_WXP_END, ZH_WXP_FAMOUS, ZH_WXP_NOT_KO, zhPlaceEra, wxPlace, zhPlaceEraHtml, koDueum, zhKoWord, copyName, ZH_XX_NAMES, isWx, ZH_WX_FAMILY, ZH_WX_GIVEN, ZH_WX_NAMES, ZH_WX_NOT, ZH_WX_NOT_KO, ZH_TITLE_FRONT, ZH_TITLE_END, ZH_TITLE_NOT, wxTitle, zhTitleOn, zhTitleOnly, titleOnlyOne, titlePiece, cachePiece, partsHidden, checkTargets, personPartsHtml, titleHtml, zhTitleHtml, zhEra, wxGiven, wxFamily, zhHangulSyllable, zhFamily, zhGiven, chineseOne, zhFamRatio, zhMergeOff, KO_SAM_FAMILY, KO_SAM_GIVEN, KO_SAM_NOT, koEra, samGiven, samRoman, KO_JO_GIVEN, KO_JO_NOT, joGiven, KO_GIVEN, KO_FAMILY, KO_PURE, KO_KINDS, pickedKoKinds, cacheNeed, KO_NAMES, koFamRatio, KO_NOT_NAMES, koRoman, koSoundScore, koreanOne, koreanPlace, koRomanPlace, koreanPurePlace, koNInsert, KO_PURE_FRONT, KO_PURE_END, KO_PURE_PLACE_NOT, KO_PURE_NOT_KINDS, pickedKoPlaceKinds, KO_PLACE_MOD, KO_PLACE_NAT, KO_PLACE_END, KO_PLACE_NOT, koMergeOff, koAltHtml, isCache, isPolish, polishRoles, foundEntry, foundKey, isFound, toggleFound, foundExportText, foundImport, foundHtml, tabsHtml, FOUND_MAX, buildPolishMessages, polishAnswers, polishOk, applyPolish, polishNames, METHODS, cacheRoots, cacheOne, cacheNames, cachePiece, cacheFamily, cacheFamilyBranch, cachePlace, royalEpithet, royalTitle, warEpithet, latinGiven, fragsHtml, aiForm, glue, sayable, soundScore,
             checkTargets, readWikiAnswer, wikiLookup, checkNames, checkHtml, checkWarns, buildCheckMessages, googleUrl,
             setResults: list => { results = list; },
         };

@@ -3871,3 +3871,70 @@ test('v0.2.89: Chinese places (Archive, today)', () => {
     const split = api.cacheNames(merge, 20, [], seeded(3));
     assert.ok(split.some(x => x.root === 'chinese') && split.some(x => x.root === 'norse' && !x.mix));
 });
+
+test('v0.2.91: wuxia and xianxia places (Era chips on place boards)', () => {
+    const { api } = load({ lang: 'ko' });
+    const en = load({ lang: 'en' }).api;
+    const base = { target: 'place', method: 'cache', roots: ['chinese'] };
+    // Data: fronts are two checked characters; endings and famous places are well formed.
+    for (const era of ['wuxia', 'xianxia']) {
+        const fr = api.ZH_WXP_FRONT[era];
+        assert.ok(fr.length >= 50, era);
+        assert.equal(new Set(fr.map(f => f.t)).size, fr.length);
+        for (const f of fr) assert.ok(f.t.length === 2 && f.dk.length === 2 && f.p.split(' ').length === 2 && f.en && f.ko && api.koDueum(f.dk[0]) === f.dk[0], JSON.stringify(f));
+        for (const e of api.ZH_WXP_END[era]) assert.ok(e.t && e.dk.length === e.t.length && e.p.split(' ').length === e.t.length && e.kinds.length && e.w > 0, JSON.stringify(e));
+        for (const f of api.ZH_WXP_FAMOUS[era]) assert.ok(f.t && f.dk.length === f.t.length && f.p.split(' ').length === f.t.length && ['real', 'story', 'myth'].includes(f.src) && f.kinds.length, JSON.stringify(f));
+    }
+    assert.ok(!api.ZH_WXP_FRONT.xianxia.some(f => f.t === '澄心' || f.t === '悬空' || f.t === '天音'));
+    // Boards: Korean reading big, ending fits the kind, no doubles, famous places marked.
+    const kinds = ['any', 'region', 'city', 'town', 'street', 'building', 'transit', 'park', 'mountain', 'water', 'forest', 'sea', 'fort', 'ruins', 'planet'];
+    let famous = 0, all = 0;
+    for (const era of ['wuxia', 'xianxia']) for (const kind of kinds) for (let b = 0; b < 3; b++) {
+        const list = api.cacheNames({ ...base, kind, zhPlaceEra: era }, 20, [], seeded(2030 + b));
+        assert.equal(list.length, 20);
+        assert.equal(new Set(list.map(n => n.kor.hanja)).size, 20, `${era} ${kind}`);
+        for (const n of list) {
+            const k = n.kor;
+            all++;
+            assert.ok(k.zh && k.place && k.era === era && n.root === 'chinese' && n.cache && !n.pieces, JSON.stringify(n));
+            assert.equal(n.name, k.dok);
+            assert.equal(n.frags.map(f => f.t).join(''), k.hanja);
+            assert.equal(k.dok.length, k.hanja.length);
+            assert.match(k.roman, /^[A-Z][a-z']+( [A-Z][a-z']+)?$/, k.roman);
+            const fam = api.ZH_WXP_FAMOUS[era].find(f => f.t === k.hanja);
+            if (k.famous) { famous++; assert.ok(fam && fam.src === k.famous, k.hanja); continue; }
+            assert.ok(!fam, k.hanja);
+            assert.ok(![...k.dok].some((c, i) => i && c === k.dok[i - 1]), k.dok);
+            assert.ok(!api.ZH_WXP_NOT_KO.has(k.dok.slice(1, 3)), k.dok);
+            const end = [...api.ZH_WXP_END[era], ...api.ZH_PLACE_END].find(e => k.hanja.slice(2) === e.t);
+            assert.ok(end, k.hanja);
+            if (kind !== 'any' && kind !== 'planet') assert.ok(end.kinds.includes(kind), `${era} ${kind} ${k.hanja}`);
+        }
+    }
+    assert.ok(famous / all > 0.04 && famous / all < 0.14, `${famous}/${all}`);
+    // Screens: Korean shows the reading with the Chinese sound under it, copies the reading alone, looks it up by the reading first.
+    const ms = api.cacheNames({ ...base, kind: 'mountain', zhPlaceEra: 'wuxia' }, 20, [], seeded(11));
+    const n = ms.find(x => x.kor.hangul !== x.kor.dok);
+    assert.ok(api.koAltHtml(n).includes('중국어 소리') && api.koAltHtml(n).includes(n.kor.hanja));
+    assert.equal(api.copyName(n), n.kor.dok);
+    assert.deepEqual([...api.checkTargets(n, 'ko')].map(t => t.wiki + ':' + t.text), ['ko:' + n.kor.dok, 'en:' + n.kor.roman]);
+    assert.match(api.reviewText([{ ...n, form: { ...base, kind: 'mountain', zhPlaceEra: 'wuxia' } }]), /Chinese places: Era: Wuxia/);
+    const fe = api.foundEntry(n);
+    assert.ok(fe.kor && fe.kor.era === 'wuxia' && fe.kor.dok === n.kor.dok);
+    const f1 = api.wxPlace({ ...base, kind: 'mountain' }, 'wuxia', () => 0.01);
+    assert.equal(f1.kor.famous, 'real');
+    assert.match(api.tagsHtml(f1), /무협 명소/);
+    assert.match(api.reviewText([f1]), /famous in wuxia \(real\)/);
+    assert.equal(api.foundEntry(f1).kor.famous, 'real');
+    const e = en.cacheNames({ ...base, kind: 'building', zhPlaceEra: 'xianxia' }, 5, [], seeded(9))[0];
+    assert.equal(e.name, e.kor.roman);
+    assert.deepEqual([...en.checkTargets(e, 'en')].map(t => t.wiki), ['en']);
+    // Chips: shown on Chinese place boards only, saved apart from the people chip.
+    assert.match(api.cacheChipsHtml(base), /id="tbd_zhpera">/);
+    assert.match(api.cacheChipsHtml({ ...base, target: 'person' }), /id="tbd_zhpera" hidden/);
+    assert.match(api.cacheChipsHtml({ ...base, zhPlaceEra: 'xianxia' }), /data-chip="zhpera" data-v="xianxia" aria-pressed="true"/);
+    assert.equal(api.zhPlaceEra({ zhEra: 'wuxia' }), 'now');
+    // A wuxia person board doesn't change places.
+    const today = JSON.stringify(api.cacheNames({ ...base, kind: 'town' }, 20, [], seeded(4)));
+    assert.equal(JSON.stringify(api.cacheNames({ ...base, kind: 'town', zhEra: 'wuxia' }, 20, [], seeded(4))), today);
+});
