@@ -4160,3 +4160,19 @@ test('v0.2.94: Germanic Today gives real German names; one Era row for the Weste
     assert.match(en.latEraHtml({ ...base, roots: ['germanic', 'greek'] }), /No Today list yet for Ancient Greek: those stay old\./);
     assert.match(api.cacheChipsHtml(mform), /id="tbd_lat_mix"(?! hidden)/);
 });
+
+test('v0.2.95: German Today lists give one form of a given name (Sophia or Sophie)', () => {
+    const { api } = load({ lang: 'en' });
+    const D = api.GERMAN_NOW.de;
+    const key = {};
+    api.DE_SAME.forEach((g, i) => g.split(' ').forEach(t => { key[t] = i; }));
+    for (const t of Object.keys(key)) assert.ok(D.m.some(x => x.t === t) || D.f.some(x => x.t === t), t);
+    let pairs = 0;
+    for (const gender of ['any', 'masculine', 'feminine']) for (let b = 0; b < 6; b++) {
+        const list = api.cacheNames({ target: 'person', method: 'cache', roots: ['germanic'], ckinds: ['common'], gender, parts: ['given', 'family'], rootEra: { germanic: 'now' } }, 20, [], seeded(2030 + b));
+        assert.equal(list.length, 20);
+        const seen = new Set();
+        for (const n of list) { const k = key[n.pieces[0].text]; if (k === undefined) continue; if (seen.has(k)) pairs++; seen.add(k); }
+    }
+    assert.equal(pairs, 0);
+});
