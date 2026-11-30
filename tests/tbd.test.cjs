@@ -3478,10 +3478,10 @@ test('v0.2.75: Chinese names (Archive) — names in use, Hangul sound, pinyin, f
     const src = api.cacheNames({ ...base, gender: 'feminine' }, 1, [], seeded(3))[0];
     const piece = api.cachePiece(src, 0, { ...base, gender: 'feminine' }, [], seeded(4));
     assert.ok(piece && piece._kor.zh && piece._kor.givenZ === src.kor.givenZ);
-    // No places yet: alone it asks for another root; with another root it uses that one.
-    assert.equal(api.cacheNeed({ ...base, target: 'place' }), 'zhPlace');
+    // v0.2.89: places too — alone it needs nothing more; with another root (Split) both come.
+    assert.equal(api.cacheNeed({ ...base, target: 'place' }), '');
     const mixed = api.cacheNames({ ...base, target: 'place', roots: ['chinese', 'latin'], kind: 'any' }, 10, [], seeded(6));
-    assert.ok(mixed.every(n => n.root === 'latin'));
+    assert.ok(mixed.some(n => n.root === 'latin') && mixed.some(n => n.root === 'chinese'));
     // Merge runs as Split, with a note; the chips show the Chinese family ratio.
     const merge = { ...base, roots: ['chinese', 'latin'], rootMix: 'merge' };
     assert.ok(api.zhMergeOff(merge) && !api.cacheMerge(merge));
@@ -3805,4 +3805,61 @@ test('v0.2.88: Titles only gives epithets / Dao names with no name', () => {
     // A saved form keeps "only".
     const s = load({ extensionSettings: { tbd_names: { form: { zhTitle: 'only' } } } }).api.settings();
     assert.equal(s.form.zhTitle, 'only');
+});
+
+test('v0.2.89: Chinese places (Archive, today)', () => {
+    const { api } = load({ lang: 'ko' });
+    const en = load({ lang: 'en' }).api;
+    const base = { target: 'place', method: 'cache', roots: ['chinese'] };
+    for (const list of [api.ZH_PLACE_MOD, api.ZH_PLACE_NAT, api.ZH_PLACE_END, api.ZH_CITY_TAIL, api.ZH_STREET_WORD])
+        for (const c of list) assert.ok(c.t && c.p && c.dk && c.en && c.ko && c.dk.length === c.t.length && c.p.split(' ').length === c.t.length, JSON.stringify(c));
+    const word = s => api.ZH_PLACE_NOT_KO.has(s);
+    const kinds = ['any', 'region', 'city', 'town', 'street', 'building', 'transit', 'park', 'mountain', 'water', 'forest', 'sea', 'fort', 'ruins'];
+    for (const kind of kinds) for (let b = 0; b < 4; b++) {
+        const list = api.cacheNames({ ...base, kind }, 20, [], seeded(2030 + b));
+        assert.equal(list.length, 20);
+        assert.equal(new Set(list.map(n => n.kor.hanja)).size, 20, kind);
+        for (const n of list) {
+            const k = n.kor;
+            assert.ok(k.zh && k.place && n.root === 'chinese' && n.cache && !n.pieces, JSON.stringify(n));
+            assert.equal(n.name, k.hangul);
+            assert.equal(n.frags.map(f => f.t).join(''), k.hanja);
+            assert.equal(api.koDueum(k.dok[0]), k.dok[0], k.dok);
+            assert.match(k.roman, /^[A-Z][a-z']+( [A-Z][a-z]+)?$/, k.roman);
+            assert.ok(![...k.hanja].some((_, i) => api.ZH_PLACE_NOT.has(k.hanja.slice(i, i + 2))), k.hanja);
+            assert.ok(!word(k.dok.slice(0, 2)) && ![...k.dok].some((c, i) => i && c === k.dok[i - 1]), k.dok);
+            // The ending fits the kind (city and region may be a two-character name with no ending).
+            const end = [...api.ZH_PLACE_END].sort((a, b) => b.t.length - a.t.length).find(e => k.hanja.endsWith(e.t) && k.hanja.length > e.t.length);
+            if (kind !== 'any' && !(end && end.kinds.includes(kind))) assert.ok((kind === 'city' || kind === 'region') && k.hanja.length === 2, `${kind} ${k.hanja}`);
+        }
+    }
+    // Spelling: a one-syllable name joins its ending (Songjiang); two syllables stand apart (Qingshi Zhen).
+    const many = api.cacheNames({ ...base, kind: 'water' }, 20, [], seeded(77)).concat(api.cacheNames({ ...base, kind: 'town' }, 20, [], seeded(78)));
+    assert.ok(many.some(n => n.kor.hanja.length === 2 && !n.kor.roman.includes(' ')));
+    assert.ok(many.some(n => n.kor.hanja.length === 3 && / [A-Z]/.test(n.kor.roman)));
+    // The screens: Korean shows the Chinese sound and the reading under it; English shows pinyin.
+    const n = many[0];
+    assert.match(api.koAltHtml(n), new RegExp(n.kor.hanja));
+    assert.ok(api.koAltHtml(n).includes(n.kor.dok) && api.koAltHtml(n).includes('독음'));
+    assert.equal(api.copyName(n), `${n.kor.hangul}(${n.kor.dok})`);
+    assert.deepEqual([...api.checkTargets(n, 'ko')].map(t => t.wiki + ':' + t.text), ['ko:' + n.kor.hangul, 'en:' + n.kor.roman]);
+    const e = en.cacheNames({ ...base, kind: 'mountain' }, 5, [], seeded(9))[0];
+    assert.equal(e.name, e.kor.roman);
+    assert.equal(en.copyName(e), e.kor.roman);
+    assert.ok(!en.koAltHtml(e).includes('tbd-kdok'));
+    assert.deepEqual([...en.checkTargets(e, 'en')].map(t => t.wiki), ['en']);
+    assert.match(en.reviewText([e]), new RegExp(`${e.kor.hanja} · ${e.kor.tone}`));
+    const fe = api.foundEntry(n);
+    assert.ok(fe.kor && fe.kor.zh && fe.kor.dok === n.kor.dok && fe.root === 'chinese');
+    // Street boards use road-name words now and then; ruins with a two-character ending have two characters before it.
+    const streets = api.cacheNames({ ...base, kind: 'street' }, 20, [], seeded(5));
+    assert.ok(streets.some(s => s.frags[0].t.length === 2));
+    for (const r of api.cacheNames({ ...base, kind: 'ruins' }, 20, [], seeded(6))) if (/遗址|故城|废村$/.test(r.kor.hanja)) assert.equal(r.kor.hanja.length, 4, r.kor.hanja);
+    // Alone it needs nothing more; no "no places yet" note; Merge runs as Split.
+    assert.equal(api.cacheNeed(base), '');
+    assert.match(api.cacheChipsHtml(base), /id="tbd_zh_place" hidden/);
+    const merge = { ...base, roots: ['chinese', 'norse'], rootMix: 'merge', kind: 'any' };
+    assert.ok(api.zhMergeOff(merge) && !api.cacheMerge(merge));
+    const split = api.cacheNames(merge, 20, [], seeded(3));
+    assert.ok(split.some(x => x.root === 'chinese') && split.some(x => x.root === 'norse' && !x.mix));
 });
