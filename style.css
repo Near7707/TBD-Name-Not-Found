@@ -219,6 +219,7 @@
     cursor: pointer;
     touch-action: manipulation;
 }
+#tbd_partset[hidden] { display: none; }
 #tbd_panel .tbd-piece button::after { content: ''; position: absolute; left: 0; right: 0; top: -5px; bottom: -5px; }
 /* Two clearly separate parts: [⧉ name | 🔄]. The swap side gets its own tint and a solid divider. */
 #tbd_panel .tbd-piece-copy { display: inline-flex; align-items: center; gap: 4px; padding: 0 6px; min-width: 0; border-radius: 3px 0 0 3px; }

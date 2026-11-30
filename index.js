@@ -88,7 +88,7 @@
                 item: { any: 'Any', wearable: 'Worn / carried', tool: 'Tool / machine', device: 'Electronics / gadget', vehicle: 'Vehicle', food: 'Food / drink', medicine: 'Medicine / chemical', weapon: 'Weapon', records: 'Book / document / record', furniture: 'Furniture / household', collectible: 'Art / collectible', product: 'Product / brand', custom: 'Custom…' },
             },
             parts: 'Name parts', extras: 'Extras', more: 'More options',
-            pc: { given: 'Given', middle: 'Middle', family: 'Family' },
+            pc: { given: 'Given', middle: 'Middle', family: 'Family' }, tpc: { tfront: 'Title start', tend: 'Title end' },
             ex: { title: 'Title', particle: 'Noble particle', origin: 'Place of origin', patronymic: "Father's-name surname", epithet: 'Nickname / epithet', religious: 'Religious name', codename: 'Codename', alias: 'Alias / stage name' },
             fixedFamily: 'Keep this family name (optional)', fixedFamilyPh: 'e.g. Holloway',
             realNames: 'Real names', realOpts: { invented: 'Invented only', near: 'Close to real names', mix: 'Mix in real names', only: 'Real names only' },
@@ -111,13 +111,13 @@
             mergeOff: { place: 'Split for now: "Real places only" can\'t give place names that blend two roots.', person: 'Split for now: "Real names only" can\'t give names that blend two roots.' },
             aiRootAny: 'Any', aiRootOff: { like: 'Not used now: the "Like this" words lead.', cosmic: 'Not used now: Lovecraftian invented names stay eldritch.' },
             ck: { common: 'Common name', noble: 'Noble house', religious: 'Monastic / saint', royal: 'Royal / ruler', warrior: 'Warrior / byname', scholar: 'Scholar (Latin)' },
-            branch: { patron: "father's name", place: 'home place', dwell: 'where they lived', trade: 'trade', looks: 'looks / nickname', pure: 'native Korean', sam: 'Three Kingdoms', joseon: 'Goryeo–Joseon', wuxia: 'Wuxia', xianxia: 'Xianxia' },
+            branch: { patron: "father's name", place: 'home place', dwell: 'where they lived', trade: 'trade', looks: 'looks / nickname', pure: 'native Korean', sam: 'Three Kingdoms', joseon: 'Goryeo–Joseon', wuxia: 'Wuxia', xianxia: 'Xianxia', epithet: 'Epithet', daoname: 'Dao name' },
             fragments: 'fragments', cacheTag: 'ARCHIVE', cacheTip: 'Built from name fragments. No AI was used.',
             foundCache: n => `200 OK — ${n} name${n === 1 ? '' : 's'} from the archive`,
             cacheEmpty: 'No new names left in the archive for these choices. Try other roots or conditions.',
             needPick: { roots: 'Pick at least one root.', kinds: 'Pick at least one kind of name.', koreanPlace: 'Korean has no place names yet. Pick another root too.', zhPlace: 'Chinese has no place names yet. Pick another root too.', koKinds: 'Pick at least one kind of Korean name.', koPlaceKinds: 'Pick at least one kind of Korean place name.' },
             koRare: 'rare family name', koRareTip: 'Fewer than 10,000 people have this family name (2015 Korean census).',
-            koNote: { mix: 'Using Split for now: Korean names can\'t be blended with another root.', place: 'Native Korean names don\'t fit countries, cities, buildings, forts or planets; those boards use hanja names.', kind: 'The kinds of name above are for the other roots. Korean names are family + given only; middle names and special names aren\'t added.' }, koKindLabel: 'Korean names', koKind: { hanja: 'Hanja names', pure: 'Native Korean names' }, koKindTip: 'Both on: mixed.', koPlaceLabel: 'Korean places', koPlaceKind: { hanja: 'Hanja places', pure: 'Native Korean places' }, koEraLabel: 'Era', koEra: { now: 'Today', sam: 'Three Kingdoms', joseon: 'Goryeo–Joseon' }, koEraTip: { now: '', sam: 'Three Kingdoms: old family names like Eulji and Heukchi, old endings like -bu and -hui. Famous figures of the time are left out.', joseon: 'Goryeo–Joseon: hanja names like old scholar families; women get old endings like -ok, -hyang, -wol, -rye. Famous figures of the time are left out.' }, koEraPure: 'Old-era names are hanja names only, so native Korean names aren\'t used now.', zhNote: { mix: 'Using Split for now: Chinese names can\'t be blended with another root.', place: 'Chinese has no place names yet; place boards use the other roots.', kind: 'The kinds of name above are for the other roots. Chinese names are family + given only.' }, zhDok: 'Korean reading', zhEra: { now: 'Today', wuxia: 'Wuxia', xianxia: 'Xianxia' }, zhEraTip: { now: '', wuxia: 'Wuxia: two-character family names like Murong and Nangong, and martial-story characters for sword, wind and snow. Famous wuxia characters are left out.', xianxia: 'Xianxia: the same two-character family names, with names of immortals and cultivators (玄, 瑶, 璃, 霄). Famous xianxia characters are left out.' }, zhTitleLabel: 'Titles', zhTitle: { off: 'Off', on: 'On' }, zhTitleTip: { wuxia: 'On: an epithet like Iron-Blood Sword above each name. Tap it to copy just the epithet.', xianxia: 'On: a Dao name like Master Clear Void above each name. Tap it to copy just the Dao name.' }, titleKind: { wuxia: 'Epithet', xianxia: 'Dao name' }, zhSound: 'Chinese sound', zhSoundTip: 'The Chinese sound written in Hangul.', zhDokTip: 'The characters read the Korean way.', zhFamLabel: 'Chinese family names', zhFamTip: { real: 'Like real life: Wang, Li, Zhang, Liu and Chen about one in three.', mid: 'Balanced: Wang, Li, Zhang, Liu and Chen about one in seven; the rest spread out.', even: 'Even: all 105 family names equally.' }, koFamLabel: 'Family names', koFam: { real: 'Like real life', mid: 'Balanced', even: 'Even' }, koFamTip: { real: 'Like real life: mostly Kim, Lee, Park; rare family names hardly ever.', mid: 'Balanced: common family names like Kim, Lee, Park about one in three; rare ones now and then.', even: 'Even: all 115 family names equally; rare ones come up often.' }, needErr: m => `400 — ${m}`,
+            koNote: { mix: 'Using Split for now: Korean names can\'t be blended with another root.', place: 'Native Korean names don\'t fit countries, cities, buildings, forts or planets; those boards use hanja names.', kind: 'The kinds of name above are for the other roots. Korean names are family + given only; middle names and special names aren\'t added.' }, koKindLabel: 'Korean names', koKind: { hanja: 'Hanja names', pure: 'Native Korean names' }, koKindTip: 'Both on: mixed.', koPlaceLabel: 'Korean places', koPlaceKind: { hanja: 'Hanja places', pure: 'Native Korean places' }, koEraLabel: 'Era', koEra: { now: 'Today', sam: 'Three Kingdoms', joseon: 'Goryeo–Joseon' }, koEraTip: { now: '', sam: 'Three Kingdoms: old family names like Eulji and Heukchi, old endings like -bu and -hui. Famous figures of the time are left out.', joseon: 'Goryeo–Joseon: hanja names like old scholar families; women get old endings like -ok, -hyang, -wol, -rye. Famous figures of the time are left out.' }, koEraPure: 'Old-era names are hanja names only, so native Korean names aren\'t used now.', zhNote: { mix: 'Using Split for now: Chinese names can\'t be blended with another root.', place: 'Chinese has no place names yet; place boards use the other roots.', kind: 'The kinds of name above are for the other roots. Chinese names are family + given only.' }, zhDok: 'Korean reading', zhEra: { now: 'Today', wuxia: 'Wuxia', xianxia: 'Xianxia' }, zhEraTip: { now: '', wuxia: 'Wuxia: two-character family names like Murong and Nangong, and martial-story characters for sword, wind and snow. Famous wuxia characters are left out.', xianxia: 'Xianxia: the same two-character family names, with names of immortals and cultivators (玄, 瑶, 璃, 霄). Famous xianxia characters are left out.' }, zhTitleLabel: 'Titles', zhTitle: { off: 'Off', on: 'On', only: 'Titles only' }, zhTitleTip: { wuxia: 'On: an epithet like Iron-Blood Sword above each name. Tap it to copy just the epithet.', xianxia: 'On: a Dao name like Master Clear Void above each name. Tap it to copy just the Dao name.' }, zhTitleOnlyTip: { wuxia: 'Titles only: just epithets like Iron-Blood Sword, no names. Family and given name aren\'t used.', xianxia: 'Titles only: just Dao names like Master Clear Void, no names. Family and given name aren\'t used.' }, titleKind: { wuxia: 'Epithet', xianxia: 'Dao name' }, zhSound: 'Chinese sound', zhSoundTip: 'The Chinese sound written in Hangul.', zhDokTip: 'The characters read the Korean way.', zhFamLabel: 'Chinese family names', zhFamTip: { real: 'Like real life: Wang, Li, Zhang, Liu and Chen about one in three.', mid: 'Balanced: Wang, Li, Zhang, Liu and Chen about one in seven; the rest spread out.', even: 'Even: all 105 family names equally.' }, koFamLabel: 'Family names', koFam: { real: 'Like real life', mid: 'Balanced', even: 'Even' }, koFamTip: { real: 'Like real life: mostly Kim, Lee, Park; rare family names hardly ever.', mid: 'Balanced: common family names like Kim, Lee, Park about one in three; rare ones now and then.', even: 'Even: all 115 family names equally; rare ones come up often.' }, needErr: m => `400 — ${m}`,
             polishTag: 'AI polished', polishTip: 'Built from name fragments, then the AI smoothed the sound a little. The meanings are from the archive, not the AI.',
             keptTip: 'Built from name fragments. The AI read it and left the spelling as it was; the reading and note are from the AI.',
             polishWas: 'was', polishing: 'Polishing…',
@@ -227,7 +227,7 @@
                 item: { any: '상관없음', wearable: '입는 것·지니는 것', tool: '도구·기계', device: '전자기기·장치', vehicle: '탈것', food: '먹을 것·마실 것', medicine: '약·화학품', weapon: '무기', records: '책·문서·기록', furniture: '가구·집 소품', collectible: '예술품·수집품', product: '상품·브랜드', custom: '직접 쓰기…' },
             },
             parts: '이름 구성', extras: '특수한 이름', more: '조건 더 보기',
-            pc: { given: '이름', middle: '미들네임', family: '성' },
+            pc: { given: '이름', middle: '미들네임', family: '성' }, tpc: { tfront: '호 앞', tend: '호 끝' },
             ex: { title: '직함·존칭', particle: '귀족 표시', origin: '출신지', patronymic: '아버지 이름 성', epithet: '별명·칭호', religious: '세례명·수도명', codename: '코드네임', alias: '가명·예명' },
             fixedFamily: '성 고정 (안 써도 됨)', fixedFamilyPh: '예: Holloway',
             realNames: '실제 이름', realOpts: { invented: '지어낸 이름만', near: '실제 이름 비슷하게', mix: '실제 이름도 섞기', only: '실제 이름만' },
@@ -250,13 +250,13 @@
             mergeOff: { place: '지금은 Split로 뽑아요: "실제 지명만"은 두 뿌리를 섞은 지명을 줄 수 없어요.', person: '지금은 Split로 뽑아요: "실제 이름만"은 두 뿌리를 섞은 이름을 줄 수 없어요.' },
             aiRootAny: '상관없음', aiRootOff: { like: '지금은 안 써요: "비슷하게" 단어를 따라가요.', cosmic: '지금은 안 써요: 러브크래프트풍 지어낸 이름은 이질적인 이름이라서요.' },
             ck: { common: '일반 인명', noble: '귀족 가문', religious: '수도원·성인', royal: '왕족·군주', warrior: '전사·별칭', scholar: '학자 (라틴식)' },
-            branch: { patron: '아버지 이름', place: '출신 지명', dwell: '사는 곳', trade: '직업', looks: '생김새·별명', pure: '순우리말', sam: '삼국풍', joseon: '고려·조선풍', wuxia: '무협', xianxia: '선협' },
+            branch: { patron: '아버지 이름', place: '출신 지명', dwell: '사는 곳', trade: '직업', looks: '생김새·별명', pure: '순우리말', sam: '삼국풍', joseon: '고려·조선풍', wuxia: '무협', xianxia: '선협', epithet: '별호', daoname: '도호' },
             fragments: 'fragments', cacheTag: 'ARCHIVE', cacheTip: '이름 조각으로 만든 이름이에요. AI는 안 썼어요.',
             foundCache: n => `200 OK — 아카이브에서 이름 ${n}개 찾음`,
             cacheEmpty: '이 조건으론 아카이브에서 새 이름을 더 못 찾았어요. 뿌리나 조건을 바꿔 보세요.',
             needPick: { roots: '뿌리를 하나 이상 골라 주세요.', kinds: '이름 종류를 하나 이상 골라 주세요.', koreanPlace: '한국 지명은 아직 없어요. 다른 뿌리도 골라 주세요.', zhPlace: '중국 지명은 아직 없어요. 다른 뿌리도 골라 주세요.', koKinds: '한국 이름 종류를 하나 이상 골라 주세요.', koPlaceKinds: '한국 지명 종류를 하나 이상 골라 주세요.' },
             koRare: '희귀 성', koRareTip: '이 성을 가진 사람이 1만 명이 안 돼요(2015년 인구주택총조사).',
-            koNote: { mix: '지금은 Split로 뽑아요: 한국 이름은 다른 뿌리와 섞을 수 없어요.', place: '나라·도시·건물·요새·행성 판에선 순우리말 지명이 안 어울려서 한자 지명으로 뽑아요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 한국 이름은 성 + 이름으로만 만들고, 미들네임·특수한 이름은 안 붙어요.' }, koKindLabel: '한국 이름', koKind: { hanja: '한자 이름', pure: '순우리말 이름' }, koKindTip: '둘 다 켜면 섞어서 뽑아요.', koPlaceLabel: '한국 지명', koPlaceKind: { hanja: '한자 지명', pure: '순우리말 지명' }, koEraLabel: '시대 느낌', koEra: { now: '요즘', sam: '삼국풍', joseon: '고려·조선풍' }, koEraTip: { now: '', sam: '삼국풍: 을지·흑치 같은 옛 성과 -부·-희 같은 옛 이름 끝. 그 시대 유명 인물 이름은 안 나와요.', joseon: '고려·조선풍: 옛 양반 이름 같은 한자 조합, 여자는 -옥·-향·-월·-례 같은 옛 끝. 그 시대 유명 인물 이름은 안 나와요.' }, koEraPure: '옛 시대 느낌은 한자 이름으로만 뽑아요. 지금은 순우리말 이름을 안 써요.', zhNote: { mix: '지금은 Split로 뽑아요: 중국 이름은 다른 뿌리와 섞을 수 없어요.', place: '중국 지명은 아직 없어요. 장소 판에선 다른 뿌리만 써요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 중국 이름은 성 + 이름으로만 만들어요.' }, zhDok: '독음', zhEra: { now: '요즘', wuxia: '무협', xianxia: '선협' }, zhEraTip: { now: '', wuxia: '무협: 모용·남궁 같은 복성과 검·풍·설 같은 무협 글자. 한국어 화면에선 한국식 독음으로 크게 보이고, 복사도 독음으로 해요. 유명 무협 인물 이름은 안 나와요.', xianxia: '선협: 무협과 같은 복성에 현·요·리·소 같은 신선·수도자 느낌 이름. 한국어 화면에선 한국식 독음으로 크게 보이고, 복사도 독음으로 해요. 유명 선협 인물 이름은 안 나와요.' }, zhTitleLabel: '호 붙이기', zhTitle: { off: '안 붙임', on: '붙임' }, zhTitleTip: { wuxia: '붙임: 이름 위에 철혈검 같은 별호가 붙어요. 누르면 별호만 복사돼요.', xianxia: '붙임: 이름 위에 청허자 같은 도호가 붙어요. 누르면 도호만 복사돼요.' }, titleKind: { wuxia: '별호', xianxia: '도호' }, zhSound: '중국어 소리', zhSoundTip: '중국어 소리를 한글로 적은 것이에요.', zhDokTip: '한자를 한국식으로 읽은 것이에요. 복사하면 이름 뒤 괄호에 같이 들어가요.', zhFamLabel: '중국 성 비율', zhFamTip: { real: '실제처럼: 왕·리·장·류·천이 셋에 하나쯤 나와요.', mid: '적당히: 왕·리·장·류·천이 일곱에 하나쯤, 나머지는 고르게.', even: '골고루: 105개 성을 모두 같은 비율로 뽑아요.' }, koFamLabel: '성 비율', koFam: { real: '실제처럼', mid: '적당히', even: '골고루' }, koFamTip: { real: '실제처럼: 김·이·박이 대부분이고, 희귀 성은 거의 안 나와요.', mid: '적당히: 김·이·박 같은 흔한 성이 셋에 하나쯤, 희귀 성은 가끔.', even: '골고루: 115개 성을 모두 같은 비율로 뽑아요. 희귀 성도 자주 나와요.' }, needErr: m => `400 — ${m}`,
+            koNote: { mix: '지금은 Split로 뽑아요: 한국 이름은 다른 뿌리와 섞을 수 없어요.', place: '나라·도시·건물·요새·행성 판에선 순우리말 지명이 안 어울려서 한자 지명으로 뽑아요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 한국 이름은 성 + 이름으로만 만들고, 미들네임·특수한 이름은 안 붙어요.' }, koKindLabel: '한국 이름', koKind: { hanja: '한자 이름', pure: '순우리말 이름' }, koKindTip: '둘 다 켜면 섞어서 뽑아요.', koPlaceLabel: '한국 지명', koPlaceKind: { hanja: '한자 지명', pure: '순우리말 지명' }, koEraLabel: '시대 느낌', koEra: { now: '요즘', sam: '삼국풍', joseon: '고려·조선풍' }, koEraTip: { now: '', sam: '삼국풍: 을지·흑치 같은 옛 성과 -부·-희 같은 옛 이름 끝. 그 시대 유명 인물 이름은 안 나와요.', joseon: '고려·조선풍: 옛 양반 이름 같은 한자 조합, 여자는 -옥·-향·-월·-례 같은 옛 끝. 그 시대 유명 인물 이름은 안 나와요.' }, koEraPure: '옛 시대 느낌은 한자 이름으로만 뽑아요. 지금은 순우리말 이름을 안 써요.', zhNote: { mix: '지금은 Split로 뽑아요: 중국 이름은 다른 뿌리와 섞을 수 없어요.', place: '중국 지명은 아직 없어요. 장소 판에선 다른 뿌리만 써요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 중국 이름은 성 + 이름으로만 만들어요.' }, zhDok: '독음', zhEra: { now: '요즘', wuxia: '무협', xianxia: '선협' }, zhEraTip: { now: '', wuxia: '무협: 모용·남궁 같은 복성과 검·풍·설 같은 무협 글자. 한국어 화면에선 한국식 독음으로 크게 보이고, 복사도 독음으로 해요. 유명 무협 인물 이름은 안 나와요.', xianxia: '선협: 무협과 같은 복성에 현·요·리·소 같은 신선·수도자 느낌 이름. 한국어 화면에선 한국식 독음으로 크게 보이고, 복사도 독음으로 해요. 유명 선협 인물 이름은 안 나와요.' }, zhTitleLabel: '호 붙이기', zhTitle: { off: '안 붙임', on: '붙임', only: '호만' }, zhTitleTip: { wuxia: '붙임: 이름 위에 철혈검 같은 별호가 붙어요. 누르면 별호만 복사돼요.', xianxia: '붙임: 이름 위에 청허자 같은 도호가 붙어요. 누르면 도호만 복사돼요.' }, zhTitleOnlyTip: { wuxia: '호만: 이름 없이 철혈검 같은 별호만 뽑아요. 성·이름 칸은 안 써요.', xianxia: '호만: 이름 없이 청허자 같은 도호만 뽑아요. 성·이름 칸은 안 써요.' }, titleKind: { wuxia: '별호', xianxia: '도호' }, zhSound: '중국어 소리', zhSoundTip: '중국어 소리를 한글로 적은 것이에요.', zhDokTip: '한자를 한국식으로 읽은 것이에요. 복사하면 이름 뒤 괄호에 같이 들어가요.', zhFamLabel: '중국 성 비율', zhFamTip: { real: '실제처럼: 왕·리·장·류·천이 셋에 하나쯤 나와요.', mid: '적당히: 왕·리·장·류·천이 일곱에 하나쯤, 나머지는 고르게.', even: '골고루: 105개 성을 모두 같은 비율로 뽑아요.' }, koFamLabel: '성 비율', koFam: { real: '실제처럼', mid: '적당히', even: '골고루' }, koFamTip: { real: '실제처럼: 김·이·박이 대부분이고, 희귀 성은 거의 안 나와요.', mid: '적당히: 김·이·박 같은 흔한 성이 셋에 하나쯤, 희귀 성은 가끔.', even: '골고루: 115개 성을 모두 같은 비율로 뽑아요. 희귀 성도 자주 나와요.' }, needErr: m => `400 — ${m}`,
             polishTag: 'AI 다듬음', polishTip: '이름 조각으로 만든 뒤 AI가 소리를 살짝 다듬었어요. 뜻은 AI가 아니라 아카이브 자료예요.',
             keptTip: '이름 조각으로 만든 이름이에요. AI가 보고 철자는 그대로 뒀어요. 읽는 법과 설명은 AI가 썼어요.',
             polishWas: '원래', polishing: '다듬는 중…',
@@ -445,6 +445,8 @@
     // one by one (a kept family name and extras like codenames are left out).
     const CHECK_ROLES = ['given', 'middle', 'family'];
     function checkTargets(r, lang = 'en') {
+        // v0.2.88: a title on its own isn't a name to look up.
+        if (r.titleOnly) return [];
         // v0.2.58: a Korean name is looked up in Hangul on the Korean Wikipedia.
         // v0.2.75: a Chinese name is looked up in pinyin on the English Wikipedia.
         // v0.2.79: a wuxia name read the Korean way is also looked up on the Korean Wikipedia.
@@ -507,6 +509,8 @@
     }
     // Check every given result. Results get r.check = { state, items } (items keep their order).
     async function checkNames(list, { quiet = false } = {}) {
+        list = list.filter(r => !r.titleOnly);
+        if (!list.length) return;
         const lang = detectLang();
         // Each result gets its own check object; a result swapped meanwhile simply drops it.
         const jobs = list.map(r => {
@@ -1440,6 +1444,7 @@
         const parts = Array.isArray(form.parts) ? form.parts : ['given'];
         // v0.2.79: the wuxia era has its own family names and characters; today's names are as before.
         const era = zhEra(form), wx = isWx(era);
+        if (wx && zhTitleOnly(form)) { const t = titleOnlyOne(era, g, rnd); if (t) return t; }
         const fam = parts.includes('family') ? (wx ? wxFamily(rnd, form.fixedFamily) : zhFamily(rnd, form.fixedFamily, zhFamRatio(form))) : null;
         const n = wx ? zhFinish(fam, wxGiven(g, rnd, fam, era), g, detectLang() === 'ko', era) : zhFinish(fam, zhGiven(g, rnd, fam), g, detectLang() === 'ko');
         // v0.2.86: an epithet / Dao name, drawn after the name.
@@ -1689,14 +1694,63 @@
         const ends = ZH_TITLE_END[e0].filter(f => f.g === 'c' || f.g === g);
         for (let i = 0; i < 30; i++) {
             const f = pick(fronts, rnd), e = pick(ends, rnd);
-            const z = f.z + e.z, ko = f.ko + e.ko;
-            if ([...z].some(c => used.includes(c)) || [...e.z].some(c => f.z.includes(c))) continue;
-            if (ZH_TITLE_NOT.has(z) || ZH_WX_NOT_KO.has(ko) || ZH_WX_NOT_KO.has(f.ko.slice(-1) + e.ko[0]) || f.ko.slice(-1) === e.ko[0]) continue;
-            return { z, p: `${f.p} ${e.p}`, ko, en: e.en.replace('{x}', f.en), era: e0 };
+            const z = f.z + e.z;
+            if ([...z].some(c => used.includes(c)) || !titleFits(f, e)) continue;
+            return { z, p: `${f.p} ${e.p}`, ko: f.ko + e.ko, en: e.en.replace('{x}', f.en), era: e0 };
         }
         return null;
     }
+    // A front and an ending that go together: no shared character, not famous, no Korean word in the reading.
+    function titleFits(f, e) {
+        const z = f.z + e.z, ko = f.ko + e.ko;
+        if ([...e.z].some(c => f.z.includes(c))) return false;
+        return !(ZH_TITLE_NOT.has(z) || ZH_WX_NOT_KO.has(ko) || ZH_WX_NOT_KO.has(f.ko.slice(-1) + e.ko[0]) || f.ko.slice(-1) === e.ko[0]);
+    }
     const zhTitleOn = form => isWx(zhEra(form)) && form.zhTitle === 'on';
+    const ZH_TITLE_MODES = ['off', 'on', 'only'];
+    // v0.2.88: "Titles only" — an epithet / Dao name with no name.
+    const zhTitleOnly = form => isWx(zhEra(form)) && form.zhTitle === 'only';
+    // The big text is the Korean reading (Korean screen) or the English (other screens); the front and
+    // the ending are its two parts. kor carries the characters and pinyin for the line under it.
+    function titleOnlyFinish(f, e, era, g, ko) {
+        const end = e.en.replace('{x}', '').replace(/_/g, ' ').trim();
+        const t = { z: f.z + e.z, p: `${f.p} ${e.p}`, ko: f.ko + e.ko, en: e.en.replace('{x}', f.en), era };
+        const pieces = [
+            { role: 'tfront', text: ko ? f.ko : f.en, frags: [{ t: f.z, rd: f.p.toLowerCase(), en: f.en, ko: f.ko }] },
+            { role: 'tend', text: ko ? e.ko : end, frags: [{ t: e.z, rd: e.p.toLowerCase(), en: end, ko: e.ko }], branch: era === 'xianxia' ? 'daoname' : 'epithet' },
+        ];
+        const kor = { zh: true, era, hangul: t.ko, hanja: t.z, tone: t.p, roman: t.en, givenZ: t.z, givenR: t.en, stem: '' };
+        return { name: ko ? t.ko : t.en, title: t, titleOnly: true, kor, pieces, root: 'chinese', cache: true, kind: 'common', gender: g };
+    }
+    function titlePartsOf(t) {
+        const e0 = t.era === 'xianxia' ? 'xianxia' : 'wuxia';
+        const f = ZH_TITLE_FRONT[e0].find(x => t.z.startsWith(x.z));
+        const e = f && ZH_TITLE_END[e0].find(x => x.z === t.z.slice(f.z.length));
+        return f && e ? { f, e, era: e0 } : null;
+    }
+    function titleOnlyOne(era, g, rnd = Math.random) {
+        const t = wxTitle(era, g, rnd, '');
+        const pr = t && titlePartsOf(t);
+        return pr ? titleOnlyFinish(pr.f, pr.e, pr.era, g, detectLang() === 'ko') : null;
+    }
+    // 🔄 on the front or the ending of a title-only result.
+    function titlePiece(src, k, avoid = [], rnd = Math.random) {
+        const p = src.pieces?.[k];
+        const pr = src.title && titlePartsOf(src.title);
+        if (!p || !pr) return null;
+        const g = src.gender === 'm' || src.gender === 'f' ? src.gender : 'm';
+        const fits = x => x.g === 'c' || x.g === g;
+        const banned = new Set(avoid.map(a => String(a).toLowerCase()));
+        for (let i = 0; i < 40; i++) {
+            const f = p.role === 'tfront' ? pick(ZH_TITLE_FRONT[pr.era].filter(fits), rnd) : pr.f;
+            const e = p.role === 'tend' ? pick(ZH_TITLE_END[pr.era].filter(fits), rnd) : pr.e;
+            if (f.z + e.z === src.title.z || !titleFits(f, e)) continue;
+            const n = titleOnlyFinish(f, e, pr.era, g, !/^[A-Za-z]/.test(src.name));
+            if (banned.has(n.name.toLowerCase())) continue;
+            return { piece: n.pieces[k], kor: n.kor, name: n.name, title: n.title };
+        }
+        return null;
+    }
     // A wuxia given name from the list: one character about one time in four (decided once, outside the tries), else two.
     function wxGiven(g, rnd = Math.random, fam = null, era = 'wuxia') {
         const one = rnd() < 0.25;
@@ -3427,6 +3481,9 @@
         // v0.2.87: one list doesn't give the same epithet / Dao name front twice (问心子 twice, 无极 three times in 20).
         const usedTitles = new Set();
         const titleFront = n => (n.title && n.title.z ? n.title.z.slice(0, 2) : '');
+        // v0.2.88: a title-only list has at most six of one ending while other endings are left (子 came up nine times in 20).
+        const titleEnds = new Map();
+        const titleEnd = n => (n.titleOnly && n.title?.z ? n.title.z.slice(2) : '');
         for (let i = 0; i < count; i++) {
             const pair = pairs ? pairs[i % pairs.length] : null;
             const root = pair ? null : roots[(start + i) % roots.length];
@@ -3463,6 +3520,8 @@
             if (freshFamily.length) best = freshFamily;
             const freshTitle = best.filter(n => !usedTitles.has(titleFront(n)));
             if (freshTitle.length) best = freshTitle;
+            const fewEnds = best.filter(n => !titleEnd(n) || (titleEnds.get(titleEnd(n)) || 0) < 6);
+            if (fewEnds.length) best = fewEnds;
             const fewest = leastUse(best);
             best = best.filter(n => useScore(n) === fewest);
             if (form.sound && form.sound !== 'any') {
@@ -3477,6 +3536,7 @@
             for (const w of streetsOf(n)) usedStreets.set(w, (usedStreets.get(w) || 0) + 1);
             for (const f of familiesOf(n)) usedFamilies.add(f);
             if (titleFront(n)) usedTitles.add(titleFront(n));
+            if (titleEnd(n)) titleEnds.set(titleEnd(n), (titleEnds.get(titleEnd(n)) || 0) + 1);
             for (const t of memoryNames(n)) banned.add(t.toLowerCase());
             out.push(n);
         }
@@ -3489,6 +3549,7 @@
     }
     // Swap one part of a Cache name, the Cache way.
     function cachePiece(src, k, form, avoid = [], rnd = Math.random) {
+        if (src.titleOnly) { const tr = titlePiece(src, k, avoid, rnd); return tr ? { ...tr.piece, _kor: tr.kor, _name: tr.name, _title: tr.title } : null; }
         if (src.kor) { const kr = koreanPiece(src, k, form, avoid, rnd); return kr ? { ...kr.piece, _kor: kr.kor, _name: kr.name } : null; }
         const p = src.pieces?.[k];
         if (!p || p.fixed) return null;
@@ -3753,6 +3814,7 @@
             for (const key of ['z', 'p', 'ko', 'en']) { const v = str(r.title[key], 60); if (v) t[key] = v; }
             if (r.title.era === 'xianxia' || r.title.era === 'wuxia') t.era = r.title.era;
             if (t.z && t.ko && t.en) e.title = t;
+            if (r.titleOnly && e.title && e.kor) e.titleOnly = true;
         }
         if (Array.isArray(r.mix) && r.mix.length === 2 && r.mix[0] !== r.mix[1] && r.mix.every(x => CACHE_ROOTS.includes(x))) e.mix = [r.mix[0], r.mix[1]];
         const frags = cleanFrags(r.frags); if (frags) e.frags = frags;
@@ -4151,7 +4213,7 @@
         st.form.koFamRatio = koFamRatio(st.form);
         st.form.zhFamRatio = zhFamRatio(st.form);
         st.form.zhEra = zhEra(st.form);
-        st.form.zhTitle = st.form.zhTitle === 'on' ? 'on' : 'off';
+        st.form.zhTitle = ZH_TITLE_MODES.includes(st.form.zhTitle) ? st.form.zhTitle : 'off';
         st.form.koEra = koEra(st.form);
         st.form.aiRoots = (Array.isArray(st.form.aiRoots) ? st.form.aiRoots : []).filter(x => CACHE_ROOTS.includes(x));
         if (!ROOT_MIXES.includes(st.form.rootMix)) st.form.rootMix = 'split';
@@ -5149,10 +5211,19 @@
     function zhTitleShow(form) { return zhNoteOn(form, 'kind') && isWx(zhEra(form)); }
     function zhTitleHtml(form) {
         const L = T();
-        const v = form.zhTitle === 'on' ? 'on' : 'off';
+        const v = ZH_TITLE_MODES.includes(form.zhTitle) ? form.zhTitle : 'off';
         return `<div id="tbd_zhtitle"${zhTitleShow(form) ? '' : ' hidden'}><div class="tbd-chips-label">${escapeHtml(L.zhTitleLabel)}</div>
-            <div class="tbd-chips">${['off', 'on'].map(x => chipHtml('zhtitle', x, L.zhTitle[x], v === x)).join('')}</div>
-            <div class="tbd-note" id="tbd_zhtitle_tip"${v === 'on' ? '' : ' hidden'}>${escapeHtml(L.zhTitleTip[zhEra(form) === 'xianxia' ? 'xianxia' : 'wuxia'])}</div></div>`;
+            <div class="tbd-chips">${ZH_TITLE_MODES.map(x => chipHtml('zhtitle', x, L.zhTitle[x], v === x)).join('')}</div>
+            <div class="tbd-note" id="tbd_zhtitle_tip"${v === 'off' ? ' hidden' : ''}>${escapeHtml(zhTitleTipText(form))}</div></div>`;
+    }
+    function zhTitleTipText(form) {
+        const L = T(), era = zhEra(form) === 'xianxia' ? 'xianxia' : 'wuxia';
+        return form.zhTitle === 'only' ? L.zhTitleOnlyTip[era] : L.zhTitleTip[era];
+    }
+    // v0.2.88: with Titles only and Chinese as the only root, the name parts aren't used, so they hide.
+    function partsHidden(form) {
+        const roots = pickedRoots(form);
+        return isCache(form) && form.target === 'person' && zhTitleOnly(form) && roots.length === 1 && roots[0] === 'chinese';
     }
     function zhFamHtml(form) {
         const L = T();
@@ -5163,6 +5234,8 @@
     function refreshKoNotes(form) {
         $('#tbd_zhera').prop('hidden', !zhNoteOn(form, 'kind'));
         $('#tbd_zhtitle').prop('hidden', !zhTitleShow(form));
+        $('#tbd_partset').prop('hidden', partsHidden(form));
+        $('#tbd_fixed_wrap').prop('hidden', partsHidden(form) || !(form.parts || []).includes('family'));
         for (const w of ['mix', 'place', 'kind']) $(`#tbd_zh_${w}`).prop('hidden', !zhNoteOn(form, w));
         $('#tbd_zhfam').prop('hidden', !zhFamOn(form));
         for (const w of ['mix', 'place', 'kind']) $(`#tbd_ko_${w}`).prop('hidden', !koNoteOn(form, w));
@@ -5174,7 +5247,7 @@
     // v0.2.86: the epithet / Dao name on its own line above the name; tap to copy just the title.
     function titleHtml(r, L = T()) {
         const t = r?.title;
-        if (!t || !t.z || !t.ko || !t.en) return '';
+        if (!t || !t.z || !t.ko || !t.en || r.titleOnly) return '';
         const ko = detectLang() === 'ko';
         const big = ko ? t.ko : t.en, sub = ko ? t.z : t.p;
         const kind = L.titleKind[t.era === 'xianxia' ? 'xianxia' : 'wuxia'];
@@ -5246,13 +5319,13 @@
         const extras = Array.isArray(form.extras) ? form.extras : [];
         const chip = (group, v, label, on) =>
             `<button type="button" class="tbd-chip" data-chip="${group}" data-v="${v}" aria-pressed="${on ? 'true' : 'false'}">${escapeHtml(label)}</button>`;
-        return `<div class="tbd-wide tbd-chipset tbd-not-roster">
+        return `<div class="tbd-wide tbd-chipset tbd-not-roster" id="tbd_partset"${partsHidden(form) ? ' hidden' : ''}>
                 <div class="tbd-chips-label">${escapeHtml(L.parts)}</div>
                 <div class="tbd-chips">${NAME_PARTS.map(v => chip('part', v, L.pc[v], parts.includes(v))).join('')}</div>
                 ${extrasFoldHtml(extras)}
                 <div class="tbd-chips tbd-ai-only" id="tbd_extras_chips"${settings().extrasOpen ? '' : ' hidden'}>${NAME_EXTRAS.map(v => chip('extra', v, L.ex[v], extras.includes(v))).join('')}</div>
             </div>
-            <label class="tbd-wide tbd-not-roster" id="tbd_fixed_wrap"${parts.includes('family') ? '' : ' hidden'}>${escapeHtml(L.fixedFamily)}<input id="tbd_fixed" class="text_pole" type="text" maxlength="40" placeholder="${escapeHtml(L.fixedFamilyPh)}" value="${escapeHtml(form.fixedFamily || '')}"></label>`;
+            <label class="tbd-wide tbd-not-roster" id="tbd_fixed_wrap"${parts.includes('family') && !partsHidden(form) ? '' : ' hidden'}>${escapeHtml(L.fixedFamily)}<input id="tbd_fixed" class="text_pole" type="text" maxlength="40" placeholder="${escapeHtml(L.fixedFamilyPh)}" value="${escapeHtml(form.fixedFamily || '')}"></label>`;
     }
 
     // Less-used conditions fold away to one line; when folded, the ones that were changed still show.
@@ -5295,7 +5368,7 @@
         if (!r.pieces || r.pieces.length < 2) return '';
         const L = T();
         return `<div class="tbd-pieces">${r.pieces.map((p, k) => {
-            const label = L.pc[p.role] || L.ex[p.role] || p.role;
+            const label = L.pc[p.role] || L.ex[p.role] || L.tpc?.[p.role] || p.role;
             return `<span class="tbd-piece" data-k="${k}"><button class="tbd-piece-copy" title="${escapeHtml(`${label} — ${L.copyPiece}`)}"><i class="fa-regular fa-copy" aria-hidden="true"></i><span>${escapeHtml(p.text)}</span></button>${p.fixed ? ''
                 : `<button class="tbd-piece-roll" title="${escapeHtml(L.rerollPiece)}" aria-label="${escapeHtml(`${label}: ${L.rerollPiece}`)}"${refining ? ' disabled' : ''}><i class="fa-solid fa-rotate-right"></i></button>`}</span>`;
         }).join('')}</div>`;
@@ -5497,7 +5570,7 @@
                     <button class="tbd-icon-btn tbd-reroll" title="${escapeHtml(L.rerollBtn)}" aria-label="${escapeHtml(L.rerollBtn)}"${refining ? ' disabled' : ''}><i class="fa-solid fa-rotate-right"></i></button>
                     <button class="tbd-icon-btn tbd-copy" title="${escapeHtml(L.copy)}" aria-label="${escapeHtml(L.copy)}"><i class="fa-regular fa-copy"></i></button>
                     <button class="tbd-icon-btn tbd-star${star ? ' tbd-on' : ''}" title="${escapeHtml(star ? L.starRemove : L.starAdd)}" aria-label="${escapeHtml(star ? L.starRemove : L.starAdd)}" aria-pressed="${star}"><i class="fa-solid fa-star"></i></button>
-                    <button class="tbd-icon-btn tbd-check-btn${r.check && !r.check.hidden && !r.check.quiet ? ' tbd-on' : ''}" title="${escapeHtml(L.checkBtn)}" aria-label="${escapeHtml(L.checkBtn)}"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    ${r.titleOnly ? '' : `<button class="tbd-icon-btn tbd-check-btn${r.check && !r.check.hidden && !r.check.quiet ? ' tbd-on' : ''}" title="${escapeHtml(L.checkBtn)}" aria-label="${escapeHtml(L.checkBtn)}"><i class="fa-solid fa-magnifying-glass"></i></button>`}
                 </div>${checkHtml(r)}${piecesHtml(r)}${menu}${working}
             </div>`;
         }).join('');
@@ -5529,7 +5602,7 @@
             bits.push(`Roots: ${roots.map(r => en.roots[r]).join(', ')}${roots.length > 1 ? ` (${cacheMerge(form) ? 'Merge' : 'Split'})` : ''}`);
             if (form.target === 'person') bits.push(`Kind of name: ${cacheKinds(form).map(k => en.ck[k]).join(', ')}`);
             if (form.target === 'place' && roots.includes('korean')) bits.push(`Korean places: ${koPlaceKinds(form).map(k => en.koPlaceKind[k]).join(', ')}`);
-            if (form.target === 'person' && roots.includes('chinese') && isWx(zhEra(form))) bits.push(`Chinese names: Era: ${en.zhEra[zhEra(form)]}${zhTitleOn(form) ? ', titles' : ''}`);
+            if (form.target === 'person' && roots.includes('chinese') && isWx(zhEra(form))) bits.push(`Chinese names: Era: ${en.zhEra[zhEra(form)]}${zhTitleOn(form) ? ', titles' : zhTitleOnly(form) ? ', titles only' : ''}`);
             else if (form.target === 'person' && roots.includes('chinese') && (form.parts || []).includes('family')) bits.push(`Chinese names: family names: ${en.koFam[zhFamRatio(form)]}`);
             if (form.target === 'person' && roots.includes('korean')) bits.push(koEra(form) === 'sam' ? `Korean names: Era: ${en.koEra.sam}` : `Korean names: ${koEra(form) === 'joseon' ? `Era: ${en.koEra.joseon}` : koKinds(form).map(k => en.koKind[k]).join(', ')}${(form.parts || []).includes('family') ? ` · family names: ${en.koFam[koFamRatio(form)]}` : ''}`);
         } else {
@@ -5569,9 +5642,9 @@
             if (r.gender === 'm' || r.gender === 'f') marks.push(r.gender === 'm' ? 'male' : 'female');
             if (r.kind) marks.push(en.ck[r.kind] || r.kind);
             const indent = '  '.repeat(r.depth || 0);
-            lines.push(`${indent}${i + 1}. ${r.kor ? (r.kor.zh ? [r.kor.hanja, r.kor.tone, r.kor.hangul, r.kor.dok && `Korean reading ${r.kor.dok}`] : [r.kor.hangul, r.kor.hanja, r.kor.roman]).filter(Boolean).join(' · ') : r.name}${marks.length ? `  {${marks.join(', ')}}` : ''}`);
+            lines.push(`${indent}${i + 1}. ${r.titleOnly && r.title ? [r.title.z, r.title.p, r.title.ko, r.title.en].join(' · ') : r.kor ? (r.kor.zh ? [r.kor.hanja, r.kor.tone, r.kor.hangul, r.kor.dok && `Korean reading ${r.kor.dok}`] : [r.kor.hangul, r.kor.hanja, r.kor.roman]).filter(Boolean).join(' · ') : r.name}${marks.length ? `  {${marks.join(', ')}}` : ''}`);
             const sub = `${indent}   `;
-            if (r.title?.z) lines.push(`${sub}title: ${[r.title.z, r.title.p, r.title.ko, r.title.en].filter(Boolean).join(' · ')}`);
+            if (r.title?.z && !r.titleOnly) lines.push(`${sub}title: ${[r.title.z, r.title.p, r.title.ko, r.title.en].filter(Boolean).join(' · ')}`);
             if (r.from) lines.push(`${sub}from: ${typeof r.from === 'object' ? r.from.name : r.from}`);
             if (r.read) lines.push(`${sub}reading: ${r.read}`);
             if (r.note) lines.push(`${sub}note: ${r.note}`);
@@ -5701,7 +5774,7 @@
             koFamRatio: koFamRatio(st.form),
             zhFamRatio: zhFamRatio(st.form),
             zhEra: zhEra(st.form),
-            zhTitle: st.form.zhTitle === 'on' ? 'on' : 'off',
+            zhTitle: ZH_TITLE_MODES.includes(st.form.zhTitle) ? st.form.zhTitle : 'off',
             koEra: koEra(st.form),
             aiRoots: (Array.isArray(st.form.aiRoots) ? st.form.aiRoots : []).filter(x => CACHE_ROOTS.includes(x)),
             rootMix: st.form.rootMix === 'merge' ? 'merge' : 'split',
@@ -6128,9 +6201,10 @@
         const next = cachePiece(src, k, form, avoid);
         if (!next) status = { kind: 'error', text: T().err(T().cacheEmpty) };
         else {
-            const kor = next._kor, kname = next._name;
-            delete next._kor; delete next._name;
+            const kor = next._kor, kname = next._name, title = next._title;
+            delete next._kor; delete next._name; delete next._title;
             src.pieces = src.pieces.map((p, j) => (j === k ? next : p));
+            if (title) src.title = title;
             if (kor) { src.kor = kor; src.name = kname; } else src.name = src.pieces.map(p => p.text).join(' ');
             if (src.polished) src.orig = src.pieces.map(p => p.orig || p.text).join(' ');
             delete src.check;
@@ -6301,7 +6375,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.87';
+    const TBD_VERSION = '0.2.88';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
@@ -6544,16 +6618,18 @@
                 $('#tbd_zhera_tip').text(T().zhEraTip[form.zhEra] || '').prop('hidden', form.zhEra === 'now');
                 $('#tbd_zhfam').prop('hidden', !zhFamOn(form));
                 $('#tbd_zhtitle').prop('hidden', !zhTitleShow(form));
-                $('#tbd_zhtitle_tip').text(T().zhTitleTip[form.zhEra === 'xianxia' ? 'xianxia' : 'wuxia']);
+                $('#tbd_zhtitle_tip').text(zhTitleTipText(form));
+                refreshKoNotes(form);
                 save();
                 return;
             }
             if (group === 'zhtitle') {
-                form.zhTitle = v0 === 'on' ? 'on' : 'off';
+                form.zhTitle = ZH_TITLE_MODES.includes(v0) ? v0 : 'off';
                 $(this).closest('.tbd-chips').find('.tbd-chip').each(function () {
                     $(this).attr('aria-pressed', String($(this).data('v')) === form.zhTitle ? 'true' : 'false');
                 });
-                $('#tbd_zhtitle_tip').prop('hidden', form.zhTitle !== 'on');
+                $('#tbd_zhtitle_tip').text(zhTitleTipText(form)).prop('hidden', form.zhTitle === 'off');
+                refreshKoNotes(form);
                 save();
                 return;
             }
@@ -6828,7 +6904,7 @@
             realMode, realRoles, realRule, mergeBlocked, realPieceRule, moreFoldHtml, formHtml, nickOn, cleanNicks, clicheHit, canonHit, answerJson, resultsHtml,
             aiRoots, aiRootsOff, aiRootsUsed, rootRule, aiRootsHtml, pickedRoots, pickedKinds, cacheNeed, cacheChipsHtml, sharedStems, polishChanged, tagsHtml, pickOrdinal, reviewText, reviewFormLine, seedLine, withSeeds, wordMode, wordOff, wordUsed, wordFrom, wordModeHtml, avoidList, promptAvoid, keepNames, aiMerge, cacheMerge, rootPairs, rootsPhrase, rerollForm, rootMixHtml, ROOT_MIXES, sameSound, meaningClash, twoAdjectives, slavicAgree, latinGiven, noAccents, newDoubleVowel, slavicSki, echoSyllable, slavicOvo, scholarFamily, oppositeClash,
             isRoster, notAi, parseRosterText, rosterText, cleanRoster, rosterPick, rosterLists, rosterNeed, rosterImport, rosterExportText, buildVaryMessages, applyVary, rosterVary, varyPlan, rosterHtml, rosterChipsHtml, ROSTER_MAX,
-            CACHE, CACHE_ROOTS, CACHE_KINDS, ARCHIVE_ROOTS, ZH_FAMILY, ZH_NAMES, ZH_CHARS, ZH_NOT, ZH_KO, koDueum, zhKoWord, copyName, ZH_XX_NAMES, isWx, ZH_WX_FAMILY, ZH_WX_GIVEN, ZH_WX_NAMES, ZH_WX_NOT, ZH_WX_NOT_KO, ZH_TITLE_FRONT, ZH_TITLE_END, ZH_TITLE_NOT, wxTitle, zhTitleOn, titleHtml, zhTitleHtml, zhEra, wxGiven, wxFamily, zhHangulSyllable, zhFamily, zhGiven, chineseOne, zhFamRatio, zhMergeOff, KO_SAM_FAMILY, KO_SAM_GIVEN, KO_SAM_NOT, koEra, samGiven, samRoman, KO_JO_GIVEN, KO_JO_NOT, joGiven, KO_GIVEN, KO_FAMILY, KO_PURE, KO_KINDS, pickedKoKinds, cacheNeed, KO_NAMES, koFamRatio, KO_NOT_NAMES, koRoman, koSoundScore, koreanOne, koreanPlace, koRomanPlace, koreanPurePlace, koNInsert, KO_PURE_FRONT, KO_PURE_END, KO_PURE_PLACE_NOT, KO_PURE_NOT_KINDS, pickedKoPlaceKinds, KO_PLACE_MOD, KO_PLACE_NAT, KO_PLACE_END, KO_PLACE_NOT, koMergeOff, koAltHtml, isCache, isPolish, polishRoles, foundEntry, foundKey, isFound, toggleFound, foundExportText, foundImport, foundHtml, tabsHtml, FOUND_MAX, buildPolishMessages, polishAnswers, polishOk, applyPolish, polishNames, METHODS, cacheRoots, cacheOne, cacheNames, cachePiece, cacheFamily, cacheFamilyBranch, cachePlace, royalEpithet, royalTitle, warEpithet, latinGiven, fragsHtml, aiForm, glue, sayable, soundScore,
+            CACHE, CACHE_ROOTS, CACHE_KINDS, ARCHIVE_ROOTS, ZH_FAMILY, ZH_NAMES, ZH_CHARS, ZH_NOT, ZH_KO, koDueum, zhKoWord, copyName, ZH_XX_NAMES, isWx, ZH_WX_FAMILY, ZH_WX_GIVEN, ZH_WX_NAMES, ZH_WX_NOT, ZH_WX_NOT_KO, ZH_TITLE_FRONT, ZH_TITLE_END, ZH_TITLE_NOT, wxTitle, zhTitleOn, zhTitleOnly, titleOnlyOne, titlePiece, cachePiece, partsHidden, checkTargets, personPartsHtml, titleHtml, zhTitleHtml, zhEra, wxGiven, wxFamily, zhHangulSyllable, zhFamily, zhGiven, chineseOne, zhFamRatio, zhMergeOff, KO_SAM_FAMILY, KO_SAM_GIVEN, KO_SAM_NOT, koEra, samGiven, samRoman, KO_JO_GIVEN, KO_JO_NOT, joGiven, KO_GIVEN, KO_FAMILY, KO_PURE, KO_KINDS, pickedKoKinds, cacheNeed, KO_NAMES, koFamRatio, KO_NOT_NAMES, koRoman, koSoundScore, koreanOne, koreanPlace, koRomanPlace, koreanPurePlace, koNInsert, KO_PURE_FRONT, KO_PURE_END, KO_PURE_PLACE_NOT, KO_PURE_NOT_KINDS, pickedKoPlaceKinds, KO_PLACE_MOD, KO_PLACE_NAT, KO_PLACE_END, KO_PLACE_NOT, koMergeOff, koAltHtml, isCache, isPolish, polishRoles, foundEntry, foundKey, isFound, toggleFound, foundExportText, foundImport, foundHtml, tabsHtml, FOUND_MAX, buildPolishMessages, polishAnswers, polishOk, applyPolish, polishNames, METHODS, cacheRoots, cacheOne, cacheNames, cachePiece, cacheFamily, cacheFamilyBranch, cachePlace, royalEpithet, royalTitle, warEpithet, latinGiven, fragsHtml, aiForm, glue, sayable, soundScore,
             checkTargets, readWikiAnswer, wikiLookup, checkNames, checkHtml, checkWarns, buildCheckMessages, googleUrl,
             setResults: list => { results = list; },
         };

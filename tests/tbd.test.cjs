@@ -3752,3 +3752,57 @@ test('v0.2.87: one list keeps its title fronts apart; 万里魔 and 夺魄魔 ne
     }
     assert.ok(api.ZH_TITLE_NOT.has('万里魔') && api.ZH_TITLE_NOT.has('夺魄魔'));
 });
+
+test('v0.2.88: Titles only gives epithets / Dao names with no name', () => {
+    const { api } = load({ lang: 'ko' });
+    const base = { target: 'person', method: 'cache', roots: ['chinese'], ckinds: ['common'], parts: ['given', 'family'] };
+    for (const era of ['wuxia', 'xianxia']) for (const gender of ['any', 'masculine', 'feminine']) for (let b = 0; b < 10; b++) {
+        const list = api.cacheNames({ ...base, zhEra: era, zhTitle: 'only', gender }, 20, [], seeded(2030 + b));
+        assert.equal(list.length, 20);
+        const fronts = list.map(n => n.title.z.slice(0, 2));
+        assert.equal(new Set(fronts).size, 20, fronts.join(' '));
+        const ends = {};
+        for (const n of list) {
+            assert.ok(n.titleOnly && n.name === n.title.ko && n.kor.hanja === n.title.z && n.title.era === era, n.name);
+            assert.ok(!api.ZH_TITLE_NOT.has(n.title.z) && n.pieces.length === 2 && n.pieces[0].text + n.pieces[1].text === n.name);
+            ends[n.title.z.slice(2)] = (ends[n.title.z.slice(2)] || 0) + 1;
+            if (n.gender === 'm') assert.ok(!/仙子|女侠|魔女|罗刹|元君/.test(n.title.z), n.title.z);
+            else assert.ok(!/公子|魔君|剑客|道人|散人|郎|王/.test(n.title.z), n.title.z);
+        }
+        // At most six of one ending while others are left (Xianxia women have only four endings, so 7 can happen).
+        assert.ok(Math.max(...Object.values(ends)) <= 8, JSON.stringify(ends));
+    }
+    // Today ignores it; Titles on is as before.
+    assert.ok(api.cacheNames({ ...base, zhEra: 'now', zhTitle: 'only' }, 10, [], seeded(2030)).every(n => !n.titleOnly && !n.title));
+    // The screen: big title, characters · pinyin under it, no title line, no 🔎, no ✨; two parts to swap.
+    const form = { ...base, zhEra: 'wuxia', zhTitle: 'only', gender: 'masculine' };
+    const [n] = api.cacheNames(form, 1, [], seeded(41));
+    api.setResults([{ ...n, form }]);
+    const res = api.resultsHtml();
+    assert.ok(res.includes(`>${n.title.z}</button>`) && res.includes(n.title.p) && !res.includes('tbd-title-btn') && !res.includes('tbd-check-btn') && !res.includes('tbd-refine'));
+    assert.ok(res.includes('호 앞') && res.includes('호 끝') && res.includes('별호'));
+    assert.deepEqual([...api.checkTargets(n, 'ko')], []);
+    // Swapping one part keeps the other and makes a new, allowed title.
+    for (const k of [0, 1]) {
+        const p = api.cachePiece(n, k, form, [], seeded(7 + k));
+        assert.ok(p && p.role === n.pieces[k].role && p._title.z !== n.title.z && p._name === p._title.ko, JSON.stringify(p));
+        assert.ok(k === 0 ? p._title.z.endsWith(n.title.z.slice(2)) : p._title.z.startsWith(n.title.z.slice(0, 2)));
+    }
+    // Copy all and Found.
+    assert.match(api.reviewText(), /Era: Wuxia, titles only/);
+    assert.ok(api.reviewText().includes(`1. ${n.title.z} · ${n.title.p} · ${n.title.ko} · ${n.title.en}`) && !/\n\s+title: /.test(api.reviewText()));
+    const f = api.foundEntry({ ...n, form });
+    assert.ok(f.titleOnly && f.name === n.title.ko && f.kor.hanja === n.title.z);
+    // The chip has three values; the parts chips hide only with Chinese alone.
+    const chip = api.zhTitleHtml({ ...base, zhEra: 'xianxia', zhTitle: 'only' });
+    assert.ok(/data-chip="zhtitle" data-v="only" aria-pressed="true"/.test(chip) && chip.includes('호만: 이름 없이 청허자'));
+    assert.ok(api.partsHidden(form) && !api.partsHidden({ ...form, roots: ['chinese', 'latin'] }) && !api.partsHidden({ ...form, zhTitle: 'on' }) && !api.partsHidden({ ...form, zhEra: 'now' }));
+    assert.ok(/id="tbd_partset" hidden/.test(api.personPartsHtml(form)) && !/id="tbd_partset" hidden/.test(api.personPartsHtml({ ...form, zhTitle: 'on' })));
+    // English screen: the English is big.
+    const en = load({ lang: 'en' }).api;
+    const [m] = en.cacheNames({ ...base, zhEra: 'xianxia', zhTitle: 'only', gender: 'feminine' }, 1, [], seeded(9));
+    assert.ok(m.titleOnly && m.name === m.title.en && /^(Master|Perfected|Fairy|Lady) /.test(m.name));
+    // A saved form keeps "only".
+    const s = load({ extensionSettings: { tbd_names: { form: { zhTitle: 'only' } } } }).api.settings();
+    assert.equal(s.form.zhTitle, 'only');
+});
