@@ -111,7 +111,7 @@
             mergeOff: { place: 'Split for now: "Real places only" can\'t give place names that blend two roots.', person: 'Split for now: "Real names only" can\'t give names that blend two roots.' },
             aiRootAny: 'Any', aiRootOff: { like: 'Not used now: the "Like this" words lead.', cosmic: 'Not used now: Lovecraftian invented names stay eldritch.' },
             ck: { common: 'Common name', noble: 'Noble house', religious: 'Monastic / saint', royal: 'Royal / ruler', warrior: 'Warrior / byname', scholar: 'Scholar (Latin)' },
-            branch: { patron: "father's name", place: 'home place', dwell: 'where they lived', trade: 'trade', looks: 'looks / nickname', pure: 'native Korean', now: 'Italy today', nowde: 'Germany today', nowfr: 'France today', nowgb: 'Britain today', nowsc: 'Scandinavia today', nowscn: 'Scandinavia today (Norway)', nowscs: 'Scandinavia today (Sweden)', nowscd: 'Scandinavia today (Denmark)', sam: 'Three Kingdoms', joseon: 'Goryeo–Joseon', wuxia: 'Wuxia', xianxia: 'Xianxia', epithet: 'Epithet', daoname: 'Dao name' },
+            branch: { patron: "father's name", place: 'home place', dwell: 'where they lived', trade: 'trade', looks: 'looks / nickname', pure: 'native Korean', now: 'Italy today', nowde: 'Germany today', nowfr: 'France today', nowgb: 'Britain today', nowsc: 'Scandinavia today', nowscn: 'Scandinavia today (Norway)', nowscs: 'Scandinavia today (Sweden)', nowscd: 'Scandinavia today (Denmark)', nowce: 'Celtic today', nowcei: 'Celtic today (Ireland)', nowcew: 'Celtic today (Wales)', sam: 'Three Kingdoms', joseon: 'Goryeo–Joseon', wuxia: 'Wuxia', xianxia: 'Xianxia', epithet: 'Epithet', daoname: 'Dao name' },
             fragments: 'fragments', cacheTag: 'ARCHIVE', cacheTip: 'Built from name fragments. No AI was used.',
             foundCache: n => `200 OK — ${n} name${n === 1 ? '' : 's'} from the archive`,
             cacheEmpty: 'No new names left in the archive for these choices. Try other roots or conditions.',
@@ -250,7 +250,7 @@
             mergeOff: { place: '지금은 Split로 뽑아요: "실제 지명만"은 두 뿌리를 섞은 지명을 줄 수 없어요.', person: '지금은 Split로 뽑아요: "실제 이름만"은 두 뿌리를 섞은 이름을 줄 수 없어요.' },
             aiRootAny: '상관없음', aiRootOff: { like: '지금은 안 써요: "비슷하게" 단어를 따라가요.', cosmic: '지금은 안 써요: 러브크래프트풍 지어낸 이름은 이질적인 이름이라서요.' },
             ck: { common: '일반 인명', noble: '귀족 가문', religious: '수도원·성인', royal: '왕족·군주', warrior: '전사·별칭', scholar: '학자 (라틴식)' },
-            branch: { patron: '아버지 이름', place: '출신 지명', dwell: '사는 곳', trade: '직업', looks: '생김새·별명', pure: '순우리말', now: '요즘 이탈리아', nowde: '요즘 독일', nowfr: '요즘 프랑스', nowgb: '요즘 영국', nowsc: '요즘 북유럽', nowscn: '요즘 북유럽 (노르웨이)', nowscs: '요즘 북유럽 (스웨덴)', nowscd: '요즘 북유럽 (덴마크)', sam: '삼국풍', joseon: '고려·조선풍', wuxia: '무협', xianxia: '선협', epithet: '별호', daoname: '도호' },
+            branch: { patron: '아버지 이름', place: '출신 지명', dwell: '사는 곳', trade: '직업', looks: '생김새·별명', pure: '순우리말', now: '요즘 이탈리아', nowde: '요즘 독일', nowfr: '요즘 프랑스', nowgb: '요즘 영국', nowsc: '요즘 북유럽', nowscn: '요즘 북유럽 (노르웨이)', nowscs: '요즘 북유럽 (스웨덴)', nowscd: '요즘 북유럽 (덴마크)', nowce: '요즘 켈트', nowcei: '요즘 켈트 (아일랜드)', nowcew: '요즘 켈트 (웨일스)', sam: '삼국풍', joseon: '고려·조선풍', wuxia: '무협', xianxia: '선협', epithet: '별호', daoname: '도호' },
             fragments: 'fragments', cacheTag: 'ARCHIVE', cacheTip: '이름 조각으로 만든 이름이에요. AI는 안 썼어요.',
             foundCache: n => `200 OK — 아카이브에서 이름 ${n}개 찾음`,
             cacheEmpty: '이 조건으론 아카이브에서 새 이름을 더 못 찾았어요. 뿌리나 조건을 바꿔 보세요.',
@@ -4300,15 +4300,109 @@
         'Johan Olsson', 'Erik Johansson', 'Scarlett Johansson', 'Anna Lindh', 'Annika Sörenstam', 'Mats Sundin', 'Mats Wilander', 'Stefan Edberg', 'Björn Borg', 'Greta Thunberg',
         'Ingrid Bjørnstad', 'Kristian Eriksen', 'Peter Larsen', 'Jakob Ingebrigtsen', 'Viktor Axelsen', 'Caroline Wozniacki', 'Martin Jørgensen', 'Nils Holgersson', 'Karl Lindberg',
         'Charles Lindbergh', 'Erik Lindberg', 'Andreas Christensen', 'Thomas Christiansen', 'Torben Søndergaard', 'Thomas Bach', 'Johann Bach', 'Jan Holm', 'Ian Holm', 'Katie Holmes', 'Morten Holm', 'Freja Beha'].map(s => s.toLowerCase()));
+    // ---------- v0.2.100: Celtic "Today" — real Irish and Welsh names
+    // Rows are 'name|English meaning|Korean meaning|lands|origin': lands i Ireland, w Wales; one person is from one land
+    // (given and family name both). Origin left out = ce, Irish or Welsh — shown without brackets.
+    const ceNowRow = s => { const [t, en, ko, lands, from = 'ce'] = s.split('|'); return { t, en, ko, lands, from }; };
+    const CE_LANDS = ['i', 'w'];
+    const CELTIC_NOW = {
+        ce: {
+            m: [
+                'Rían|little king|작은 왕|i', 'Cillian|little church|작은 교회|i', 'Oisín|little deer|어린 사슴|i', 'Fionn|fair, bright|희고 밝은|i',
+                'Darragh|oak|떡갈나무|i', 'Dara|oak|떡갈나무|i', 'Tadhg|poet|시인|i', 'Conor|lover of hounds|사냥개를 사랑하는 이|i',
+                'Seán|God is gracious|하느님은 자비로우시다|i|he', 'Cian|ancient, enduring|오래된·오래가는|i', 'Ciarán|little dark one|작고 검은 이|i',
+                'Liam|resolute protector, from William|굳센 수호자(윌리엄)|i|ge', 'Pádraig|nobleman|귀족|i|la', 'Eoin|God is gracious|하느님은 자비로우시다|i|he',
+                'Senan|little wise one|작은 현자|i', 'Odhrán|little pale green one|작은 연둣빛 이|i', 'Donnacha|brown warrior|갈색 전사|i',
+                'Ruairí|red king|붉은 왕|i', 'Lorcan|little fierce one|작고 사나운 이|i', 'Diarmuid|without envy|시기 없는|i', 'Colm|dove|비둘기|i|la',
+                'Niall|champion|투사|i', 'Aodhán|little fire|작은 불|i', 'Fiachra|raven|큰까마귀|i', 'Cathal|strong in battle|싸움에 강한|i',
+                'Rónán|little seal|작은 물범|i', 'Declan|full of goodness|선함이 가득한|i', 'Brendan|prince|왕자|i', 'Caoimhín|gentle birth|곱게 태어난|i',
+                'Dónal|world ruler|세상의 통치자|i', 'Fergal|man of valour|용맹한 사람|i', 'Éamon|wealthy protector|부유한 수호자|i|en',
+                'Shane|God is gracious|하느님은 자비로우시다|i|he', 'Tomás|twin|쌍둥이|i|ar', 'Séamus|held by the heel|발꿈치를 잡은 이|i|he',
+                'Mícheál|who is like God|누가 하느님과 같으랴|i|he', 'Cormac|charioteer|전차 모는 이|i', 'Conall|strong wolf|강한 늑대|i',
+                'Peadar|rock|바위|i|gr', 'Daithí|swift, nimble|날랜|i', 'Tiernan|little lord|작은 영주|i', 'Ultan|man of Ulster|얼스터 사람|i',
+                'Osian|little deer|어린 사슴|w', 'Elis|my God is the Lord, from Elias|나의 하느님은 주님(엘리아스)|w|he', 'Macsen|greatest, from Maximus|가장 큰(막시무스)|w|la',
+                'Harri|ruler of the home, from Henry|집안의 주인(헨리)|w|ge', 'Jac|God is gracious, from John|하느님은 자비로우시다(존)|w|he',
+                'Dylan|great tide|큰 물결|w', 'Rhys|ardour|열정|w', 'Gethin|dusky, swarthy|가무잡잡한|w', 'Iwan|God is gracious|하느님은 자비로우시다|w|he',
+                'Ioan|God is gracious|하느님은 자비로우시다|w|he', 'Ieuan|God is gracious|하느님은 자비로우시다|w|he', 'Tomos|twin|쌍둥이|w|ar',
+                'Cai|rejoice, from Gaius|기뻐하는(가이우스)|w|la', 'Llew|lion, light|사자·빛|w', 'Aled|offspring|자손|w', 'Gruffydd|strong lord|강한 군주|w',
+                'Dafydd|beloved|사랑받는|w|he', 'Deio|beloved, from Dafydd|사랑받는(다피드)|w|he', 'Huw|heart, mind|마음|w|ge', 'Gareth|gentle|온화한|w',
+                'Owain|well-born|좋은 집안에 태어난|w', 'Emyr|ruler|통치자|w|la', 'Geraint|old|늙은|w|gr', 'Bryn|hill|언덕|w',
+                'Gwilym|resolute protector, from William|굳센 수호자(윌리엄)|w|ge', 'Rhodri|wheel ruler|바퀴의 통치자|w', 'Hywel|eminent|뛰어난|w',
+                'Idris|ardent lord|열정의 군주|w', 'Iestyn|just, from Justin|올바른(유스티누스)|w|la', 'Siôn|God is gracious|하느님은 자비로우시다|w|he',
+                'Steffan|crown|왕관|w|gr', 'Ianto|God is gracious|하느님은 자비로우시다|w|he', 'Gwyn|white, blessed|하얀·복받은|w', 'Wyn|white, blessed|하얀·복받은|w',
+                'Lewys|famous in battle, from Louis|싸움에서 이름난(루이)|w|ge', 'Ifor|lord|군주|w', 'Emrys|immortal|죽지 않는|w|gr',
+            ].map(ceNowRow),
+            f: [
+                'Éabha|life|생명|i|he', 'Fiadh|wild, deer|야생·사슴|i', 'Saoirse|freedom|자유|i', 'Aoife|beauty, radiance|아름다움·빛남|i',
+                'Caoimhe|gentle, beautiful|부드럽고 고운|i', 'Clodagh|after the river Clodagh|클로다 강 이름에서|i', 'Niamh|bright, radiant|밝고 빛나는|i',
+                'Róisín|little rose|작은 장미|i|la', 'Siobhán|God is gracious|하느님은 자비로우시다|i|he', 'Sinéad|God is gracious|하느님은 자비로우시다|i|he',
+                'Ciara|dark one|검은 머리의 이|i', 'Orla|golden princess|황금 공주|i', 'Aisling|dream, vision|꿈·환상|i', 'Méabh|she who intoxicates|취하게 하는 이|i',
+                'Sadhbh|sweet, good|다정한|i', 'Síofra|elf, changeling|요정|i', 'Bláthnaid|little flower|작은 꽃|i', 'Ailbhe|white|하얀|i',
+                'Muireann|sea white|바다처럼 흰|i', 'Fionnuala|fair shoulder|흰 어깨|i', 'Nuala|fair shoulder, from Fionnuala|흰 어깨(피누알라)|i',
+                'Sorcha|bright|밝은|i', 'Ríona|queenly|여왕다운|i', 'Áine|radiance|광채|i', 'Mairéad|pearl|진주|i|gr', 'Bríd|exalted one|높은 이|i',
+                'Laoise|radiant|빛나는|i', 'Caragh|friend, beloved|벗·사랑하는 이|i', 'Clíona|shapely|맵시 있는|i', 'Gráinne|grain|곡식|i', 'Eimear|swift|날랜|i',
+                'Mali|Welsh form of Mary|메리의 웨일스식|w|he', 'Mabli|lovable, from Mabel|사랑스러운(메이벨)|w|la', 'Seren|star|별|w', 'Cadi|pure, from Catherine|순결한(캐서린)|w|gr',
+                'Catrin|pure|순결한|w|gr', 'Alys|noble, from Alice|고귀한(앨리스)|w|ge', 'Ffion|foxglove|디기탈리스 꽃|w', 'Cerys|love|사랑|w', 'Carys|love|사랑|w',
+                'Lowri|laurel, from Laura|월계수(로라)|w|la', 'Nia|radiance|빛남|w', 'Eira|snow|눈|w', 'Elin|light, from Helen|빛(헬렌)|w|gr', 'Elen|light|빛|w|gr',
+                'Gwen|white, blessed|하얀·복받은|w', 'Angharad|much loved|많이 사랑받는|w', 'Bethan|God is my oath, from Elizabeth|하느님은 나의 맹세(엘리자베스)|w|he',
+                'Rhiannon|great queen|위대한 여왕|w', 'Siân|God is gracious|하느님은 자비로우시다|w|he', 'Sioned|God is gracious|하느님은 자비로우시다|w|he',
+                'Tegan|fair, lovely|고운|w', 'Delyth|pretty, neat|예쁜|w', 'Lleucu|light|빛|w', 'Branwen|white raven|흰 까마귀|w', 'Olwen|white footprint|흰 발자국|w',
+                'Enfys|rainbow|무지개|w', 'Heulwen|sunshine|햇살|w', 'Efa|life, from Eve|생명(이브)|w|he', 'Awen|muse, inspiration|영감|w', 'Alaw|melody|가락|w',
+                'Nest|pure, from Agnes|순결한(아그네스)|w|gr', 'Gwenllian|fair flood|흰 물결|w', 'Manon|queen|여왕|w',
+            ].map(ceNowRow),
+            family: [
+                'Murphy|descendant of the sea warrior|바다 전사의 후손|i', 'Kelly|descendant of the warrior|싸우는 이의 후손|i', 'Byrne|descendant of the raven|큰까마귀의 후손|i',
+                "O'Sullivan|descendant of the dark-eyed one|검은 눈의 후손|i", 'Walsh|Welshman|웨일스 사람|i|en', "O'Brien|descendant of Brian|브라이언의 후손|i",
+                "O'Connor|descendant of the hound-lover|사냥개를 사랑하는 이의 후손|i", "O'Neill|descendant of the champion|투사의 후손|i", 'McCarthy|son of the loving one|다정한 이의 아들|i',
+                'Doyle|dark stranger|검은 이방인|i', 'Lynch|descendant of the mariner|뱃사람의 후손|i', 'Quinn|descendant of the chief|우두머리의 후손|i',
+                'McLoughlin|son of the Norseman|노르드 사람의 아들|i', "O'Reilly|descendant of Raghallach|라할라흐의 후손|i", 'Dunne|brown-haired|갈색 머리의|i',
+                'Burke|fortified place|성채|i|fr', 'Collins|descendant of the whelp|강아지의 후손|i', "O'Donnell|descendant of the world ruler|세상 통치자의 후손|i",
+                'Fitzgerald|son of Gerald|제럴드의 아들|i|fr', 'Maguire|son of the pale one|창백한 이의 아들|i', 'Flynn|descendant of the ruddy one|불그레한 이의 후손|i',
+                "O'Mahony|descendant of the bear|곰의 후손|i", 'Kennedy|helmet-headed|투구 쓴 머리|i', 'Daly|descendant of the assembly-goer|모임에 나가는 이의 후손|i',
+                'Gallagher|descendant of the foreign helper|이방인 조력자의 후손|i', 'Carroll|descendant of the fierce fighter|사나운 싸움꾼의 후손|i',
+                'Duffy|descendant of the dark one|검은 이의 후손|i', 'Keane|descendant of the ancient one|오래된 이의 후손|i', 'Kavanagh|follower of Saint Caoimhín|성 케빈을 따르는 이|i',
+                'Farrell|descendant of the man of valour|용맹한 사람의 후손|i', 'Sheehan|descendant of the peaceful one|평화로운 이의 후손|i', 'Whelan|descendant of the wolf|늑대의 후손|i',
+                'Connolly|descendant of the hound-fierce one|사냥개처럼 사나운 이의 후손|i', 'Moran|descendant of the great one|큰 이의 후손|i',
+                'Donnelly|descendant of the brown warrior|갈색 용사의 후손|i', 'McGrath|son of grace|은총의 아들|i', 'Brady|descendant of the spirited one|씩씩한 이의 후손|i',
+                "O'Shea|descendant of the hawk-like one|매 같은 이의 후손|i", "O'Dwyer|descendant of the dark grey one|검회색 이의 후손|i", 'Tierney|descendant of the lord|영주의 후손|i',
+                'Hennessy|descendant of Aonghus|앵거스의 후손|i', 'Cullen|holly|호랑가시나무|i', 'Egan|descendant of the little fire|작은 불의 후손|i', 'Keogh|son of the horseman|말 탄 이의 아들|i',
+                'Moloney|servant of the church|교회의 종|i', 'Hogan|descendant of the youth|젊은이의 후손|i', "O'Leary|descendant of the calf-keeper|송아지지기의 후손|i",
+                'Cassidy|descendant of the curly-haired one|곱슬머리의 후손|i', 'Power|poor|가난한 이|i|fr', 'Lenihan|descendant of the little mantle|작은 망토의 후손|i',
+                'Jones|son of John|존의 아들|w', 'Davies|son of David|데이비드의 아들|w', 'Williams|son of William|윌리엄의 아들|w', 'Evans|son of Evan|에반의 아들|w',
+                'Thomas|twin|쌍둥이|w|ar', 'Roberts|son of Robert|로버트의 아들|w', 'Hughes|son of Hugh|휴의 아들|w', 'Lewis|son of Llywelyn|흘러웰린의 아들|w',
+                'Griffiths|son of Gruffudd|그리피스의 아들|w', 'Edwards|son of Edward|에드워드의 아들|w', 'Owen|well-born|좋은 집안에 태어난|w', 'Jenkins|son of little John|작은 존의 아들|w',
+                'Price|son of Rhys|리스의 아들|w', 'Powell|son of Hywel|하웰의 아들|w', 'Parry|son of Harry|해리의 아들|w', 'Pugh|son of Hugh, ap Huw|휴의 아들(아프 휴)|w',
+                'Rees|ardour|열정|w', 'Bowen|son of Owen|오언의 아들|w', 'Probert|son of Robert, ap Robert|로버트의 아들(아프 로버트)|w', 'Pritchard|son of Richard|리처드의 아들|w',
+                'Prosser|son of Roger|로저의 아들|w', 'Vaughan|small|작은|w', 'Lloyd|grey|회색|w', 'Llewellyn|after Llywelyn|흘러웰린에게서|w', 'Meredith|great lord|위대한 군주|w',
+                'Howells|son of Hywel, Howell|하웰의 아들|w', 'Watkins|son of little Walter|작은 월터의 아들|w', 'Bevan|son of Evan|에반의 아들(아프 에반)|w', 'Gwynne|white, blessed|하얀·복받은|w',
+                'Rowlands|son of Roland|롤런드의 아들|w', 'Harries|son of Harry|해리의 아들|w', 'Beynon|son of Einion|에이니온의 아들|w', 'Ellis|son of Elisedd|엘리세드의 아들|w',
+                'Morgan|sea-born|바다에서 태어난|w', 'Phillips|son of Philip|필립의 아들|w', 'James|son of James|제임스의 아들|w', 'Morris|son of Maurice|모리스의 아들|w',
+            ].map(ceNowRow),
+        },
+    };
+    const CE_NOW_NOT = new Set(['Saoirse Ronan', 'Cillian Murphy', 'Liam Neeson', 'Conor McGregor', 'Roy Keane', 'Robbie Keane', 'Niall Horan', 'Ronan Keating', 'Rónán Keating',
+        'Brendan Gleeson', 'Pádraig Harrington', 'Padraig Harrington', 'Rory McIlroy', 'Shane Lowry', 'Seamus Heaney', 'Séamus Heaney', 'Sinéad O\'Connor', 'Sinead O\'Connor',
+        'Mícheál Martin', 'Micheál Martin', 'Éamon de Valera', 'Michael Collins', 'Seán Kelly', 'Sean Kelly', 'Ciarán Hinds', 'Aisling Bea', 'Niamh Cusack', 'Fionn Whitehead',
+        'Seán Lemass', 'Shane MacGowan', 'Dónal Lunny', 'Brendan Behan', 'Declan Rice', 'Declan Donnelly', 'Conor Murray', 'Seán O\'Brien', 'Brian O\'Driscoll', 'Pádraig Pearse',
+        'Tom Jones', 'Gareth Bale', 'Gareth Thomas', 'Gareth Edwards', 'Dylan Thomas', 'Aled Jones', 'Ryan Giggs', 'Ioan Gruffudd', 'Rhys Ifans', 'Rhodri Morgan',
+        'Cerys Matthews', 'Huw Edwards', 'Shane Williams', 'Siân Phillips', 'Siân Lloyd', 'Owain Glyndŵr', 'Dafydd Iwan', 'Gwyn Thomas', 'Rhys Williams', 'Ieuan Evans',
+        'Alun Wyn Jones', 'Iwan Rheon', 'Emrys Jones', 'Harri Jones', 'Elin Jones', 'Bryn Terfel', 'Geraint Thomas', 'Jac Morgan', 'Gruffydd Jones', 'Dafydd Jones'].map(s => s.toLowerCase()));
+    // v0.2.100: Irish and Welsh given names that are one name in another form or another land count as one
+    // (Seán / Eoin / Iwan / Siôn, Oisín / Osian, Siobhán / Siân, Éabha / Efa).
+    const CE_SAME = ['Seán Shane Eoin Iwan Ioan Ieuan Siôn Ianto Jac', 'Oisín Osian', 'Darragh Dara', 'Tomás Tomos', 'Dafydd Deio', 'Gwyn Wyn', 'Liam Gwilym',
+        'Siobhán Sinéad Siân Sioned', 'Cerys Carys', 'Elin Elen', 'Cadi Catrin', 'Fionnuala Nuala', 'Éabha Efa', 'Niamh Nia'];
     // Which roots have a Today list, and from which country. The one Era row turns all of them on together.
-    const NOW_ROOTS = { latin: 'it', germanic: 'de', norman: 'fr', oldenglish: 'gb', norse: 'sc' };
-    const NOW_NAMES = { it: LATIN_NOW.it, de: GERMAN_NOW.de, fr: FRENCH_NOW.fr, gb: BRITISH_NOW.gb, sc: SCANDI_NOW.sc };
-    const NOW_NOT = { it: LAT_NOW_NOT, de: DE_NOW_NOT, fr: FR_NOW_NOT, gb: GB_NOW_NOT, sc: SC_NOW_NOT };
-    const NOW_BRANCH = { it: 'now', de: 'nowde', fr: 'nowfr', gb: 'nowgb', sc: 'nowsc' };
-    const NOW_COUNTRY_EN = { it: 'Italy', de: 'Germany', fr: 'France', gb: 'Britain', sc: 'Scandinavia' };
+    const NOW_ROOTS = { latin: 'it', germanic: 'de', norman: 'fr', oldenglish: 'gb', norse: 'sc', celtic: 'ce' };
+    const NOW_NAMES = { it: LATIN_NOW.it, de: GERMAN_NOW.de, fr: FRENCH_NOW.fr, gb: BRITISH_NOW.gb, sc: SCANDI_NOW.sc, ce: CELTIC_NOW.ce };
+    const NOW_NOT = { it: LAT_NOW_NOT, de: DE_NOW_NOT, fr: FR_NOW_NOT, gb: GB_NOW_NOT, sc: SC_NOW_NOT, ce: CE_NOW_NOT };
+    const NOW_BRANCH = { it: 'now', de: 'nowde', fr: 'nowfr', gb: 'nowgb', sc: 'nowsc', ce: 'nowce' };
+    const NOW_COUNTRY_EN = { it: 'Italy', de: 'Germany', fr: 'France', gb: 'Britain', sc: 'Scandinavia', ce: 'Ireland and Wales' };
     const nowCountry = c => (Object.values(NOW_ROOTS).includes(c) ? c : '');
-    // v0.2.98: a Scandinavian name says its land too ("Scandinavia today (Sweden)"); the other lists have one country each.
-    const nowBranchOf = r => (r.latNow === 'sc' && SC_LANDS.includes(r.latLand) ? 'nowsc' + r.latLand : NOW_BRANCH[r.latNow]);
+    // v0.2.98: a Scandinavian name says its land too ("Scandinavia today (Sweden)"); v0.2.100: so does a Celtic one
+    // ("Celtic today (Wales)"). The other lists have one country each.
+    const NOW_LANDS = { sc: SC_LANDS, ce: CE_LANDS };
+    const nowLandOf = (c, land) => (NOW_LANDS[c] && NOW_LANDS[c].includes(land) ? land : '');
+    const nowBranchOf = r => (nowLandOf(r.latNow, r.latLand) ? NOW_BRANCH[r.latNow] + r.latLand : NOW_BRANCH[r.latNow]);
     const scLand = (D, land) => ({ m: D.m.filter(x => x.lands.includes(land)), f: D.f.filter(x => x.lands.includes(land)), family: D.family.filter(x => x.lands.includes(land)) });
     const nowSet = form => !!form.rootEra && typeof form.rootEra === 'object' && Object.keys(NOW_ROOTS).some(r => form.rootEra[r] === 'now');
     function rootEra(form = {}, root = 'latin') {
@@ -4332,9 +4426,10 @@
         const NOT = NOW_NOT[c];
         const g = genderOf(form, rnd);
         // v0.2.98: Scandinavia — one person is from one land (Norway, Sweden or Denmark), given and family name both.
-        const land = c === 'sc' ? pick(SC_LANDS, rnd) : '';
-        const D = land ? scLand(NOW_NAMES.sc, land) : NOW_NAMES[c];
-        const br = land ? 'nowsc' + land : NOW_BRANCH[c];
+        // v0.2.100: Celtic the same way (Ireland or Wales). Lists with one country use no more of rnd here.
+        const land = NOW_LANDS[c] ? pick(NOW_LANDS[c], rnd) : '';
+        const D = land ? scLand(NOW_NAMES[c], land) : NOW_NAMES[c];
+        const br = land ? NOW_BRANCH[c] + land : NOW_BRANCH[c];
         const at = land ? { latLand: land } : {};
         const parts = Array.isArray(form.parts) ? form.parts.filter(p => NAME_PARTS.includes(p)) : ['given'];
         const fixed = parts.includes('family') ? cleanPiece(form.fixedFamily) : '';
@@ -4366,7 +4461,7 @@
         const p = src.pieces?.[k];
         if (!p || p.fixed) return null;
         const c = nowCountry(src.latNow) || 'it';
-        const D = c === 'sc' && SC_LANDS.includes(src.latLand) ? scLand(NOW_NAMES.sc, src.latLand) : NOW_NAMES[c], NOT = NOW_NOT[c];
+        const D = nowLandOf(c, src.latLand) ? scLand(NOW_NAMES[c], src.latLand) : NOW_NAMES[c], NOT = NOW_NOT[c];
         const g = src.gender === 'f' ? 'f' : 'm';
         const list = p.role === 'family' ? D.family : (p.role === 'given' || p.role === 'middle') ? D[g] : null;
         if (!list) return null;
@@ -4434,14 +4529,15 @@
         'Elisabeth Elsa Isabella Iben', 'Emilie Mille', 'Hedvig Hedda', 'Astrid Asta', 'Wilma Vilma', 'Clara Klara', 'Kristina Kirsten Kerstin',
         'Birgitta Birgitte Berit Britt', 'Margareta Marit Mette', 'Karin Kari Kaja Katrine Trine', 'Sigrid Siri', 'Solveig Solvej', 'Liv Live Liva',
         'Ulrika Ulla', 'Karla Lotte'];
-    const nowFamKey = (c, p) => (c === 'de' ? deFamKey(p) : c === 'fr' ? frFamKey(p) : c === 'gb' ? gbFamKey(p) : c === 'sc' ? scFamKey(p) : latFamKey(p));
+    // v0.2.100: Celtic family names use the British key, so a Welsh Jones and a British Jones are one name in a list.
+    const nowFamKey = (c, p) => (c === 'de' ? deFamKey(p) : c === 'fr' ? frFamKey(p) : c === 'gb' || c === 'ce' ? gbFamKey(p) : c === 'sc' ? scFamKey(p) : latFamKey(p));
     // v0.2.95: German given names that are one name in another form count as one (Sophia / Sophie,
     // Hanna / Johanna / Anna, Jan / Hannes / Johannes / Hans), so one list doesn't give both.
     const DE_SAME = ['Sophia Sophie', 'Lea Lia', 'Luisa Luise', 'Hanna Johanna Jana Anna Anja Annika Anke', 'Christina Christine Kerstin',
         'Katharina Katrin Karin', 'Elisa Elisabeth Lisa Bettina', 'Lena Helena Leni', 'Charlotte Lotta Carla', 'Marie Mia Marlene', 'Margarete Greta',
         'Inge Ingrid', 'Birgit Brigitte', 'Jan Hannes Johannes Hans Jens', 'Leon Leo', 'Max Maximilian', 'Niklas Nils Klaus', 'Jürgen Jörg Georg',
         'Heinrich Heinz Hendrik', 'Friedrich Fritz', 'Mats Matthias', 'Lorenz Lars', 'Kurt Konrad', 'Tom Thomas', 'Dieter Dirk', 'Rolf Rudolf', 'Ben Benjamin'];
-    const NOW_SAME = { de: DE_SAME, fr: FR_SAME, gb: GB_SAME, sc: SC_SAME };
+    const NOW_SAME = { de: DE_SAME, fr: FR_SAME, gb: GB_SAME, sc: SC_SAME, ce: CE_SAME };
     const NOW_SAME_KEY = {};
     for (const [c, groups] of Object.entries(NOW_SAME)) {
         NOW_SAME_KEY[c] = {};
@@ -4953,7 +5049,7 @@
         if (r.polished) e.polished = true;
         const orig = str(r.orig, 120); if (orig && orig !== name) e.orig = orig;
         if (ARCHIVE_ROOTS.includes(r.root)) e.root = r.root;
-        if (nowCountry(r.latNow)) { e.latNow = r.latNow; if (r.latNow === 'sc' && SC_LANDS.includes(r.latLand)) e.latLand = r.latLand; if (!r.pieces && r.branch === nowBranchOf(r)) e.branch = r.branch; }
+        if (nowCountry(r.latNow)) { e.latNow = r.latNow; if (nowLandOf(r.latNow, r.latLand)) e.latLand = r.latLand; if (!r.pieces && r.branch === nowBranchOf(r)) e.branch = r.branch; }
         if (r.kor && typeof r.kor === 'object') {
             const k = {};
             for (const key of ['hangul', 'hanja', 'roman', 'givenH', 'tone', 'dok']) { const v = str(r.kor[key], 40); if (v) k[key] = v; }
@@ -7564,7 +7660,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.99';
+    const TBD_VERSION = '0.2.100';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
@@ -8114,7 +8210,7 @@
             LATIN_NOW, LAT_NOW_NOT, LAT_ERAS, rootEra, rootEraClean, latNowOn, latinNowOne, latinNowPiece, latEraHtml, latMergeOff,
             GERMAN_NOW, DE_NOW_NOT, NOW_ROOTS, NOW_NAMES, nowOne, latEraTipText, latEraShow, deFamKey, DE_SAME,
             FRENCH_NOW, FR_NOW_NOT, frFamKey, FR_SAME, NOW_SAME, LAT_FROM,
-            BRITISH_NOW, GB_NOW_NOT, gbFamKey, GB_SAME, SCANDI_NOW, SC_NOW_NOT, scFamKey, SC_SAME, SC_LANDS,
+            BRITISH_NOW, GB_NOW_NOT, gbFamKey, GB_SAME, SCANDI_NOW, SC_NOW_NOT, scFamKey, SC_SAME, SC_LANDS, CELTIC_NOW, CE_NOW_NOT, CE_SAME, CE_LANDS, NOW_LANDS, nowBranchOf, nowFamKey,
             CACHE, CACHE_ROOTS, CACHE_KINDS, ARCHIVE_ROOTS, ZH_FAMILY, ZH_NAMES, ZH_CHARS, ZH_NOT, ZH_KO, ZH_PLACE_MOD, ZH_PLACE_NAT, ZH_PLACE_END, ZH_CITY_TAIL, ZH_STREET_WORD, ZH_PLACE_NOT, ZH_PLACE_NOT_KO, chinesePlace, ZH_WXP_FRONT, ZH_WXP_END, ZH_WXP_FAMOUS, ZH_WXP_NOT_KO, zhPlaceEra, wxPlace, zhPlaceEraHtml, koDueum, zhKoWord, copyName, ZH_XX_NAMES, isWx, ZH_WX_FAMILY, ZH_WX_GIVEN, ZH_WX_NAMES, ZH_WX_NOT, ZH_WX_NOT_KO, ZH_TITLE_FRONT, ZH_TITLE_END, ZH_TITLE_NOT, wxTitle, zhTitleOn, zhTitleOnly, titleOnlyOne, titlePiece, cachePiece, partsHidden, checkTargets, personPartsHtml, titleHtml, zhTitleHtml, zhEra, wxGiven, wxFamily, zhHangulSyllable, zhFamily, zhGiven, chineseOne, zhFamRatio, zhMergeOff, KO_SAM_FAMILY, KO_SAM_GIVEN, KO_SAM_NOT, koEra, samGiven, samRoman, KO_JO_GIVEN, KO_JO_NOT, joGiven, KO_GIVEN, KO_FAMILY, KO_PURE, KO_KINDS, pickedKoKinds, cacheNeed, KO_NAMES, koFamRatio, KO_NOT_NAMES, koRoman, koSoundScore, koreanOne, koreanPlace, koRomanPlace, koreanPurePlace, koNInsert, KO_PURE_FRONT, KO_PURE_END, KO_PURE_PLACE_NOT, KO_PURE_NOT_KINDS, pickedKoPlaceKinds, KO_PLACE_MOD, KO_PLACE_NAT, KO_PLACE_END, KO_PLACE_NOT, koMergeOff, koAltHtml, isCache, isPolish, polishRoles, foundEntry, foundKey, isFound, toggleFound, foundExportText, foundImport, foundHtml, tabsHtml, FOUND_MAX, buildPolishMessages, polishAnswers, polishOk, applyPolish, polishNames, METHODS, cacheRoots, cacheOne, cacheNames, cachePiece, cacheFamily, cacheFamilyBranch, cachePlace, royalEpithet, royalTitle, warEpithet, latinGiven, fragsHtml, aiForm, glue, sayable, soundScore,
             checkTargets, readWikiAnswer, wikiLookup, checkNames, checkHtml, checkWarns, buildCheckMessages, googleUrl,
             setResults: list => { results = list; },
