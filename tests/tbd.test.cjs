@@ -3938,3 +3938,117 @@ test('v0.2.91: wuxia and xianxia places (Era chips on place boards)', () => {
     const today = JSON.stringify(api.cacheNames({ ...base, kind: 'town' }, 20, [], seeded(4)));
     assert.equal(JSON.stringify(api.cacheNames({ ...base, kind: 'town', zhEra: 'wuxia' }, 20, [], seeded(4))), today);
 });
+
+test('v0.2.92: Latin Today gives real Italian names (Archive)', () => {
+    const { api } = load({ lang: 'ko' });
+    const en = load({ lang: 'en' }).api;
+    const D = api.LATIN_NOW.it;
+    // Data: enough names, no doubles, every row has a meaning; no family name of a well-known politician.
+    assert.ok(D.m.length >= 90 && D.f.length >= 90 && D.family.length >= 100, `${D.m.length} ${D.f.length} ${D.family.length}`);
+    for (const list of [D.m, D.f, D.family]) {
+        assert.equal(new Set(list.map(x => x.t)).size, list.length);
+        for (const x of list) assert.ok(/^(D'|De |Di )?[A-Z][a-zàèéìòù]+$/.test(x.t) && x.en && x.ko && x.from, JSON.stringify(x));
+    }
+    assert.ok(!D.m.some(x => D.f.some(y => y.t === x.t)));
+    assert.ok(!D.family.some(x => x.t === 'Meloni'));
+    // Old (default) stays old: no Today names, and the chip value is cleaned.
+    const old = api.cacheNames({ target: 'person', method: 'cache', roots: ['latin'], ckinds: ['common'], parts: ['given', 'family'] }, 20, [], seeded(2030));
+    assert.ok(old.every(n => !n.latNow));
+    assert.equal(api.rootEra({}), 'old');
+    assert.equal(api.rootEra({ rootEra: { latin: 'bogus' } }), 'old');
+    assert.deepEqual({ ...api.rootEraClean({ rootEra: { latin: 'now', greek: 'now' } }) }, { latin: 'now' });
+    assert.deepEqual({ ...api.rootEraClean({ rootEra: { latin: 'old' } }) }, {});
+    // Today boards: real names from the lists, gender fits, no doubles, no famous pairs.
+    const base = { target: 'person', method: 'cache', roots: ['latin'], ckinds: ['common'], rootEra: { latin: 'now' } };
+    for (const gender of ['any', 'masculine', 'feminine']) for (let b = 0; b < 4; b++) {
+        const list = api.cacheNames({ ...base, gender, parts: ['given', 'family'] }, 20, [], seeded(2030 + b));
+        assert.equal(list.length, 20);
+        assert.equal(new Set(list.map(n => n.name)).size, 20);
+        assert.equal(new Set(list.map(n => n.pieces.find(p => p.role === 'family').text)).size, 20, 'family names spread');
+        assert.ok(new Set(list.map(n => n.pieces[0].text)).size >= 19, 'given names spread');
+        for (const n of list) {
+            assert.ok(n.latNow === 'it' && n.root === 'latin' && n.cache && n.kind === 'common', JSON.stringify(n));
+            const [gv, fm] = n.pieces;
+            assert.ok(D[n.gender].some(x => x.t === gv.text), gv.text);
+            assert.ok(D.family.some(x => x.t === fm.text), fm.text);
+            if (gender === 'masculine') assert.equal(n.gender, 'm');
+            if (gender === 'feminine') assert.equal(n.gender, 'f');
+            assert.equal(fm.branch, 'now');
+            assert.ok(!gv.branch);
+            assert.ok(!api.LAT_NOW_NOT.has(n.name.toLowerCase()), n.name);
+            assert.notEqual(gv.text, fm.text);
+        }
+    }
+    // Given name only, middle name, kept family name.
+    const solo = api.cacheNames({ ...base, parts: ['given'] }, 20, [], seeded(2030));
+    for (const n of solo) assert.ok(!n.pieces && n.frags.length === 1 && n.branch === 'now' && n.latNow, JSON.stringify(n));
+    const mid = api.cacheNames({ ...base, parts: ['given', 'middle', 'family'] }, 20, [], seeded(2031));
+    for (const n of mid) { assert.deepEqual([...n.pieces.map(p => p.role)], ['given', 'middle', 'family']); assert.notEqual(n.pieces[0].text, n.pieces[1].text); }
+    const kept = api.cacheNames({ ...base, parts: ['given', 'family'], fixedFamily: 'Moretti' }, 10, [], seeded(2032));
+    for (const n of kept) assert.ok(n.pieces[1].fixed && n.pieces[1].text === 'Moretti' && n.pieces[0].branch === 'now', JSON.stringify(n));
+    // Famous pairs never come out, even when asked for many names with one family name kept.
+    const rossi = api.cacheNames({ ...base, gender: 'masculine', parts: ['given', 'family'], fixedFamily: 'Rossi' }, 30, [], seeded(2033));
+    assert.ok(rossi.every(n => !['Mario Rossi', 'Valentino Rossi', 'Paolo Rossi'].includes(n.name)));
+    // Other kinds stay old; Merge runs as Split; other roots are unchanged by the chip.
+    const mixKinds = api.cacheNames({ ...base, ckinds: ['common', 'royal', 'scholar'], parts: ['given', 'family'] }, 30, [], seeded(2034));
+    assert.ok(mixKinds.some(n => n.latNow) && mixKinds.some(n => !n.latNow));
+    for (const n of mixKinds) if (!n.latNow) assert.notEqual(n.kind, 'common');
+    const mform = { ...base, roots: ['latin', 'norse'], rootMix: 'merge', parts: ['given', 'family'] };
+    assert.equal(api.cacheMerge(mform), false);
+    assert.equal(api.latMergeOff(mform), true);
+    assert.equal(api.cacheMerge({ ...mform, rootEra: {} }), true);
+    const split = api.cacheNames(mform, 20, [], seeded(2035));
+    assert.ok(split.every(n => !n.mix));
+    assert.ok(split.some(n => n.latNow) && split.some(n => n.root === 'norse'));
+    const norse = { target: 'person', method: 'cache', roots: ['norse'], ckinds: ['common'], parts: ['given', 'family'] };
+    assert.equal(JSON.stringify(api.cacheNames({ ...norse, rootEra: { latin: 'now' } }, 20, [], seeded(2036))), JSON.stringify(api.cacheNames(norse, 20, [], seeded(2036))));
+    // Places don't change.
+    const pl = { target: 'place', method: 'cache', roots: ['latin'], kind: 'town' };
+    assert.equal(JSON.stringify(api.cacheNames({ ...pl, rootEra: { latin: 'now' } }, 20, [], seeded(2037))), JSON.stringify(api.cacheNames(pl, 20, [], seeded(2037))));
+    // 🔄 on one part: same gender, from the lists, the other part kept.
+    const src = api.cacheNames({ ...base, gender: 'feminine', parts: ['given', 'family'] }, 1, [], seeded(2038))[0];
+    for (let k = 0; k < 2; k++) for (let i = 0; i < 10; i++) {
+        const p = api.cachePiece(src, k, base, [], seeded(2040 + i));
+        assert.ok(p && p.text !== src.pieces[k].text && p.role === src.pieces[k].role, JSON.stringify(p));
+        assert.ok((k ? D.family : D.f).some(x => x.t === p.text), p.text);
+        assert.equal(p.branch, src.pieces[k].branch);
+    }
+    // Screens: fragments show meaning and origin; Today mark once; no word / AI-favorite marks; Copy all line; Found keeps it.
+    const luna = api.latinNowOne({ ...base, gender: 'feminine', parts: ['given'] }, () => D.f.findIndex(x => x.t === 'Luna') / D.f.length + 1e-9);
+    assert.equal(luna.name, 'Luna');
+    assert.equal(api.wordHits(luna, base).length, 0);
+    assert.equal(api.clicheHit(luna), false);
+    const leo = { ...api.latinNowOne({ ...base, gender: 'masculine', parts: ['given', 'family'], fixedFamily: '' }, seeded(5)), form: { ...base, parts: ['given', 'family'] } };
+    leo.pieces[0] = { role: 'given', text: 'Leonardo', frags: [{ t: 'Leonardo', en: 'brave as a lion (Germanic)', ko: '사자처럼 용감한 (게르만어)' }] };
+    const fh = api.fragsHtml(leo);
+    assert.match(fh, /사자처럼 용감한 \(게르만어\)/);
+    assert.equal((fh.match(/요즘 이탈리아/g) || []).length, 1);
+    assert.match(fh, /라틴/);
+    assert.match(en.fragsHtml(leo), /brave as a lion \(Germanic\)/);
+    assert.match(en.fragsHtml(leo), /Italy today/);
+    const ferrari = D.family.find(x => x.t === 'Ferrari');
+    assert.ok(ferrari.from === 'it' && ferrari.en === 'smith');
+    const rv = api.reviewText([leo]);
+    assert.match(rv, /Latin names: Era: Today \(Italy, common names\)/);
+    assert.match(rv, /real name list: Italy today/);
+    assert.match(rv, /· Italy today/);
+    const fe = api.foundEntry(leo);
+    assert.equal(fe.latNow, 'it');
+    assert.equal(fe.pieces[1].branch, 'now');
+    const fs = api.foundEntry({ ...luna, form: base });
+    assert.ok(fs.latNow === 'it' && fs.branch === 'now');
+    // The chip row: only with Latin and people; Old by default, Today pressed when saved.
+    const h0 = api.latEraHtml({ target: 'person', method: 'cache', roots: ['latin'] });
+    assert.match(h0, /id="tbd_latera"(?! hidden)/);
+    assert.match(h0, /data-chip="latera" data-v="old"[^>]*aria-pressed="true"/);
+    assert.match(h0, /id="tbd_latera_tip" hidden/);
+    assert.match(api.latEraHtml({ target: 'person', method: 'cache', roots: ['norse'] }), /id="tbd_latera" hidden/);
+    assert.match(api.latEraHtml({ target: 'place', method: 'cache', roots: ['latin'] }), /id="tbd_latera" hidden/);
+    const h1 = api.latEraHtml({ ...base });
+    assert.match(h1, /data-chip="latera" data-v="now"[^>]*aria-pressed="true"/);
+    assert.match(h1, /요즘: 지금 이탈리아/);
+    const ch = api.cacheChipsHtml(mform);
+    assert.match(ch, /id="tbd_lat_mix"(?! hidden)/);
+    assert.match(ch, /tbd-mix-off" data-chip="rootmix" data-v="merge"/);
+    assert.match(api.cacheChipsHtml({ ...mform, rootEra: {} }), /id="tbd_lat_mix" hidden/);
+});
