@@ -4046,7 +4046,7 @@ test('v0.2.92: Latin Today gives real Italian names (Archive)', () => {
     assert.match(api.latEraHtml({ target: 'place', method: 'cache', roots: ['latin'] }), /id="tbd_latera" hidden/);
     const h1 = api.latEraHtml({ ...base });
     assert.match(h1, /data-chip="latera" data-v="now"[^>]*aria-pressed="true"/);
-    assert.match(h1, /라틴은 이탈리아/);
+    assert.match(h1, /어느 나라 이름인지는 fragments 줄에 나와요/);
     const ch = api.cacheChipsHtml(mform);
     assert.match(ch, /id="tbd_lat_mix"(?! hidden)/);
     assert.match(ch, /tbd-mix-off" data-chip="rootmix" data-v="merge"/);
@@ -4154,7 +4154,7 @@ test('v0.2.94: Germanic Today gives real German names; one Era row for the Weste
     const h = api.latEraHtml({ ...base, roots: ['germanic', 'slavic', 'celtic'] });
     assert.match(h, /서양 뿌리 시대 느낌/);
     assert.match(h, /data-chip="latera" data-v="now"[^>]*aria-pressed="true"/);
-    assert.match(h, /게르만은 독일/);
+    assert.match(h, /어느 나라 이름인지는 fragments 줄에 나와요/);
     assert.match(h, /: 아직 요즘 목록이 없어서 옛날로 뽑아요/);
     assert.match(h, /켈트/);
     assert.doesNotMatch(api.latEraHtml({ ...base, roots: ['latin', 'germanic'] }), /아직 요즘 목록이 없어서/);
@@ -4260,10 +4260,10 @@ test('v0.2.96: Norman Today gives real French names (Jean-Pierre, Le Gall, one L
     assert.ok(fe.latNow === 'fr' && fe.pieces[1].branch === 'nowfr');
     const fs = api.foundEntry({ ...solo[0], form: base });
     assert.ok(fs.latNow === 'fr' && fs.branch === 'nowfr');
-    assert.match(api.latEraHtml({ ...base, roots: ['norman', 'celtic'] }), /노르만은 프랑스/);
+    assert.match(api.latEraHtml({ ...base, roots: ['norman', 'celtic'] }), /어느 나라 이름인지는 fragments 줄에 나와요/);
     assert.match(api.latEraHtml({ ...base, roots: ['norman', 'celtic'] }), /켈트: 아직 요즘 목록이 없어서 옛날로 뽑아요/);
     assert.doesNotMatch(api.latEraHtml({ ...base, roots: ['norman'] }), /아직 요즘 목록이 없어서/);
-    assert.match(en.latEraHtml({ ...base, roots: ['norman'] }), /Norman: France/);
+    assert.match(en.latEraHtml({ ...base, roots: ['norman'] }), /the fragments line says which country/);
 });
 
 test('v0.2.97: Old English Today gives real British names (Alfie, Jones, one Clark or Clarke)', () => {
@@ -4344,10 +4344,10 @@ test('v0.2.97: Old English Today gives real British names (Alfie, Jones, one Cla
     assert.doesNotMatch(rv, /English\)/);
     const fe = api.foundEntry(n);
     assert.ok(fe.latNow === 'gb' && fe.pieces[1].branch === 'nowgb');
-    assert.match(api.latEraHtml({ ...base, roots: ['oldenglish', 'celtic'] }), /옛 영어는 영국/);
+    assert.match(api.latEraHtml({ ...base, roots: ['oldenglish', 'celtic'] }), /어느 나라 이름인지는 fragments 줄에 나와요/);
     assert.match(api.latEraHtml({ ...base, roots: ['oldenglish', 'celtic'] }), /켈트: 아직 요즘 목록이 없어서 옛날로 뽑아요/);
     assert.doesNotMatch(api.latEraHtml({ ...base, roots: ['oldenglish'] }), /아직 요즘 목록이 없어서/);
-    assert.match(en.latEraHtml({ ...base, roots: ['oldenglish'] }), /Old English: Britain/);
+    assert.match(en.latEraHtml({ ...base, roots: ['oldenglish'] }), /the fragments line says which country/);
 });
 
 test('v0.2.98: Norse Today gives real Scandinavian names, one land per person (Sigrid Haugen, one Hansen or Hansson)', () => {
@@ -4444,8 +4444,24 @@ test('v0.2.98: Norse Today gives real Scandinavian names, one land per person (S
     const one = api.cacheNames({ ...base, parts: ['given'] }, 1, [], seeded(9))[0];
     const fo = api.foundEntry(one);
     assert.ok(fo.latLand === one.latLand && fo.branch === 'nowsc' + one.latLand, JSON.stringify(fo));
-    assert.match(api.latEraHtml({ ...base, roots: ['norse', 'celtic'] }), /북유럽은 노르웨이·스웨덴·덴마크/);
+    assert.match(api.latEraHtml({ ...base, roots: ['norse', 'celtic'] }), /어느 나라 이름인지는 fragments 줄에 나와요/);
     assert.match(api.latEraHtml({ ...base, roots: ['norse', 'celtic'] }), /켈트: 아직 요즘 목록이 없어서 옛날로 뽑아요/);
     assert.doesNotMatch(api.latEraHtml({ ...base, roots: ['norse'] }), /아직 요즘 목록이 없어서/);
-    assert.match(en.latEraHtml({ ...base, roots: ['norse'] }), /Norse: Norway, Sweden and Denmark/);
+    assert.match(en.latEraHtml({ ...base, roots: ['norse'] }), /the fragments line says which country/);
+});
+
+test('v0.2.99: three more famous Scandinavian pairs, no Dongus, shorter Era note', () => {
+    const { api } = load({ lang: 'ko' });
+    const en = load({ lang: 'en' }).api;
+    for (const n of ['Andreas Christensen', 'Thomas Christiansen', 'Torben Søndergaard']) assert.ok(api.SC_NOW_NOT.has(n.toLowerCase()), n);
+    assert.ok(api.CACHE.celtic.notNames.has('dongus'));
+    const f = { target: 'person', method: 'cache', roots: ['celtic'], ckinds: ['common'], parts: ['given'], gender: 'masculine' };
+    for (let b = 0; b < 40; b++) for (const n of api.cacheNames(f, 20, [], seeded(2030 + b))) assert.notEqual(n.name, 'Dongus');
+    const base = { target: 'person', method: 'cache', roots: ['latin', 'celtic'], ckinds: ['common'], parts: ['given', 'family'], rootEra: { latin: 'now' } };
+    const ko = api.latEraHtml(base), e = en.latEraHtml(base);
+    assert.match(ko, /요즘: 지금 실제로 쓰는 이름과 성이에요\. 어느 나라 이름인지는 fragments 줄에 나와요\./);
+    assert.match(ko, /켈트: 아직 요즘 목록이 없어서 옛날로 뽑아요/);
+    assert.doesNotMatch(ko, /이탈리아|노르웨이/);
+    assert.match(e, /the fragments line says which country/);
+    assert.doesNotMatch(e, /Italy|Norway/);
 });
