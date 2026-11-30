@@ -4052,3 +4052,15 @@ test('v0.2.92: Latin Today gives real Italian names (Archive)', () => {
     assert.match(ch, /tbd-mix-off" data-chip="rootmix" data-v="merge"/);
     assert.match(api.cacheChipsHtml({ ...mform, rootEra: {} }), /id="tbd_lat_mix" hidden/);
 });
+
+test('v0.2.93: Latin Today lists never give one family name in both numbers; no doubled brackets', () => {
+    const { api } = load({ lang: 'en' });
+    const key = t => t.toLowerCase().replace(/[aeio]$/, '');
+    for (const gender of ['any', 'masculine', 'feminine']) for (let b = 0; b < 5; b++) {
+        const list = api.cacheNames({ target: 'person', method: 'cache', roots: ['latin'], ckinds: ['common'], gender, parts: ['given', 'family'], rootEra: { latin: 'now' } }, 20, [], seeded(2030 + b));
+        assert.equal(list.length, 20);
+        assert.equal(new Set(list.map(n => key(n.pieces[1].text))).size, 20, list.map(n => n.name).join(', '));
+    }
+    const D = api.LATIN_NOW.it;
+    for (const x of [...D.m, ...D.f, ...D.family]) assert.ok(!/\(/.test(x.en) || x.from === 'it', x.t);
+});

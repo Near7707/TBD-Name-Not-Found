@@ -3707,7 +3707,7 @@
                 'Andrea|manly, brave|사내다운·용감한|gr', 'Giuseppe|God will add|하느님이 더하시리라|he', 'Matteo|gift of God|하느님의 선물|he',
                 'Enea|praised|칭송받는|gr', 'Nicolò|victory of the people|백성의 승리|gr', 'Antonio|Roman family name|로마 가문 이름|la',
                 'Federico|peaceful ruler|평화로운 통치자|ge', 'Giovanni|God is gracious|하느님은 자비로우시다|he', 'Filippo|lover of horses|말을 사랑하는 이|gr',
-                'Samuele|heard by God|하느님이 들으신|he', 'Pietro|rock|바위|gr', 'Giulio|Roman family name (Julius)|로마 가문 이름(율리우스)|la',
+                'Samuele|heard by God|하느님이 들으신|he', 'Pietro|rock|바위|gr', 'Giulio|Roman family name, Julius|로마 가문 이름(율리우스)|la',
                 'Gioele|the Lord is God|주님은 하느님|he', 'Davide|beloved|사랑받는|he', 'Michele|who is like God?|누가 하느님과 같은가|he',
                 'Elia|my God is the Lord|나의 하느님은 주님|he', 'Marco|of Mars|마르스의|la', 'Salvatore|saviour|구원자|la',
                 'Luca|from Lucania|루카니아 출신|gr', 'Vincenzo|conquering|이기는|la', 'Emanuele|God with us|하느님이 우리와 함께|he',
@@ -3716,16 +3716,16 @@
                 'Daniele|God is my judge|하느님은 나의 심판관|he', 'Simone|he has heard|그분이 들으셨다|he', 'Luigi|famous warrior|이름난 전사|ge',
                 'Damiano|to tame|길들이는|gr', 'Domenico|of the Lord|주님의|la', 'Paolo|small|작은|la',
                 'Roberto|bright fame|빛나는 명성|ge', 'Stefano|crown|왕관|gr', 'Massimo|greatest|가장 큰|la',
-                'Fabio|Roman family name (bean)|로마 가문 이름(콩)|la', 'Alberto|noble and bright|고귀하고 빛나는|ge', 'Carlo|free man|자유인|ge',
-                'Claudio|Roman family name|로마 가문 이름|la', 'Sergio|Roman family name|로마 가문 이름|la', 'Mario|Roman family name (Marius)|로마 가문 이름(마리우스)|la',
+                'Fabio|Roman family name, from bean|로마 가문 이름(콩)|la', 'Alberto|noble and bright|고귀하고 빛나는|ge', 'Carlo|free man|자유인|ge',
+                'Claudio|Roman family name|로마 가문 이름|la', 'Sergio|Roman family name|로마 가문 이름|la', 'Mario|Roman family name, Marius|로마 가문 이름(마리우스)|la',
                 'Franco|free, Frankish|자유로운·프랑크 사람|ge', 'Bruno|brown|갈색|ge', 'Maurizio|Moorish, dark|무어인의·검은|la',
                 'Fabrizio|craftsman|장인|la', 'Enrico|ruler of the home|집안의 통치자|ge', 'Emilio|eager, rival|열심인·겨루는|la',
                 'Guido|wood, wide|숲·넓은|ge', 'Nicola|victory of the people|백성의 승리|gr', 'Valerio|to be strong|굳세다|la',
-                'Cesare|Roman family name (Caesar)|로마 가문 이름(카이사르)|la', 'Ugo|mind, spirit|마음·정신|ge', 'Dario|holder of good|좋은 것을 지닌 이|pe',
+                'Cesare|Roman family name, Caesar|로마 가문 이름(카이사르)|la', 'Ugo|mind, spirit|마음·정신|ge', 'Dario|holder of good|좋은 것을 지닌 이|pe',
                 'Vittorio|victor|승리자|la', 'Umberto|bright warrior|빛나는 전사|ge', 'Arturo|bear|곰|ce',
                 'Aldo|old, wise|나이 든·지혜로운|ge', 'Angelo|messenger, angel|전령·천사|gr', 'Pasquale|of Easter|부활절의|he',
                 'Cristiano|follower of Christ|그리스도를 따르는 이|gr', 'Tiziano|Roman family name|로마 가문 이름|la', 'Ludovico|famous warrior|이름난 전사|ge',
-                'Achille|hero of the Iliad|일리아스의 영웅|gr', 'Leone|lion|사자|la', 'Giordano|flowing down (Jordan)|흘러내리는(요르단강)|he',
+                'Achille|hero of the Iliad|일리아스의 영웅|gr', 'Leone|lion|사자|la', 'Giordano|flowing down, the Jordan|흘러내리는(요르단강)|he',
                 'Valentino|strong, healthy|굳세고 건강한|la', 'Ernesto|earnest|진지한|ge', 'Lucio|light|빛|la',
                 'Ottavio|eighth|여덟째|la', 'Gregorio|watchful|깨어 있는|gr', 'Amedeo|lover of God|하느님을 사랑하는|la',
                 'Adriano|from Adria|아드리아 출신|la', 'Marcello|little Marco|작은 마르코|la', 'Silvio|of the forest|숲의|la',
@@ -3736,7 +3736,7 @@
             ].map(latNowRow),
             f: [
                 'Sofia|wisdom|지혜|gr', 'Aurora|dawn|새벽|la', 'Ginevra|fair, white|하얗고 고운|ce',
-                'Vittoria|victory|승리|la', 'Giulia|Roman family name (Julia)|로마 가문 이름(율리아)|la', 'Beatrice|she who brings joy|기쁨을 주는 이|la',
+                'Vittoria|victory|승리|la', 'Giulia|Roman family name, Julia|로마 가문 이름(율리아)|la', 'Beatrice|she who brings joy|기쁨을 주는 이|la',
                 'Ludovica|famous in battle|싸움에서 이름난|ge', 'Alice|noble|고귀한|ge', 'Emma|whole, great|온전한·큰|ge',
                 'Matilde|mighty in battle|싸움에서 강한|ge', 'Anna|grace|은총|he', 'Camilla|helper at the rites|제사를 돕는 소녀|la',
                 'Bianca|white|흰|ge', 'Azzurra|sky blue|하늘색|it', 'Chiara|clear, bright|맑고 밝은|la',
@@ -3880,6 +3880,8 @@
     function latMergeOff(form = {}) {
         return isCache(form) && form.rootMix === 'merge' && cacheRoots(form).length > 1 && cacheRoots(form).includes('latin') && latNowOn(form);
     }
+    // v0.2.93: an Italian family name and its other number are one name in a list (Grasso / Grassi, Bruno / Bruni).
+    const latFamKey = p => 'it:' + p.text.toLowerCase().replace(/[aeio]$/, '');
     // One list doesn't give the same given name twice while others are left.
     function latNowHeads(n) {
         return n.pieces ? n.pieces.filter(p => p.role === 'given' || p.role === 'middle').map(p => 'n:' + p.text.toLowerCase()) : ['n:' + n.name.toLowerCase()];
@@ -4048,7 +4050,7 @@
         // v0.2.72: Three Kingdoms family names are picked evenly, so one list doesn't repeat them (today's Korean names may).
         // v0.2.79: wuxia family names are picked evenly too.
         const familiesOf = n => (n.kor && n.kor.era !== 'sam' && !isWx(n.kor.era) ? [] : n.pieces || []).filter(p => (p.role === 'family' || p.role === 'patronymic') && !p.fixed)
-            .map(familyKey);
+            .map(p => (n.latNow ? latFamKey(p) : familyKey(p)));
         const epithets = n => (n.pieces || []).filter(p => p.role === 'epithet' && !ORDINAL_TEXTS.has(p.text)).map(p => p.text.toLowerCase());
         // v0.2.87: one list doesn't give the same epithet / Dao name front twice (问心子 twice, 无极 three times in 20).
         const usedTitles = new Set();
@@ -6985,7 +6987,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.92';
+    const TBD_VERSION = '0.2.93';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
