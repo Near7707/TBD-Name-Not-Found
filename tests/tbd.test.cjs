@@ -3855,6 +3855,14 @@ test('v0.2.89: Chinese places (Archive, today)', () => {
     const streets = api.cacheNames({ ...base, kind: 'street' }, 20, [], seeded(5));
     assert.ok(streets.some(s => s.frags[0].t.length === 2));
     for (const r of api.cacheNames({ ...base, kind: 'ruins' }, 20, [], seeded(6))) if (/遗址|故城|废村$/.test(r.kor.hanja)) assert.equal(r.kor.hanja.length, 4, r.kor.hanja);
+    // v0.2.90: one-character names about one in four, not most of a board; no 集; road words about two in five.
+    let one = 0, all = 0, words = 0;
+    for (let b = 0; b < 10; b++) {
+        for (const kind of ['town', 'mountain']) for (const x of api.cacheNames({ ...base, kind }, 20, [], seeded(2030 + b))) { all++; if (x.kor.hanja.length === 2) one++; assert.ok(!x.kor.hanja.includes('集') && !/연장|노둔|주위|안마/.test(x.kor.dok), x.kor.hanja); }
+        for (const x of api.cacheNames({ ...base, kind: 'street' }, 20, [], seeded(500 + b))) if (x.frags[0].t.length === 2) words++;
+    }
+    assert.ok(one / all > 0.12 && one / all < 0.4, `${one}/${all}`);
+    assert.ok(words > 40 && words < 120, String(words));
     // Alone it needs nothing more; no "no places yet" note; Merge runs as Split.
     assert.equal(api.cacheNeed(base), '');
     assert.match(api.cacheChipsHtml(base), /id="tbd_zh_place" hidden/);

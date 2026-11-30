@@ -2475,7 +2475,7 @@
         '江=jiāng=강=river=강=water=3', '河=hé=하=river=강=water=3', '湖=hú=호=lake=호수=water=2', '溪=xī=계=brook=시내=water/forest=1', '潭=tán=담=deep pool=소=water=1',
         '岛=dǎo=도=island=섬=sea=3', '湾=wān=만=bay=물굽이=sea=1', '港=gǎng=항=port=항구=sea/transit=2', '屿=yǔ=서=islet=작은 섬=sea=1', '海=hǎi=해=sea=바다=sea=1',
         '村=cūn=촌=village=마을=town=3', '镇=zhèn=진=town=읍내=town=3', '庄=zhuāng=장=village=마을=town=2', '屯=tún=둔=hamlet=작은 마을=town=1',
-        '坪=píng=평=flat=들=town/park=1', '集=jí=집=market town=장터=town=1',
+        '坪=píng=평=flat=들=town/park=1',
         '城=chéng=성=walled city=성=city/fort=2', '州=zhōu=주=prefecture=고을=city/region=3', '县=xiàn=현=county=고을=city/region=2', '原=yuán=원=plain=벌판=region=1',
         '路=lù=로=road=길=street=3=road', '街=jiē=가=street=거리=street=2=road', '巷=xiàng=항=lane=골목=street=1=road',
         '寺=sì=사=temple=절=building=2', '庙=miào=묘=shrine=사당=building=1', '观=guàn=관=Daoist temple=도관=building=1', '楼=lóu=루=tower=다락집=building=1',
@@ -2490,18 +2490,22 @@
     const ZH_CITY_TAIL = [
         '阳=yáng=양=sunny side=볕 드는 쪽', '安=ān=안=peace=평안', '宁=níng=녕=calm=편안', '平=píng=평=level=평평한', '昌=chāng=창=thriving=번성한', '兴=xīng=흥=rising=일어나는',
     ].map(x => { const [t, p, dk, en, ko] = x.split('='); return { t, p, dk, en, ko }; });
-    // Street boards: about half use a word common in today's road names (和平路, 文化街, 新华路).
+    // Street boards: about two in five (v0.2.90; half before) use a word common in today's road names (和平路, 文化街, 新华路).
     const ZH_STREET_WORD = [
         '和平=hé píng=화평=peace=평화', '文化=wén huà=문화=culture=문화', '建设=jiàn shè=건설=building up=건설', '新华=xīn huá=신화=new China=새 중국',
         '青年=qīng nián=청년=youth=청년', '光明=guāng míng=광명=bright=광명', '幸福=xìng fú=행복=happiness=행복', '友谊=yǒu yì=우의=friendship=우정',
         '滨江=bīn jiāng=빈강=riverside=강가', '迎宾=yíng bīn=영빈=welcome=손님맞이', '学府=xué fǔ=학부=academy=학교', '朝阳=zhāo yáng=조양=morning sun=아침 해',
+        // v0.2.90: eight more, so one street board doesn't show the same dozen words every time.
+        '花园=huā yuán=화원=garden=정원', '体育=tǐ yù=체육=sports=체육', '太平=tài píng=태평=great peace=태평', '吉祥=jí xiáng=길상=good fortune=상서로움',
+        '繁荣=fán róng=번영=prosperity=번영', '中心=zhōng xīn=중심=center=가운데', '公园=gōng yuán=공원=park=공원', '环城=huán chéng=환성=ring road=도시를 도는 길',
     ].map(x => { const [t, p, dk, en, ko] = x.split('='); return { t, p, dk, en, ko, word: true }; });
     // Characters together that are everyday Chinese words, not names (金星 Venus, 明星 film star, 下水 sewer, 红牛 Red Bull).
     const ZH_PLACE_NOT = new Set('金星 明星 新星 火星 水星 红星 下水 下雪 下马 上马 小雪 金石 玉石 红鹤 红牛 平安 安宁 新兴 中兴 马路 月台 阳台'.split(' '));
     // Korean readings that spell a Korean word, beyond the Korean lists already in use (자매 sisters, 학교 school, 화폐 money),
     // found by listing every pair of syllables these names can make.
     const ZH_PLACE_NOT_KO = new Set(('자매 대마 하마 하하 은하 대우 자수 자석 자전 자사 우산 운하 수하 마하 설계 마담 도서 마진 사장 주장 화장 매장 도장 안장 수장 전장 '
-        + '천장 주둔 수집 운집 마루 우정 도구 마구 학교 사교 설교 주교 도교 양파 화채 사채 사위 사유 사고 화폐 신흥 안녕 평안 중흥 사양 화창 학파').split(' '));
+        + '천장 주둔 수집 운집 마루 우정 도구 마구 학교 사교 설교 주교 도교 양파 화채 사채 사위 사유 사고 화폐 신흥 안녕 평안 중흥 사양 화창 학파 '
+        + '연장 노둔 주위 안마').split(' '));
     const zhPlaceKind = form => normalizeKind('place', form.kind);
     function zhPlaceEnds(form) {
         const fit = ZH_PLACE_END.filter(e => e.kinds.includes(zhPlaceKind(form)));
@@ -2517,7 +2521,7 @@
         for (let i = 0; i < 40; i++) {
             const city = (kind === 'city' || kind === 'region') && rnd() < 0.5;
             const end = city ? null : pickBy(ends, e => e.w, rnd);
-            const word = end && end.road && kind === 'street' && rnd() < 0.5 ? pick(ZH_STREET_WORD, rnd) : null;
+            const word = end && end.road && kind === 'street' && rnd() < 0.3 ? pick(ZH_STREET_WORD, rnd) : null;
             let spec;
             if (city) spec = [pick([...ZH_PLACE_MOD, ...ZH_PLACE_NAT], rnd), pick(ZH_CITY_TAIL, rnd)];
             else if (word) spec = [word];
@@ -2541,7 +2545,9 @@
             const dok = koDueum(dkList[0]) + dkList.slice(1).join('');
             last = {
                 name: ko ? hangul : roman,
-                kor: { zh: true, place: true, hangul, hanja, roman, tone, dok, givenH: hangul, givenZ: hanja, givenR: roman.replace(/[\s']/g, ''), stem: specZ },
+                // v0.2.90: a one-character name also counts one of five shared marks (①–⑤), so one-character names
+                // don't win the least-used turn (12 in 20 before); about one in five now.
+                kor: { zh: true, place: true, hangul, hanja, roman, tone, dok, givenH: hangul, givenZ: hanja, givenR: roman.replace(/[\s']/g, ''), stem: spec.length === 1 && specZ.length === 1 ? specZ + String.fromCharCode(0x2460 + specZ.charCodeAt(0) % 5) : specZ },
                 frags: all.map(c => ({ t: c.t, rd: c.p.replace(/ /g, ''), en: c.en, ko: c.ko })),
                 root: 'chinese', cache: true,
             };
@@ -6486,7 +6492,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.89';
+    const TBD_VERSION = '0.2.90';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
