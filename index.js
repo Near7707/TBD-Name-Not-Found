@@ -111,7 +111,7 @@
             mergeOff: { place: 'Split for now: "Real places only" can\'t give place names that blend two roots.', person: 'Split for now: "Real names only" can\'t give names that blend two roots.' },
             aiRootAny: 'Any', aiRootOff: { like: 'Not used now: the "Like this" words lead.', cosmic: 'Not used now: Lovecraftian invented names stay eldritch.' },
             ck: { common: 'Common name', noble: 'Noble house', religious: 'Monastic / saint', royal: 'Royal / ruler', warrior: 'Warrior / byname', scholar: 'Scholar (Latin)' },
-            branch: { patron: "father's name", place: 'home place', dwell: 'where they lived', trade: 'trade', looks: 'looks / nickname', pure: 'native Korean', now: 'Italy today', nowde: 'Germany today', nowfr: 'France today', nowgb: 'Britain today', nowsc: 'Scandinavia today', nowscn: 'Scandinavia today (Norway)', nowscs: 'Scandinavia today (Sweden)', nowscd: 'Scandinavia today (Denmark)', nowce: 'Celtic today', nowcei: 'Celtic today (Ireland)', nowcew: 'Celtic today (Wales)', sam: 'Three Kingdoms', joseon: 'Goryeo–Joseon', wuxia: 'Wuxia', xianxia: 'Xianxia', epithet: 'Epithet', daoname: 'Dao name' },
+            branch: { patron: "father's name", place: 'home place', dwell: 'where they lived', trade: 'trade', looks: 'looks / nickname', pure: 'native Korean', now: 'Italy today', nowde: 'Germany today', nowfr: 'France today', nowgb: 'Britain today', nowsc: 'Scandinavia today', nowscn: 'Scandinavia today (Norway)', nowscs: 'Scandinavia today (Sweden)', nowscd: 'Scandinavia today (Denmark)', nowce: 'Celtic today', nowcei: 'Celtic today (Ireland)', nowcew: 'Celtic today (Wales)', nowgr: 'Greece today', sam: 'Three Kingdoms', joseon: 'Goryeo–Joseon', wuxia: 'Wuxia', xianxia: 'Xianxia', epithet: 'Epithet', daoname: 'Dao name' },
             fragments: 'fragments', cacheTag: 'ARCHIVE', cacheTip: 'Built from name fragments. No AI was used.',
             foundCache: n => `200 OK — ${n} name${n === 1 ? '' : 's'} from the archive`,
             cacheEmpty: 'No new names left in the archive for these choices. Try other roots or conditions.',
@@ -250,7 +250,7 @@
             mergeOff: { place: '지금은 Split로 뽑아요: "실제 지명만"은 두 뿌리를 섞은 지명을 줄 수 없어요.', person: '지금은 Split로 뽑아요: "실제 이름만"은 두 뿌리를 섞은 이름을 줄 수 없어요.' },
             aiRootAny: '상관없음', aiRootOff: { like: '지금은 안 써요: "비슷하게" 단어를 따라가요.', cosmic: '지금은 안 써요: 러브크래프트풍 지어낸 이름은 이질적인 이름이라서요.' },
             ck: { common: '일반 인명', noble: '귀족 가문', religious: '수도원·성인', royal: '왕족·군주', warrior: '전사·별칭', scholar: '학자 (라틴식)' },
-            branch: { patron: '아버지 이름', place: '출신 지명', dwell: '사는 곳', trade: '직업', looks: '생김새·별명', pure: '순우리말', now: '요즘 이탈리아', nowde: '요즘 독일', nowfr: '요즘 프랑스', nowgb: '요즘 영국', nowsc: '요즘 북유럽', nowscn: '요즘 북유럽 (노르웨이)', nowscs: '요즘 북유럽 (스웨덴)', nowscd: '요즘 북유럽 (덴마크)', nowce: '요즘 켈트', nowcei: '요즘 켈트 (아일랜드)', nowcew: '요즘 켈트 (웨일스)', sam: '삼국풍', joseon: '고려·조선풍', wuxia: '무협', xianxia: '선협', epithet: '별호', daoname: '도호' },
+            branch: { patron: '아버지 이름', place: '출신 지명', dwell: '사는 곳', trade: '직업', looks: '생김새·별명', pure: '순우리말', now: '요즘 이탈리아', nowde: '요즘 독일', nowfr: '요즘 프랑스', nowgb: '요즘 영국', nowsc: '요즘 북유럽', nowscn: '요즘 북유럽 (노르웨이)', nowscs: '요즘 북유럽 (스웨덴)', nowscd: '요즘 북유럽 (덴마크)', nowce: '요즘 켈트', nowcei: '요즘 켈트 (아일랜드)', nowcew: '요즘 켈트 (웨일스)', nowgr: '요즘 그리스', sam: '삼국풍', joseon: '고려·조선풍', wuxia: '무협', xianxia: '선협', epithet: '별호', daoname: '도호' },
             fragments: 'fragments', cacheTag: 'ARCHIVE', cacheTip: '이름 조각으로 만든 이름이에요. AI는 안 썼어요.',
             foundCache: n => `200 OK — 아카이브에서 이름 ${n}개 찾음`,
             cacheEmpty: '이 조건으론 아카이브에서 새 이름을 더 못 찾았어요. 뿌리나 조건을 바꿔 보세요.',
@@ -4391,16 +4391,140 @@
     // (Seán / Eoin / Iwan / Siôn, Oisín / Osian, Siobhán / Siân, Éabha / Efa).
     const CE_SAME = ['Seán Shane Eoin Iwan Ioan Ieuan Siôn Ianto Jac', 'Oisín Osian', 'Darragh Dara', 'Tomás Tomos', 'Dafydd Deio', 'Gwyn Wyn', 'Liam Gwilym',
         'Siobhán Sinéad Siân Sioned', 'Cerys Carys', 'Elin Elen', 'Cadi Catrin', 'Fionnuala Nuala', 'Éabha Efa', 'Niamh Nia'];
+    // ---------- v0.2.102: Ancient Greek "Today" — real Greek names
+    // Rows are 'name|English meaning|Korean meaning|origin' in Latin letters, the everyday form (Giorgos, Dimitris,
+    // Katerina), no accents. Origin left out = gr, Greek — shown without brackets. Family names give the man's and the
+    // woman's form, 'Papadopoulos/Papadopoulou': a woman gets the second one.
+    const grNowRow = s => { const [t0, en, ko, from = 'gr'] = s.split('|'); const [t, tf] = t0.split('/'); return tf ? { t, tf, en, ko, from } : { t, en, ko, from }; };
+    const GREEK_NOW = {
+        gr: {
+            m: [
+                'Giorgos|farmer|농부', 'Giannis|God is gracious|하느님은 자비로우시다|he', 'Kostas|steadfast, from Konstantinos|굳건한(콘스탄티노스)|la', 'Dimitris|of Demeter|데메테르의',
+                'Nikos|victory of the people|백성의 승리', 'Panagiotis|all-holy|지극히 거룩한', 'Panos|all-holy, from Panagiotis|지극히 거룩한(파나요티스)',
+                'Christos|the anointed one|기름 부음 받은 이', 'Vasilis|royal|왕다운', 'Alexandros|defender of men|사람들을 지키는 이', 'Alexis|defender|지키는 이', 'Thanasis|immortal|죽지 않는',
+                'Michalis|who is like God|누가 하느님과 같으랴|he', 'Manolis|God is with us|하느님이 우리와 함께|he', 'Stelios|pillar|기둥',
+                'Antonis|priceless, from Antonius|값을 매길 수 없는(안토니우스)|la', 'Pavlos|small|작은|la', 'Petros|rock|바위', 'Andreas|manly|사내다운', 'Stavros|cross|십자가',
+                'Charalampos|shining with joy|기쁨으로 빛나는', 'Ilias|my God is the Lord|나의 하느님은 주님|he', 'Tasos|resurrection, from Anastasios|부활(아나스타시오스)',
+                'Vangelis|good news|기쁜 소식', 'Thodoris|gift of God|하느님의 선물', 'Sotiris|saviour|구원하는 이', 'Lefteris|free|자유로운', 'Fotis|light|빛',
+                'Apostolos|apostle, messenger|사도', 'Angelos|messenger, angel|전령·천사', 'Gerasimos|venerable|존경받는', 'Marios|male, from Marius|사내다운(마리우스)|la',
+                'Markos|of Mars, from Marcus|마르스의(마르쿠스)|la', 'Lambros|bright|밝은', 'Prodromos|forerunner|앞서 달리는 이', 'Stratos|army, from Efstratios|군대(에프스트라티오스)',
+                'Thomas|twin|쌍둥이|ar', 'Grigoris|watchful|깨어 있는', 'Iasonas|healer|치유하는 이', 'Achilleas|after the hero Achilles|영웅 아킬레우스에게서',
+                'Odysseas|after the hero Odysseus|영웅 오디세우스에게서', 'Aris|after Ares, warlike|아레스에게서·싸움에 능한', 'Orestis|of the mountains|산의', 'Periklis|far-famed|멀리까지 이름난',
+                'Leonidas|son of the lion|사자의 아들', 'Aristotelis|the best purpose|가장 좋은 목적', 'Sokratis|whole power|온전한 힘', 'Iraklis|glory of Hera|헤라의 영광',
+                'Kyriakos|of the Lord|주님의', 'Filippos|lover of horses|말을 사랑하는 이', 'Christoforos|bearing Christ|그리스도를 짊어진 이', 'Stefanos|crown|왕관',
+                'Nektarios|nectar|신들의 음료', 'Rafail|God has healed|하느님이 고치셨다|he', 'Gavriil|God is my strength|하느님은 나의 힘|he', 'Dionysis|of Dionysus|디오니소스의',
+                'Ektoras|holder, steadfast|붙드는 이', 'Pantelis|all-merciful|모두를 불쌍히 여기는', 'Savvas|old man, elder|어른|ar', 'Paraskevas|preparation, Friday|준비·금요일',
+                'Nestoras|homecoming|귀향', 'Alkis|strength|힘', 'Lazaros|God has helped|하느님이 도우셨다|he', 'Zacharias|God remembers|하느님이 기억하신다|he',
+                'Iosif|he will add|그가 더하시리라|he', 'Matthaios|gift of God|하느님의 선물|he', 'Loukas|man from Lucania|루카니아 사람|la', 'Kleanthis|glory flower|영광의 꽃',
+                'Timotheos|honouring God|하느님을 공경하는', 'Damianos|to tame|길들이는', 'Kosmas|order, world|질서·세상', 'Efthymis|cheerful|마음이 즐거운',
+                'Spyros|basket, from Spyridon|바구니(스피리돈)', 'Ioakeim|God will raise|하느님이 일으키시리라|he', 'Platonas|broad|넓은', 'Miltiadis|red earth|붉은 흙',
+                'Themistoklis|glory of the law|법의 영광', 'Agisilaos|leader of the people|백성을 이끄는 이', 'Avraam|father of many|많은 이의 아버지|he',
+                'Lysandros|freer of men|사람을 풀어 주는 이', 'Ermis|after Hermes|헤르메스에게서', 'Xenofon|foreign voice|낯선 목소리', 'Nikiforos|bringing victory|승리를 가져오는',
+                'Theofilos|friend of God|하느님의 벗', 'Chrysanthos|golden flower|금빛 꽃', 'Zisis|may he live|살아라', 'Evgenios|well-born|좋은 집안에 태어난',
+                'Kyprianos|from Cyprus|키프로스 사람',
+            ].map(grNowRow),
+            f: [
+                'Maria|beloved, wished-for child|사랑받는·바라던 아이|he', 'Eleni|torch, light|횃불·빛', 'Katerina|pure|순결한', 'Vasiliki|royal|왕다운', 'Sofia|wisdom|지혜',
+                'Angeliki|angelic|천사 같은', 'Georgia|farmer|농부', 'Dimitra|of Demeter|데메테르의', 'Konstantina|steadfast|굳건한|la', 'Ioanna|God is gracious|하느님은 자비로우시다|he',
+                'Christina|Christian|그리스도인', 'Anastasia|resurrection|부활', 'Panagiota|all-holy|지극히 거룩한', 'Eirini|peace|평화', 'Despoina|lady, mistress|여주인',
+                'Evangelia|good news|기쁜 소식', 'Athina|after Athena|아테나에게서', 'Paraskevi|preparation, Friday|준비·금요일', 'Kyriaki|of the Lord, Sunday|주님의·일요일',
+                'Foteini|bright|빛나는', 'Chrysa|golden|금빛', 'Alexandra|defender of men|사람들을 지키는 이', 'Nikoleta|victory of the people|백성의 승리', 'Stella|star|별|la',
+                'Theodora|gift of God|하느님의 선물', 'Zoi|life|생명', 'Ariadni|most holy|가장 거룩한', 'Pinelopi|after Penelope|페넬로페에게서', 'Danai|after Danae|다나에에게서',
+                'Myrto|myrtle|도금양', 'Ourania|heavenly|하늘의', 'Kalliopi|beautiful voice|아름다운 목소리', 'Thaleia|blooming|꽃피는', 'Melina|honey|꿀', 'Marina|of the sea|바다의|la',
+                'Elpida|hope|희망', 'Agapi|love|사랑', 'Antonia|priceless, from Antonius|값을 매길 수 없는(안토니우스)|la', 'Stavroula|cross|십자가', 'Argyro|silver|은',
+                'Smaragda|emerald|에메랄드', 'Margarita|pearl|진주', 'Varvara|foreign|이방의', 'Evdokia|good will|선한 뜻', 'Afroditi|after Aphrodite|아프로디테에게서',
+                'Artemis|after Artemis|아르테미스에게서', 'Dafni|laurel|월계수', 'Ismini|after Ismene|이스메네에게서', 'Antigoni|after Antigone|안티고네에게서', 'Ifigeneia|strong-born|강하게 태어난',
+                'Ilektra|amber, shining|호박·빛나는', 'Rodanthi|rose flower|장미꽃', 'Anthi|flower|꽃', 'Ioulia|of Julius|율리우스의|la', 'Lydia|woman from Lydia|리디아 여인',
+                'Magdalini|woman of Magdala|막달라 여인|he', 'Evgenia|well-born|좋은 집안에 태어난', 'Polyxeni|very hospitable|손님을 잘 맞는', 'Efthymia|cheerful|마음이 즐거운',
+                'Niki|victory|승리', 'Areti|virtue|덕', 'Sotiria|salvation|구원', 'Lambrini|bright|밝은', 'Eleftheria|freedom|자유', 'Xanthi|golden-haired|금발의',
+                'Athanasia|immortal|죽지 않는', 'Alexia|defender|지키는 이', 'Natalia|Christmas, birthday|성탄·태어난 날|la', 'Nefeli|cloud|구름', 'Chara|joy|기쁨',
+                'Kassiani|after Kassia the hymn writer|성가 작가 카시아에게서', 'Theano|goddess|여신', 'Eftychia|good fortune|행운', 'Chrysoula|golden|금빛', 'Melpomeni|singing|노래하는',
+                'Kleio|glory|영광', 'Erato|lovely|사랑스러운', 'Anna|grace|은총|he', 'Olympia|of Olympus|올림포스의', 'Thomais|twin|쌍둥이|ar', 'Persefoni|after Persephone|페르세포네에게서',
+                'Kalliroi|beautiful flow|아름다운 흐름', 'Thekla|glory of God|하느님의 영광', 'Sevasti|venerable|존경받는', 'Evanthia|beautiful flower|아름다운 꽃', 'Aspasia|welcome|반가운',
+                'Nektaria|nectar|신들의 음료',
+            ].map(grNowRow),
+            family: [
+                'Papadopoulos/Papadopoulou|son of the priest|사제의 아들', 'Papageorgiou/Papageorgiou|son of priest George|게오르기오스 신부의 아들',
+                'Oikonomou/Oikonomou|son of the steward|집사의 아들', 'Papadimitriou/Papadimitriou|son of priest Dimitrios|디미트리오스 신부의 아들',
+                'Georgiou/Georgiou|son of George|게오르기오스의 아들', 'Papaioannou/Papaioannou|son of priest John|요안니스 신부의 아들', 'Pappas/Pappa|priest|사제',
+                'Vasileiou/Vasileiou|son of Vasileios|바실리오스의 아들', 'Nikolaou/Nikolaou|son of Nikolaos|니콜라오스의 아들', 'Karagiannis/Karagianni|dark John|검은 요안니스',
+                'Vlachos/Vlachou|Vlach, shepherd|블라크 사람·목동', 'Antoniou/Antoniou|son of Antonios|안토니오스의 아들', 'Makris/Makri|tall|키 큰',
+                'Papanikolaou/Papanikolaou|son of priest Nikolaos|니콜라오스 신부의 아들', 'Dimitriou/Dimitriou|son of Dimitrios|디미트리오스의 아들',
+                'Ioannidis/Ioannidou|son of Ioannis|요안니스의 아들', 'Georgiadis/Georgiadi|son of George|게오르기오스의 아들', 'Triantafyllou/Triantafyllou|son of the rose|장미의 아들',
+                'Papadakis/Papadaki|little priest\'s son|사제의 작은 아들', 'Athanasiou/Athanasiou|son of Athanasios|아타나시오스의 아들',
+                'Konstantinidis/Konstantinidou|son of Konstantinos|콘스탄티노스의 아들', 'Ioannou/Ioannou|son of Ioannis|요안니스의 아들', 'Alexiou/Alexiou|son of Alexios|알렉시오스의 아들',
+                'Christodoulou/Christodoulou|son of Christ\'s servant|그리스도의 종의 아들', 'Theodorou/Theodorou|son of Theodoros|테오도로스의 아들',
+                'Giannopoulos/Giannopoulou|son of Giannis|야니스의 아들', 'Nikolaidis/Nikolaidou|son of Nikolaos|니콜라오스의 아들',
+                'Konstantinou/Konstantinou|son of Konstantinos|콘스탄티노스의 아들', 'Michailidis/Michailidou|son of Michail|미하일의 아들',
+                'Panagiotopoulos/Panagiotopoulou|son of Panagiotis|파나요티스의 아들', 'Papakonstantinou/Papakonstantinou|son of priest Konstantinos|콘스탄티노스 신부의 아들',
+                'Papathanasiou/Papathanasiou|son of priest Athanasios|아타나시오스 신부의 아들', 'Antonopoulos/Antonopoulou|son of Antonis|안토니스의 아들',
+                'Dimopoulos/Dimopoulou|son of Dimos|디모스의 아들', 'Anastasiou/Anastasiou|son of Anastasios|아나스타시오스의 아들',
+                'Dimitriadis/Dimitriadi|son of Dimitrios|디미트리오스의 아들', 'Vasileiadis/Vasileiadi|son of Vasileios|바실리오스의 아들',
+                'Giannakopoulos/Giannakopoulou|son of little Giannis|작은 야니스의 아들', 'Angelopoulos/Angelopoulou|son of Angelos|앙겔로스의 아들',
+                'Dimou/Dimou|son of Dimos|디모스의 아들', 'Nikolopoulos/Nikolopoulou|son of Nikolaos|니콜라오스의 아들', 'Mylonas/Mylona|miller|방앗간 주인',
+                'Stergiou/Stergiou|son of Stergios|스테르기오스의 아들', 'Apostolou/Apostolou|son of Apostolos|아포스톨로스의 아들', 'Petropoulos/Petropoulou|son of Petros|페트로스의 아들',
+                'Lamprou/Lamprou|son of Lambros|람브로스의 아들', 'Christou/Christou|son of Christos|흐리스토스의 아들', 'Panagiotou/Panagiotou|son of Panagiotis|파나요티스의 아들',
+                'Anagnostou/Anagnostou|son of the reader|독경사의 아들', 'Samaras/Samara|saddler|안장 만드는 이', 'Raptis/Rapti|tailor|재단사',
+                'Athanasopoulos/Athanasopoulou|son of Athanasios|아타나시오스의 아들', 'Alexopoulos/Alexopoulou|son of Alexios|알렉시오스의 아들',
+                'Christopoulos/Christopoulou|son of Christos|흐리스토스의 아들', 'Stavropoulos/Stavropoulou|son of Stavros|스타브로스의 아들',
+                'Anagnostopoulos/Anagnostopoulou|son of the reader|독경사의 아들', 'Markou/Markou|son of Markos|마르코스의 아들', 'Spanos/Spanou|beardless|수염 없는',
+                'Sidiropoulos/Sidiropoulou|son of the ironsmith|대장장이의 아들', 'Antoniadis/Antoniadi|son of Antonios|안토니오스의 아들',
+                'Panagopoulos/Panagopoulou|son of Panagis|파나기스의 아들', 'Efthymiou/Efthymiou|son of Efthymios|에프티미오스의 아들', 'Spyropoulos/Spyropoulou|son of Spyros|스피로스의 아들',
+                'Theodoropoulos/Theodoropoulou|son of Theodoros|테오도로스의 아들', 'Pavlidis/Pavlidou|son of Pavlos|파블로스의 아들',
+                'Athanasiadis/Athanasiadi|son of Athanasios|아타나시오스의 아들', 'Apostolopoulos/Apostolopoulou|son of Apostolos|아포스톨로스의 아들',
+                'Petrou/Petrou|son of Petros|페트로스의 아들', 'Michalopoulos/Michalopoulou|son of Michalis|미할리스의 아들', 'Arvanitis/Arvaniti|Arvanite|아르바니테스 사람',
+                'Lazaridis/Lazaridou|son of Lazaros|라자로스의 아들', 'Kontos/Kontou|short|키 작은', 'Georgopoulos/Georgopoulou|son of George|게오르기오스의 아들',
+                'Panagiotidis/Panagiotidou|son of Panagiotis|파나요티스의 아들', 'Theodoridis/Theodoridou|son of Theodoros|테오도로스의 아들', 'Chatzis/Chatzi|pilgrim|순례자',
+                'Anastasiadis/Anastasiadi|son of Anastasios|아나스타시오스의 아들', 'Papavasileiou/Papavasileiou|son of priest Vasileios|바실리오스 신부의 아들',
+                'Papazoglou/Papazoglou|son of the priest|사제의 아들', 'Vasilopoulos/Vasilopoulou|son of Vasilis|바실리스의 아들', 'Iliopoulos/Iliopoulou|son of Ilias|일리아스의 아들',
+                'Kostopoulos/Kostopoulou|son of Kostas|코스타스의 아들', 'Politis/Politi|from the City, Constantinople|도시(콘스탄티노플) 사람', 'Galanis/Galani|blue-eyed|푸른 눈의',
+                'Stavrou/Stavrou|son of Stavros|스타브로스의 아들', 'Paraskevopoulos/Paraskevopoulou|son of Paraskevas|파라스케바스의 아들',
+                'Apostolidis/Apostolidou|son of Apostolos|아포스톨로스의 아들', 'Diamantis/Diamanti|diamond|다이아몬드', 'Pantazis/Pantazi|all-living|늘 사는',
+                'Andreou/Andreou|son of Andreas|안드레아스의 아들', 'Kritikos/Kritikou|Cretan|크레타 사람', 'Daskalakis/Daskalaki|teacher\'s little son|교사의 작은 아들',
+                'Psaras/Psara|fisherman|어부', 'Zervas/Zerva|left-handed|왼손잡이', 'Kalogeropoulos/Kalogeropoulou|son of the monk|수도사의 아들',
+                'Moraitis/Moraiti|from the Morea|모레아 사람', 'Katsaros/Katsarou|curly-haired|곱슬머리의', 'Kokkinos/Kokkinou|red|붉은',
+                'Mavridis/Mavridou|son of the dark one|검은 이의 아들', 'Tsakalos/Tsakalou|jackal|자칼', 'Manolakis/Manolaki|son of little Manolis|작은 마놀리스의 아들',
+                'Lekkas/Lekka|lean, slim|마른', 'Sarris/Sarri|fair-haired|금발의', 'Kyriakidis/Kyriakidou|son of Kyriakos|키리아코스의 아들',
+                'Frangos/Frangou|Frank, westerner|프랑크 사람·서양인', 'Doukas/Douka|duke, leader|공작·지도자|la',
+            ].map(grNowRow),
+        },
+    };
+    const GR_NOW_NOT = new Set(['Giorgos Papadopoulos', 'Giorgos Papandreou', 'Andreas Papandreou', 'Kyriakos Mitsotakis', 'Alexis Tsipras', 'Antonis Samaras',
+        'Giorgos Samaras', 'Kostas Karamanlis', 'Konstantinos Karamanlis', 'Kostas Simitis', 'Maria Callas', 'Maria Kalogeropoulou', 'Nana Mouskouri',
+        'Stefanos Tsitsipas', 'Giannis Antetokounmpo', 'Giannis Varoufakis', 'Mikis Theodorakis', 'Melina Mercouri', 'Vangelis Papathanasiou',
+        'Nikos Kazantzakis', 'Giorgos Seferis', 'Odysseas Elytis', 'Lefteris Papadopoulos', 'Nikos Anastasiadis', 'Thodoris Angelopoulos',
+        'Maria Sakkari', 'Anna Vissi', 'Eleni Foureira', 'Despoina Vandi', 'Ioannis Metaxas', 'Giannis Ritsos', 'Katerina Sakellaropoulou',
+        'Prokopis Pavlopoulos', 'Giorgos Dalaras', 'Angelos Charisteas', 'Alexandros Papagos', 'Kostas Mitroglou', 'Nikos Gatsos', 'Eleni Karaindrou',
+        'Christos Papadopoulos', 'Dimitris Papadopoulos', 'Giannis Papadopoulos', 'Maria Papadopoulou'].map(n => n.toLowerCase()));
+    // A given name and a family name from the same name read like a joke (Giorgos Georgiou, Nikos Nikolaou): kept apart.
+    const GR_KIN = ['Giorgos Georgia : georg', 'Giannis Ioanna : ioann giann', 'Kostas Konstantina : konstant kost', 'Dimitris Dimitra : dimitr dimo',
+        'Nikos Nikoleta Niki : nikol', 'Panagiotis Panos Panagiota : panag', 'Christos Christina Christoforos : christo', 'Vasilis Vasiliki : vasil',
+        'Alexandros Alexis Alexandra Alexia : alex', 'Thanasis Athanasia : athanas', 'Antonis Antonia : anton', 'Michalis : michal michail',
+        'Thodoris Theodora : theodor', 'Andreas : andre', 'Stavros Stavroula : stavr', 'Petros : petr', 'Markos : mark', 'Apostolos : apostol',
+        'Angelos Angeliki : angel', 'Tasos Anastasia : anastas', 'Ilias : ilio', 'Lazaros : lazar', 'Lambros Lambrini : lampr', 'Efthymis Efthymia : efthym',
+        'Paraskevas Paraskevi : paraskev', 'Spyros : spyr', 'Kyriakos Kyriaki : kyriak', 'Manolis : manol', 'Pavlos : pavl'];
+    const GR_KIN_STEMS = {};
+    for (const g of GR_KIN) { const [names, stems] = g.split(' : '); for (const n of names.split(' ')) GR_KIN_STEMS[n.toLowerCase()] = stems.split(' '); }
+    const grKin = (given, fam) => (GR_KIN_STEMS[String(given).toLowerCase()] || []).some(s => String(fam).toLowerCase().includes(s));
+    // One family in a list: the man's and the woman's form are one name (Papadopoulos / Papadopoulou).
+    const GR_FAM_KEY = {};
+    for (const x of GREEK_NOW.gr.family) for (const t of [x.t, x.tf]) if (t) GR_FAM_KEY[t.toLowerCase()] = x.t.toLowerCase();
+    const grFamKey = p => { const s = String(p.text || '').toLowerCase(); return 'gr:' + (GR_FAM_KEY[s] || s); };
+    // Panagiotis / Panos, Alexandros / Alexis, Chrysa / Chrysoula are one name.
+    const GR_SAME = ['Panagiotis Panos', 'Alexandros Alexis', 'Rodanthi Anthi', 'Chrysa Chrysoula'];
     // Which roots have a Today list, and from which country. The one Era row turns all of them on together.
-    const NOW_ROOTS = { latin: 'it', germanic: 'de', norman: 'fr', oldenglish: 'gb', norse: 'sc', celtic: 'ce' };
-    const NOW_NAMES = { it: LATIN_NOW.it, de: GERMAN_NOW.de, fr: FRENCH_NOW.fr, gb: BRITISH_NOW.gb, sc: SCANDI_NOW.sc, ce: CELTIC_NOW.ce };
-    const NOW_NOT = { it: LAT_NOW_NOT, de: DE_NOW_NOT, fr: FR_NOW_NOT, gb: GB_NOW_NOT, sc: SC_NOW_NOT, ce: CE_NOW_NOT };
-    const NOW_BRANCH = { it: 'now', de: 'nowde', fr: 'nowfr', gb: 'nowgb', sc: 'nowsc', ce: 'nowce' };
-    const NOW_COUNTRY_EN = { it: 'Italy', de: 'Germany', fr: 'France', gb: 'Britain', sc: 'Scandinavia', ce: 'Ireland and Wales' };
+    const NOW_ROOTS = { latin: 'it', germanic: 'de', norman: 'fr', oldenglish: 'gb', norse: 'sc', celtic: 'ce', greek: 'gr' };
+    const NOW_NAMES = { it: LATIN_NOW.it, de: GERMAN_NOW.de, fr: FRENCH_NOW.fr, gb: BRITISH_NOW.gb, sc: SCANDI_NOW.sc, ce: CELTIC_NOW.ce, gr: GREEK_NOW.gr };
+    const NOW_NOT = { it: LAT_NOW_NOT, de: DE_NOW_NOT, fr: FR_NOW_NOT, gb: GB_NOW_NOT, sc: SC_NOW_NOT, ce: CE_NOW_NOT, gr: GR_NOW_NOT };
+    const NOW_BRANCH = { it: 'now', de: 'nowde', fr: 'nowfr', gb: 'nowgb', sc: 'nowsc', ce: 'nowce', gr: 'nowgr' };
+    const NOW_COUNTRY_EN = { it: 'Italy', de: 'Germany', fr: 'France', gb: 'Britain', sc: 'Scandinavia', ce: 'Ireland and Wales', gr: 'Greece' };
     const nowCountry = c => (Object.values(NOW_ROOTS).includes(c) ? c : '');
     // v0.2.98: a Scandinavian name says its land too ("Scandinavia today (Sweden)"); v0.2.100: so does a Celtic one
     // ("Celtic today (Wales)"). The other lists have one country each.
     const NOW_LANDS = { sc: SC_LANDS, ce: CE_LANDS };
+    // v0.2.102: Greece — a woman takes the woman's form of a family name; a given name never meets a family name made from it.
+    const NOW_KIN = { gr: grKin };
+    const nowFamForm = (row, g) => (g === 'f' && row.tf ? { ...row, t: row.tf } : row);
     const nowLandOf = (c, land) => (NOW_LANDS[c] && NOW_LANDS[c].includes(land) ? land : '');
     const nowBranchOf = r => (nowLandOf(r.latNow, r.latLand) ? NOW_BRANCH[r.latNow] + r.latLand : NOW_BRANCH[r.latNow]);
     const scLand = (D, land) => ({ m: D.m.filter(x => x.lands.includes(land)), f: D.f.filter(x => x.lands.includes(land)), family: D.family.filter(x => x.lands.includes(land)) });
@@ -4437,11 +4561,12 @@
         for (let i = 0; i < 40; i++) {
             const given = pick(D[g], rnd);
             const middle = parts.includes('middle') ? pick(D[g].filter(x => x.t !== given.t), rnd) : null;
-            const fam = parts.includes('family') && !fixed ? pick(D.family, rnd) : null;
+            const fam = parts.includes('family') && !fixed ? nowFamForm(pick(D.family, rnd), g) : null;
             const famText = fixed || (fam ? fam.t : '');
             best = { given, middle, fam };
             if (famText && (famText.toLowerCase() === given.t.toLowerCase() || (middle && famText.toLowerCase() === middle.t.toLowerCase()))) continue;
             if (famText && NOT.has(`${given.t} ${famText}`.toLowerCase())) continue;
+            if (famText && NOW_KIN[c] && [given, middle].some(x => x && NOW_KIN[c](x.t, famText))) continue;
             break;
         }
         const { given, middle, fam } = best;
@@ -4469,10 +4594,12 @@
         const banned = new Set([p.text, ...avoid].map(a => String(a).toLowerCase()));
         const given = src.pieces.find(q => q.role === 'given'), family = src.pieces.find(q => q.role === 'family');
         for (let i = 0; i < 40; i++) {
-            const row = pick(list, rnd);
+            const row = p.role === 'family' ? nowFamForm(pick(list, rnd), g) : pick(list, rnd);
             if (banned.has(row.t.toLowerCase()) || others.includes(row.t.toLowerCase())) continue;
             const pair = p.role === 'family' ? `${given?.text} ${row.t}` : p.role === 'given' && family ? `${row.t} ${family.text}` : '';
             if (pair && NOT.has(pair.toLowerCase())) continue;
+            const KIN = NOW_KIN[c];
+            if (KIN && (p.role === 'family' ? src.pieces.some((q, j) => j !== k && (q.role === 'given' || q.role === 'middle') && KIN(q.text, row.t)) : family && KIN(row.t, family.text))) continue;
             const out = { ...p, text: row.t, frags: [latNowFrag(row, c)] };
             return out;
         }
@@ -4530,14 +4657,14 @@
         'Birgitta Birgitte Berit Britt', 'Margareta Marit Mette', 'Karin Kari Kaja Katrine Trine', 'Sigrid Siri', 'Solveig Solvej', 'Liv Live Liva',
         'Ulrika Ulla', 'Karla Lotte'];
     // v0.2.100: Celtic family names use the British key, so a Welsh Jones and a British Jones are one name in a list.
-    const nowFamKey = (c, p) => (c === 'de' ? deFamKey(p) : c === 'fr' ? frFamKey(p) : c === 'gb' || c === 'ce' ? gbFamKey(p) : c === 'sc' ? scFamKey(p) : latFamKey(p));
+    const nowFamKey = (c, p) => (c === 'de' ? deFamKey(p) : c === 'fr' ? frFamKey(p) : c === 'gb' || c === 'ce' ? gbFamKey(p) : c === 'sc' ? scFamKey(p) : c === 'gr' ? grFamKey(p) : latFamKey(p));
     // v0.2.95: German given names that are one name in another form count as one (Sophia / Sophie,
     // Hanna / Johanna / Anna, Jan / Hannes / Johannes / Hans), so one list doesn't give both.
     const DE_SAME = ['Sophia Sophie', 'Lea Lia', 'Luisa Luise', 'Hanna Johanna Jana Anna Anja Annika Anke', 'Christina Christine Kerstin',
         'Katharina Katrin Karin', 'Elisa Elisabeth Lisa Bettina', 'Lena Helena Leni', 'Charlotte Lotta Carla', 'Marie Mia Marlene', 'Margarete Greta',
         'Inge Ingrid', 'Birgit Brigitte', 'Jan Hannes Johannes Hans Jens', 'Leon Leo', 'Max Maximilian', 'Niklas Nils Klaus', 'Jürgen Jörg Georg',
         'Heinrich Heinz Hendrik', 'Friedrich Fritz', 'Mats Matthias', 'Lorenz Lars', 'Kurt Konrad', 'Tom Thomas', 'Dieter Dirk', 'Rolf Rudolf', 'Ben Benjamin'];
-    const NOW_SAME = { de: DE_SAME, fr: FR_SAME, gb: GB_SAME, sc: SC_SAME, ce: CE_SAME };
+    const NOW_SAME = { de: DE_SAME, fr: FR_SAME, gb: GB_SAME, sc: SC_SAME, ce: CE_SAME, gr: GR_SAME };
     const NOW_SAME_KEY = {};
     for (const [c, groups] of Object.entries(NOW_SAME)) {
         NOW_SAME_KEY[c] = {};
@@ -7665,7 +7792,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.101';
+    const TBD_VERSION = '0.2.102';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
@@ -8222,7 +8349,7 @@
             LATIN_NOW, LAT_NOW_NOT, LAT_ERAS, rootEra, rootEraClean, latNowOn, latinNowOne, latinNowPiece, latEraHtml, latMergeOff,
             GERMAN_NOW, DE_NOW_NOT, NOW_ROOTS, NOW_NAMES, nowOne, latEraTipText, latEraShow, deFamKey, DE_SAME,
             FRENCH_NOW, FR_NOW_NOT, frFamKey, FR_SAME, NOW_SAME, LAT_FROM,
-            BRITISH_NOW, GB_NOW_NOT, gbFamKey, GB_SAME, SCANDI_NOW, SC_NOW_NOT, scFamKey, SC_SAME, SC_LANDS, CELTIC_NOW, CE_NOW_NOT, CE_SAME, CE_LANDS, NOW_LANDS, nowBranchOf, nowFamKey,
+            BRITISH_NOW, GB_NOW_NOT, gbFamKey, GB_SAME, SCANDI_NOW, SC_NOW_NOT, scFamKey, SC_SAME, SC_LANDS, CELTIC_NOW, CE_NOW_NOT, CE_SAME, CE_LANDS, NOW_LANDS, nowBranchOf, nowFamKey, GREEK_NOW, GR_NOW_NOT, GR_KIN, grKin, grFamKey, GR_SAME, nowFamForm,
             CACHE, CACHE_ROOTS, CACHE_KINDS, ARCHIVE_ROOTS, ZH_FAMILY, ZH_NAMES, ZH_CHARS, ZH_NOT, ZH_KO, ZH_PLACE_MOD, ZH_PLACE_NAT, ZH_PLACE_END, ZH_CITY_TAIL, ZH_STREET_WORD, ZH_PLACE_NOT, ZH_PLACE_NOT_KO, chinesePlace, ZH_WXP_FRONT, ZH_WXP_END, ZH_WXP_FAMOUS, ZH_WXP_NOT_KO, zhPlaceEra, wxPlace, zhPlaceEraHtml, koDueum, zhKoWord, copyName, ZH_XX_NAMES, isWx, ZH_WX_FAMILY, ZH_WX_GIVEN, ZH_WX_NAMES, ZH_WX_NOT, ZH_WX_NOT_KO, ZH_TITLE_FRONT, ZH_TITLE_END, ZH_TITLE_NOT, wxTitle, zhTitleOn, zhTitleOnly, titleOnlyOne, titlePiece, cachePiece, partsHidden, checkTargets, personPartsHtml, titleHtml, zhTitleHtml, zhEra, wxGiven, wxFamily, zhHangulSyllable, zhFamily, zhGiven, chineseOne, zhFamRatio, zhMergeOff, KO_SAM_FAMILY, KO_SAM_GIVEN, KO_SAM_NOT, koEra, samGiven, samRoman, KO_JO_GIVEN, KO_JO_NOT, joGiven, KO_GIVEN, KO_FAMILY, KO_PURE, KO_KINDS, pickedKoKinds, cacheNeed, KO_NAMES, koFamRatio, KO_NOT_NAMES, koRoman, koSoundScore, koreanOne, koreanPlace, koRomanPlace, koreanPurePlace, koNInsert, KO_PURE_FRONT, KO_PURE_END, KO_PURE_PLACE_NOT, KO_PURE_NOT_KINDS, pickedKoPlaceKinds, KO_PLACE_MOD, KO_PLACE_NAT, KO_PLACE_END, KO_PLACE_NOT, koMergeOff, koAltHtml, isCache, isPolish, polishRoles, foundEntry, foundKey, isFound, toggleFound, foundExportText, foundImport, foundHtml, tabsHtml, FOUND_MAX, buildPolishMessages, polishAnswers, polishOk, applyPolish, polishNames, METHODS, cacheRoots, cacheOne, cacheNames, cachePiece, cacheFamily, cacheFamilyBranch, cachePlace, royalEpithet, royalTitle, warEpithet, latinGiven, fragsHtml, aiForm, glue, sayable, soundScore,
             checkTargets, readWikiAnswer, wikiLookup, checkNames, checkHtml, checkWarns, buildCheckMessages, googleUrl,
             setResults: list => { results = list; },
