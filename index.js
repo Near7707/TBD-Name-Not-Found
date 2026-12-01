@@ -77,7 +77,7 @@
             l: { any: 'Any', short: 'Short', medium: 'Medium', long: 'Long' },
             s: { any: 'Any', soft: 'Soft', hard: 'Hard', sharp: 'Sharp', bright: 'Bright', dark: 'Dark' },
             refineBtn: 'Reshape the sound', refining: 'Reshaping…', refineCancel: 'Cancel',
-            rerollBtn: 'Swap just this name', rerolling: 'Finding another…', rerolled: '200 OK — name swapped',
+            moreBtn: 'More buttons (refine, search)', rerollBtn: 'Swap just this name', rerolling: 'Finding another…', rerolled: '200 OK — name swapped',
             r: { soft: 'Softer', hard: 'Harder', sharp: 'Sharper', bright: 'Brighter', dark: 'Darker', shorter: 'Shorter', longer: 'Longer' },
             variants: n => `200 OK — ${n} variant${n === 1 ? '' : 's'} found`,
             kind: 'Kind', detail: 'Details (optional)', otherWhat: 'Name for what?', otherPh: 'e.g. a pirate ship, a guild',
@@ -216,7 +216,7 @@
             l: { any: '상관없음', short: '짧게', medium: '보통', long: '길게' },
             s: { any: '상관없음', soft: '부드럽게', hard: '단단하게', sharp: '날카롭게', bright: '밝게', dark: '어둡게' },
             refineBtn: '소리 다듬기', refining: '다듬는 중…', refineCancel: '취소',
-            rerollBtn: '이 이름만 다시 뽑기', rerolling: '다른 이름 찾는 중…', rerolled: '200 OK — 이름 바꿈',
+            moreBtn: '버튼 더 보기 (다듬기·검색)', rerollBtn: '이 이름만 다시 뽑기', rerolling: '다른 이름 찾는 중…', rerolled: '200 OK — 이름 바꿈',
             r: { soft: '더 부드럽게', hard: '더 단단하게', sharp: '더 날카롭게', bright: '더 밝게', dark: '더 어둡게', shorter: '더 짧게', longer: '더 길게' },
             variants: n => `200 OK — 변형 ${n}개 찾음`,
             kind: '종류', detail: '자세히 (안 써도 됨)', otherWhat: '무엇의 이름?', otherPh: '예: 해적선, 길드',
@@ -6643,6 +6643,8 @@
     }
 
     // Each part of a full name: tap it to copy, 🔄 to swap just that part.
+    // v0.2.101: on phones a result row shows swap, copy and ⭐; ⋯ opens refine and search too. Kept per result while it lives.
+    const rowMoreOpen = new WeakSet();
     function piecesHtml(r) {
         if (!r.pieces || r.pieces.length < 2) return '';
         const L = T();
@@ -6845,11 +6847,14 @@
             return `<div class="tbd-row${depth ? ' tbd-variant' : ''}" data-i="${i}" style="--tbd-depth:${depth}">
                 <div class="tbd-row-main">
                     <div class="tbd-row-text">${titleHtml(r, L)}<div class="tbd-name">${depth ? '<span class="tbd-branch">↳</span>' : ''}${escapeHtml(r.name)}${reading && r.read ? `<span class="tbd-read">${escapeHtml(r.read)}</span>` : ''}${tags}</div>${koAltHtml(r, L)}${nicks}${fragsHtml(r)}${r.note ? `<div class="tbd-note">${escapeHtml(r.note)}</div>` : ''}</div>
+                    <span class="tbd-row-btns${rowMoreOpen.has(r) ? ' tbd-open' : ''}">
                     ${r.kor ? '' : `<button class="tbd-icon-btn tbd-refine${menuFor === r ? ' tbd-on' : ''}" title="${escapeHtml(L.refineBtn)}" aria-label="${escapeHtml(L.refineBtn)}"${refining ? ' disabled' : ''}><i class="fa-solid fa-wand-magic-sparkles"></i></button>`}
                     <button class="tbd-icon-btn tbd-reroll" title="${escapeHtml(L.rerollBtn)}" aria-label="${escapeHtml(L.rerollBtn)}"${refining ? ' disabled' : ''}><i class="fa-solid fa-rotate-right"></i></button>
                     <button class="tbd-icon-btn tbd-copy" title="${escapeHtml(L.copy)}" aria-label="${escapeHtml(L.copy)}"><i class="fa-regular fa-copy"></i></button>
                     <button class="tbd-icon-btn tbd-star${star ? ' tbd-on' : ''}" title="${escapeHtml(star ? L.starRemove : L.starAdd)}" aria-label="${escapeHtml(star ? L.starRemove : L.starAdd)}" aria-pressed="${star}"><i class="fa-solid fa-star"></i></button>
                     ${r.titleOnly ? '' : `<button class="tbd-icon-btn tbd-check-btn${r.check && !r.check.hidden && !r.check.quiet ? ' tbd-on' : ''}" title="${escapeHtml(L.checkBtn)}" aria-label="${escapeHtml(L.checkBtn)}"><i class="fa-solid fa-magnifying-glass"></i></button>`}
+                    ${r.kor && r.titleOnly ? '' : `<button class="tbd-icon-btn tbd-more-btn" title="${escapeHtml(L.moreBtn)}" aria-label="${escapeHtml(L.moreBtn)}" aria-expanded="${rowMoreOpen.has(r)}"><i class="fa-solid fa-ellipsis"></i></button>`}
+                    </span>
                 </div>${checkHtml(r)}${piecesHtml(r)}${menu}${working}
             </div>`;
         }).join('');
@@ -7660,7 +7665,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.100';
+    const TBD_VERSION = '0.2.101';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
@@ -8061,6 +8066,13 @@
             if (c && c.state === 'done') { c.hidden = false; c.quiet = false; renderResultsOnly(); return; }
             if (c && c.state === 'busy') { c.quiet = false; renderResultsOnly(); return; }
             checkNames([r]);
+        });
+        $doc.on('click', '#tbd_panel .tbd-more-btn', function () {
+            const r = results[Number($(this).closest('.tbd-row').data('i'))];
+            if (!r) return;
+            const open = !rowMoreOpen.has(r);
+            if (open) rowMoreOpen.add(r); else rowMoreOpen.delete(r);
+            $(this).attr('aria-expanded', String(open)).closest('.tbd-row-btns').toggleClass('tbd-open', open);
         });
         $doc.on('click', '#tbd_panel .tbd-check-ask', function () {
             const r = results[Number($(this).closest('.tbd-row').data('i'))];

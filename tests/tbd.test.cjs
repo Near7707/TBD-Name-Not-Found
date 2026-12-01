@@ -4570,3 +4570,27 @@ test('v0.2.100: Celtic Today gives real Irish and Welsh names, one land per pers
     assert.doesNotMatch(api.latEraHtml({ ...base, roots: ['celtic'] }), /아직 요즘 목록이 없어서/);
     assert.match(api.latEraHtml({ ...base, roots: ['celtic', 'greek'] }), /고대 그리스: 아직 요즘 목록이 없어서 옛날로 뽑아요/);
 });
+
+test('v0.2.101: on phones the result buttons sit on the part buttons\' line, so the fragment line is full width', () => {
+    const css = readFileSync(join(__dirname, '..', 'style.css'), 'utf8');
+    const phone = css.slice(css.indexOf('/* ---------- extras fold (v0.1.9) ---------- */'));
+    const block = phone.slice(phone.indexOf('@media (max-width: 600px)'), phone.indexOf('/* v0.2.41'));
+    assert.match(block, /\.tbd-row:not\(\.tbd-frow\) > \.tbd-row-main \{ display: contents; \}/);
+    assert.match(block, /\.tbd-row:not\(\.tbd-frow\) \.tbd-row-text \{ flex: 1 1 100%; \}/);
+    assert.match(block, /\.tbd-row:not\(\.tbd-frow\) > \.tbd-pieces \{ order: 1;/);
+    assert.match(block, /\.tbd-row:not\(\.tbd-frow\) \.tbd-row-btns \{ order: 2; display: flex; gap: 4px; margin: 6px 0 0 auto; \}/);
+    // Wide screens: the box adds nothing, the buttons stay beside the name.
+    assert.match(css, /\n\.tbd-row-btns \{ display: contents; \}/);
+    assert.match(css, /\.tbd-row-main \{ display: flex; align-items: center; gap: 6px; \}/);
+    // Result rows hold all their buttons in the box; Found rows do not have one.
+    const src = readFileSync(join(__dirname, '..', 'index.js'), 'utf8');
+    const row = src.slice(src.indexOf('<span class="tbd-row-btns'), src.indexOf('</span>\n                </div>${checkHtml(r)}'));
+    for (const c of ['tbd-refine', 'tbd-reroll', 'tbd-copy', 'tbd-star', 'tbd-check-btn']) assert.ok(row.includes(`tbd-icon-btn ${c}`), c);
+    assert.equal((src.match(/<span class="tbd-row-btns/g) || []).length, 1);
+    // ⋯ (phones only): swap, copy and ⭐ show; refine and search wait behind it unless they are on.
+    assert.ok(row.includes('tbd-icon-btn tbd-more-btn'));
+    assert.match(css, /\n\.tbd-more-btn \{ display: none; \}/);
+    assert.match(block, /\.tbd-row-btns > \.tbd-more-btn \{ display: inline-block; \}/);
+    assert.match(block, /\.tbd-row-btns:not\(\.tbd-open\) > :is\(\.tbd-refine, \.tbd-check-btn\):not\(\.tbd-on\) \{ display: none; \}/);
+    assert.ok(src.includes("moreBtn: 'More buttons (refine, search)'") && src.includes("moreBtn: '버튼 더 보기 (다듬기·검색)'"));
+});
