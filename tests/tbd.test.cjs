@@ -5175,7 +5175,7 @@ test('v0.2.108: Ukrainian, Serbian and Bulgarian Today lists are real names with
 test('v0.2.108: Slavic chips add Ukraine, Serbia and Bulgaria; the old picks give the same names as before', () => {
     const { api } = load({ lang: 'ko' });
     const base = { target: 'person', method: 'cache', roots: ['slavic'], ckinds: ['common'], rootEra: { slavic: 'now' }, parts: ['given', 'family'], gender: 'any' };
-    assert.deepEqual([...api.SLAV_LANDS], ['pl', 'cz', 'ru', 'ua', 'rs', 'bg']);
+    assert.deepEqual([...api.SLAV_LANDS].slice(0, 6), ['pl', 'cz', 'ru', 'ua', 'rs', 'bg']); // v0.2.115: Croatia and Slovakia come after
     assert.deepEqual([...api.pickedSlavLands({})], ['pl']);
     assert.deepEqual([...api.pickedSlavLands({ slavLands: ['bg', 'ua', 'xx'] })], ['ua', 'bg']);
     const LISTS = { ua: api.UKRAINIAN_NOW.ua, rs: api.SERBIAN_NOW.rs, bg: api.BULGARIAN_NOW.bg };
@@ -5211,13 +5211,13 @@ test('v0.2.108: Slavic chips add Ukraine, Serbia and Bulgaria; the old picks giv
     for (const n of api.cacheNames({ ...base, slavLands: ['rs'], parts: ['given', 'middle', 'family'] }, 10, [], seeded(77)))
         assert.ok([...LISTS.rs.m, ...LISTS.rs.f].some(x => x.t === n.pieces[1].text), n.name);
     let seen = new Set();
-    for (let b = 0; b < 30; b++) for (const n of api.cacheNames({ ...base, slavLands: [...api.SLAV_LANDS] }, 10, [], seeded(600 + b))) seen.add(n.latNow);
+    for (let b = 0; b < 30; b++) for (const n of api.cacheNames({ ...base, slavLands: ['pl', 'cz', 'ru', 'ua', 'rs', 'bg'] }, 10, [], seeded(600 + b))) seen.add(n.latNow);
     assert.deepEqual([...seen].sort(), ['bg', 'cz', 'pl', 'rs', 'ru', 'ua']);
     // Famous pairs, kin pairs, the same family twice and the same given name twice stay out over many lists.
     const NOTS = { pl: api.PL_NOW_NOT, cz: api.CZ_NOW_NOT, ru: api.RU_NOW_NOT, ua: api.UA_NOW_NOT, rs: api.RS_NOW_NOT, bg: api.BG_NOW_NOT };
     const KINS = { pl: api.plKin, cz: api.czKin, ru: api.ruKin, ua: api.uaKin, rs: api.rsKin, bg: api.bgKin };
     for (let b = 0; b < 40; b++) {
-        const lands = b % 3 === 0 ? ['ua', 'ru'] : b % 3 === 1 ? ['rs', 'bg'] : [...api.SLAV_LANDS];
+        const lands = b % 3 === 0 ? ['ua', 'ru'] : b % 3 === 1 ? ['rs', 'bg'] : ['pl', 'cz', 'ru', 'ua', 'rs', 'bg'];
         const r = api.cacheNames({ ...base, slavLands: lands, parts: ['given', 'middle', 'family'], gender: b % 2 ? 'feminine' : 'masculine' }, 20, [], seeded(5050 + b));
         const keys = [], heads = [];
         for (const n of r) {
@@ -5463,4 +5463,151 @@ test('v0.2.114: Traditional characters chip for Chinese names and places', () =>
     assert.match(api.cacheChipsHtml({ target: 'place', method: 'cache', roots: ['latin'] }), /<div id="tbd_zhpscript" hidden>/);
     const { api: en } = load({ lang: 'en' });
     assert.match(en.cacheChipsHtml(pf), /Chinese characters[\s\S]*Simplified[\s\S]*Traditional/);
+});
+
+test('v0.2.115: Croatian and Slovak Today lists are real names with the right woman form', () => {
+    const { api } = load({ lang: 'ko' });
+    const HR = api.CROATIAN_NOW.hr, SK = api.SLOVAK_NOW.sk;
+    for (const [D, m, f, fam] of [[HR, 85, 75, 90], [SK, 75, 70, 90]])
+        assert.ok(D.m.length >= m && D.f.length >= f && D.family.length >= fam, `${D.m.length} ${D.f.length} ${D.family.length}`);
+    const hrWord = /^[A-ZČĆĐŠŽ][a-zčćđšž]+$/, skWord = /^[A-ZÁÄČĎÉÍĹĽŇÓÔŔŠŤÚÝŽ][a-záäčďéíĺľňóôŕšťúýž]+$/;
+    for (const [D, word] of [[HR, hrWord], [SK, skWord]]) {
+        for (const list of [D.m, D.f, D.family]) {
+            assert.equal(new Set(list.map(x => x.t)).size, list.length);
+            for (const x of list) assert.ok(word.test(x.t) && (!x.tf || word.test(x.tf)) && x.en && x.ko && !/\(/.test(x.en) && api.LAT_FROM[x.from], JSON.stringify(x));
+        }
+        assert.ok(!D.m.some(x => D.f.some(y => y.t === x.t)));
+        const keys = D.family.map(x => api.slFamKey({ text: x.t }));
+        assert.equal(new Set(keys).size, keys.length);
+    }
+    assert.deepEqual([...api.LAT_FROM.hr], ['Croatian', '크로아티아어']);
+    assert.deepEqual([...api.LAT_FROM.sk], ['Slovak', '슬로바키아어']);
+    assert.deepEqual([...api.LAT_FROM.hu], ['Hungarian', '헝가리어']);
+    // Croatia: -ić is the same for a man and a woman.
+    assert.ok(HR.family.every(x => !x.tf));
+    // Slovakia: -ý → -á, Čierny / Biely → -a, -a and -o → -ová, the rest + -ová.
+    const fem = t => (t === 'Čierny' || t === 'Biely' ? t.slice(0, -1) + 'a' : /ý$/.test(t) ? t.slice(0, -1) + 'á' : /[ao]$/.test(t) ? t.slice(0, -1) + 'ová' : t + 'ová');
+    for (const x of SK.family) assert.equal(x.tf, fem(x.t), x.t);
+    for (const [mf, ff] of [['Horváth', 'Horváthová'], ['Hrubý', 'Hrubá'], ['Čierny', 'Čierna'], ['Šimko', 'Šimková'], ['Varga', 'Vargová'], ['Nagy', 'Nagyová'], ['Kráľ', 'Kráľová']])
+        assert.ok(SK.family.some(x => x.t === mf && x.tf === ff), mf);
+    for (const t of ['Horváth', 'Varga', 'Tóth', 'Nagy', 'Molnár']) assert.equal(SK.family.find(x => x.t === t).from, 'hu', t);
+    assert.equal(SK.family.find(x => x.t === 'Kováč').from, 'sk');
+    // No father's name: the middle name is a second given name.
+    assert.ok(!api.PATRO.hr && !api.PATRO.sk);
+    // Kin pairs.
+    for (const [g, f] of [['Marko', 'Marković'], ['Ivan', 'Ivančić'], ['Jure', 'Jurišić'], ['Šime', 'Šimunović'], ['Petar', 'Petković'], ['Ante', 'Antić']]) assert.ok(api.hrKin(g, f), g + ' ' + f);
+    for (const [g, f] of [['Lukáš', 'Lukáč'], ['Juraj', 'Ďurica'], ['Šimon', 'Šimková'], ['Ján', 'Jančo'], ['Jakub', 'Kubík'], ['Pavol', 'Pavlíková']]) assert.ok(api.skKin(g, f), g + ' ' + f);
+    assert.ok(!api.hrKin('Lucija', 'Barišić') && !api.hrKin('Domagoj', 'Jurić') && !api.skKin('Zuzana', 'Molnárová') && !api.skKin('Ľudovít', 'Hudák'));
+    for (const n of ['domagoj jurić', 'lucija barišić', 'ľudovít hudák', 'zuzana molnárová']) assert.ok(!api.HR_NOW_NOT.has(n) && !api.SK_NOW_NOT.has(n), n);
+    assert.ok(api.HR_NOW_NOT.has('luka modrić') && api.HR_NOW_NOT.has('ivan horvat') && api.SK_NOW_NOT.has('michal kováč') && api.SK_NOW_NOT.has('peter sagan'));
+    // One family across lists and spellings.
+    const fk = t => api.slFamKey({ text: t });
+    assert.equal(fk('Novak'), api.nowFamKey('pl', { text: 'Nowak' }));
+    assert.equal(fk('Nováková'), fk('Novak'));
+    assert.equal(fk('Horváthová'), fk('Horvat'));
+    assert.equal(fk('Kováč'), fk('Kovač'));
+    assert.equal(fk('Kráľová'), api.nowFamKey('pl', { text: 'Król' }));
+    assert.equal(fk('Kralj'), fk('Kráľ'));
+    assert.equal(fk('Kollár'), fk('Kolář'));
+    assert.equal(fk('Kolar'), fk('Kolář'));
+    assert.equal(fk('Hudecová'), fk('Hudcová'));
+    assert.equal(fk('Kovačević'), 'rs:kovačević');
+    assert.equal(fk('Mazúr'), api.nowFamKey('pl', { text: 'Mazur' }));
+    // The same given name across the lists.
+    const head = (c, t) => [...api.latNowHeads({ latNow: c, name: t })][0];
+    assert.equal(head('hr', 'Josip'), head('pl', 'Józef'));
+    assert.equal(head('sk', 'Jozef'), head('pl', 'Józef'));
+    assert.equal(head('sk', 'Ján'), head('pl', 'Jan'));
+    assert.equal(head('hr', 'Ivan'), head('pl', 'Jan'));
+    assert.equal(head('sk', 'Matúš'), head('pl', 'Mateusz'));
+    assert.equal(head('hr', 'Matej'), head('cz', 'Matěj'));
+    assert.equal(head('hr', 'Lucija'), head('sk', 'Lucia'));
+    assert.equal(head('sk', 'Lucia'), head('cz', 'Lucie'));
+    assert.equal(head('hr', 'Luka'), head('rs', 'Luka'));
+    assert.equal(head('sk', 'Štefan'), head('hr', 'Stjepan'));
+    assert.notEqual(head('hr', 'Mateo'), head('hr', 'Matej'));
+    // A new spelling joins a line by its first name; it is only in the new lists and only once.
+    const heads = new Set([...api.SL_SAME, ...api.SL_SAME_EAST].map(g => g.split(' ')[0]));
+    const inLines = new Set([...api.SL_SAME, ...api.SL_SAME_EAST].flatMap(g => g.split(' ')));
+    const oldNames = new Set([api.POLISH_NOW.pl, api.CZECH_NOW.cz, api.RUSSIAN_NOW.ru, api.UKRAINIAN_NOW.ua, api.SERBIAN_NOW.rs, api.BULGARIAN_NOW.bg].flatMap(D => [...D.m, ...D.f]).map(x => x.t));
+    const newNames = new Set([HR, SK].flatMap(D => [...D.m, ...D.f]).map(x => x.t));
+    const seen = new Set();
+    for (const g of api.SL_SAME_MORE) {
+        const [canon, ...rest] = g.split(' ');
+        assert.ok(heads.has(canon), canon);
+        for (const t of rest) { assert.ok(newNames.has(t) && !oldNames.has(t) && !inLines.has(t) && !seen.has(t), t); seen.add(t); }
+    }
+});
+
+test('v0.2.115: Slavic chips add Croatia and Slovakia after Bulgaria; the old picks give the same names as before', () => {
+    const { api } = load({ lang: 'ko' });
+    const base = { target: 'person', method: 'cache', roots: ['slavic'], ckinds: ['common'], rootEra: { slavic: 'now' }, parts: ['given', 'family'], gender: 'any' };
+    assert.deepEqual([...api.SLAV_LANDS], ['pl', 'cz', 'ru', 'ua', 'rs', 'bg', 'hr', 'sk']);
+    assert.deepEqual([...api.pickedSlavLands({})], ['pl']);
+    assert.deepEqual([...api.pickedSlavLands({ slavLands: ['sk', 'pl', 'hr'] })], ['pl', 'hr', 'sk']);
+    const LISTS = { hr: api.CROATIAN_NOW.hr, sk: api.SLOVAK_NOW.sk };
+    for (const c of ['hr', 'sk']) {
+        const D = LISTS[c];
+        for (const gender of ['masculine', 'feminine']) {
+            const r = api.cacheNames({ ...base, slavLands: [c], gender }, 20, [], seeded(2030));
+            assert.equal(r.length, 20);
+            for (const n of r) {
+                assert.equal(n.latNow, c);
+                const g = n.pieces[0], f = n.pieces[1];
+                assert.ok(D[gender === 'feminine' ? 'f' : 'm'].some(x => x.t === g.text), n.name);
+                const row = D.family.find(x => x.t === f.text || x.tf === f.text);
+                assert.ok(row, n.name);
+                assert.equal(f.text, gender === 'feminine' && row.tf ? row.tf : row.t, n.name);
+                assert.equal(f.branch, 'now' + c);
+            }
+        }
+        // The middle name is a second given name of the same gender.
+        for (const gender of ['masculine', 'feminine']) {
+            const g = gender === 'feminine' ? 'f' : 'm';
+            for (const n of api.cacheNames({ ...base, slavLands: [c], gender, parts: ['given', 'middle', 'family'] }, 15, [], seeded(77))) {
+                assert.ok(D[g].some(x => x.t === n.pieces[1].text), n.name);
+                assert.notEqual(n.pieces[0].text, n.pieces[1].text, n.name);
+            }
+        }
+    }
+    // A Hungarian family name of Slovakia says so on the fragments line.
+    let hu = 0;
+    for (let b = 0; b < 20 && !hu; b++) for (const n of api.cacheNames({ ...base, slavLands: ['sk'] }, 20, [], seeded(900 + b))) {
+        const row = LISTS.sk.family.find(x => x.t === n.pieces[1].text || x.tf === n.pieces[1].text);
+        if (row.from === 'hu') { assert.match(n.pieces[1].frags[0].ko, /헝가리어/, n.name); hu++; }
+    }
+    assert.ok(hu > 0);
+    const eight = [...api.SLAV_LANDS];
+    const seen = new Set();
+    for (let b = 0; b < 30; b++) for (const n of api.cacheNames({ ...base, slavLands: eight }, 10, [], seeded(600 + b))) seen.add(n.latNow);
+    assert.deepEqual([...seen].sort(), [...eight].sort());
+    // Famous pairs, kin pairs, the same family twice and the same given name twice stay out over many lists.
+    const NOTS = { pl: api.PL_NOW_NOT, cz: api.CZ_NOW_NOT, ru: api.RU_NOW_NOT, ua: api.UA_NOW_NOT, rs: api.RS_NOW_NOT, bg: api.BG_NOW_NOT, hr: api.HR_NOW_NOT, sk: api.SK_NOW_NOT };
+    const KINS = { pl: api.plKin, cz: api.czKin, ru: api.ruKin, ua: api.uaKin, rs: api.rsKin, bg: api.bgKin, hr: api.hrKin, sk: api.skKin };
+    for (let b = 0; b < 45; b++) {
+        const lands = b % 3 === 0 ? ['hr', 'rs'] : b % 3 === 1 ? ['sk', 'cz', 'pl'] : eight;
+        const r = api.cacheNames({ ...base, slavLands: lands, parts: ['given', 'middle', 'family'], gender: b % 2 ? 'feminine' : 'masculine' }, 20, [], seeded(7070 + b));
+        const keys = [], heads = [];
+        for (const n of r) {
+            const g = n.pieces[0].text, m = n.pieces[1].text, f = n.pieces[2];
+            assert.ok(!NOTS[n.latNow].has(`${g} ${f.text}`.toLowerCase()) && !KINS[n.latNow](g, f.text) && !KINS[n.latNow](m, f.text), n.name);
+            keys.push(api.nowFamKey(n.latNow, f));
+            heads.push(...new Set(api.latNowHeads(n)));
+        }
+        assert.equal(new Set(keys).size, keys.length, r.map(n => n.name).join(', '));
+        assert.equal(new Set(heads).size, heads.length, r.map(n => n.name).join(', '));
+    }
+    // The chip row and the Copy all line.
+    const en = load({ lang: 'en' }).api;
+    const form = { ...base, slavLands: ['hr', 'sk'] };
+    const html = api.latEraHtml(form);
+    assert.match(html, /data-chip="slavland" data-v="hr" aria-pressed="true">크로아티아/);
+    assert.match(html, /data-chip="slavland" data-v="sk" aria-pressed="true">슬로바키아/);
+    assert.match(html, /data-chip="slavland" data-v="bg" aria-pressed="false">불가리아/);
+    assert.ok(html.indexOf('data-v="bg"') < html.indexOf('data-v="hr"') && html.indexOf('data-v="hr"') < html.indexOf('data-v="sk"'));
+    assert.match(en.latEraHtml(form), /data-v="sk" aria-pressed="true">Slovakia/);
+    assert.match(en.reviewFormLine(form), /Slavic names: Era: Today \(Croatia, Slovakia, common names\)/);
+    const r = en.cacheNames(form, 3, [], seeded(2030));
+    en.setResults(r);
+    assert.match(en.reviewText(), /real name list: (Croatia|Slovakia) today/);
 });
