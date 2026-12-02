@@ -5241,3 +5241,104 @@ test('v0.2.108: Slavic chips add Ukraine, Serbia and Bulgaria; the old picks giv
     en.setResults(r);
     assert.match(en.reviewText(), /real name list: (Ukraine|Bulgaria) today/);
 });
+
+test('v0.2.109: Japanese names (Archive) — names in use with one reading, Hangul and Hepburn, family ratio, no places, Merge as Split', () => {
+    const { api } = load({ lang: 'ko' });
+    const R = api.jpRomaji, H = k => api.jpHangul(api.jpRomaji(k));
+    // Hepburn without long marks; Hangul by the Korean rules for Japanese (외래어 표기법).
+    for (const [k, r, h] of [['たなか', 'tanaka', '다나카'], ['さとう', 'sato', '사토'], ['いのうえ', 'inoue', '이노우에'], ['おおつか', 'otsuka', '오쓰카'],
+        ['ちば', 'chiba', '지바'], ['まつもと', 'matsumoto', '마쓰모토'], ['はると', 'haruto', '하루토'], ['りゅうのすけ', 'ryunosuke', '류노스케'],
+        ['しょうた', 'shota', '쇼타'], ['ちなつ', 'chinatsu', '지나쓰'], ['かのん', 'kanon', '가논'], ['あんな', 'anna', '안나'], ['けいた', 'keita', '게이타'],
+        ['だいち', 'daichi', '다이치'], ['すい', 'sui', '스이'], ['いっせい', 'issei', '잇세이'], ['けんいち', "ken'ichi", '겐이치'], ['きょうこ', 'kyoko', '교코'], ['じゅん', 'jun', '준']]) {
+        assert.equal(R(k), r, k);
+        assert.equal(H(k), h, k);
+    }
+    // Every name and family name has a reading that turns into Hangul; no name twice; kana-only names are few.
+    const names = [...api.JP_NAMES];
+    assert.ok(names.filter(n => n.g === 'm').length >= 80 && names.filter(n => n.g === 'f').length >= 80 && names.filter(n => n.g === 'c').length >= 5);
+    assert.equal(new Set(names.map(n => n.z)).size, names.length);
+    assert.equal(new Set(names.map(n => n.g + n.k)).size, names.length);
+    assert.ok(api.JP_FAMILY.length >= 100 && new Set(api.JP_FAMILY.map(f => f.z)).size === api.JP_FAMILY.length);
+    for (const x of [...names, ...api.JP_FAMILY]) {
+        assert.match(x.k, /^[ぁ-ゖ]+$/, x.z);
+        assert.match(H(x.k), /^[가-힣]+$/, x.k);
+        assert.ok(x.en && x.ko && !/[()]/.test(x.en), x.z);
+    }
+    const kanaOnly = names.filter(n => n.z === n.k).length;
+    assert.ok(kanaOnly >= 3 && kanaOnly <= names.length / 10, String(kanaOnly));
+    const base = { target: 'person', method: 'cache', roots: ['japanese'], parts: ['given', 'family'], ckinds: ['common'] };
+    for (let b = 0; b < 10; b++) {
+        for (const gender of ['masculine', 'feminine']) {
+            const list = api.cacheNames({ ...base, gender }, 20, [], seeded(2030 + b));
+            assert.equal(list.length, 20);
+            // One list: one family name, one reading of a given name.
+            assert.equal(new Set(list.map(n => n.kor.famR)).size, 20);
+            assert.equal(new Set(list.map(n => n.kor.givenH)).size, 20);
+            for (const n of list) {
+                const k = n.kor;
+                assert.ok(k.jp && n.root === 'japanese');
+                const rec = names.find(x => x.z === k.givenZ);
+                assert.ok(rec && (rec.g === 'c' || rec.g === (gender === 'masculine' ? 'm' : 'f')), k.givenZ);
+                assert.ok(![...k.famZ].some(c => k.givenZ.includes(c)), k.hanja);
+                assert.ok(!api.JP_NOT.has(k.famZ + k.givenZ), k.hanja);
+                assert.equal(n.name, k.hangul);
+                assert.equal(k.hangul, `${k.famH} ${k.givenH}`);
+                assert.equal(k.hanja, `${k.famZ} ${k.givenZ}`);
+                assert.match(k.roman, /^[A-Z][a-z']+ [A-Z][a-z']+$/);
+                assert.match(k.kana, /^[ぁ-ゖ]+ [ぁ-ゖ]+$/);
+                // The reading goes with the whole given name; the meaning is in the fragment.
+                const g = n.pieces.find(p => p.role === 'given');
+                assert.equal(g.frags.length, 1);
+                assert.equal(g.frags[0].t, k.givenZ);
+            }
+        }
+    }
+    // Underneath: the characters and the kana; no Korean reading line.
+    const one = api.cacheNames(base, 1, [], seeded(5))[0];
+    const alt = api.koAltHtml(one);
+    assert.ok(alt.includes(`data-v="${one.kor.hanja}"`) && alt.includes(`data-v="${one.kor.kana}"`) && !alt.includes('tbd-kdok'));
+    assert.equal(api.copyName(one), one.name);
+    assert.ok(api.reviewText([one], base).includes(`${one.kor.hanja} · ${one.kor.kana} · ${one.kor.roman} · ${one.kor.hangul}`));
+    assert.deepEqual([...api.checkTargets(one, 'ko')].map(t => t.wiki + ':' + t.text), ['ja:' + one.kor.famZ + one.kor.givenZ]);
+    const fe = api.foundEntry(one);
+    assert.ok(fe.kor && fe.kor.jp && fe.kor.kana === one.kor.kana && fe.root === 'japanese');
+    // English screen: Hepburn, family name first.
+    const en = load({ lang: 'en' }).api;
+    const e = en.cacheNames(base, 3, [], seeded(9))[0];
+    assert.equal(e.name, e.kor.roman);
+    assert.equal(e.pieces[0].text, e.kor.famR);
+    assert.match(en.reviewFormLine(base), /Japanese names: family names: Balanced/);
+    // Given name only.
+    const solo = api.cacheNames({ ...base, parts: ['given'] }, 10, [], seeded(5));
+    assert.ok(solo.every(n => !n.pieces && n.frags.length === 1 && !n.kor.famZ && n.name === n.kor.givenH));
+    // Family ratio: like real life gives the top five more often than even; a typed family name in any writing.
+    const top = r => { let k = 0; for (let b = 0; b < 10; b++) for (const n of api.cacheNames({ ...base, jpFamRatio: r }, 20, [], seeded(400 + b))) if (['佐藤', '鈴木', '高橋', '田中', '伊藤'].includes(n.kor.famZ)) k++; return k; };
+    assert.ok(top('real') > top('even') + 10, `${top('real')} ${top('even')}`);
+    assert.equal(api.jpFamRatio({}), 'mid');
+    for (const w of ['田中', 'たなか', 'tanaka', '다나카']) assert.equal(api.jpFamily(seeded(1), w).z, '田中', w);
+    const fixed = api.cacheNames({ ...base, fixedFamily: '田中' }, 5, [], seeded(3));
+    assert.ok(fixed.every(n => n.kor.famZ === '田中'));
+    // 🔄 on one part keeps it Japanese and keeps the other part.
+    const src = api.cacheNames({ ...base, gender: 'feminine' }, 1, [], seeded(3))[0];
+    const piece = api.cachePiece(src, 0, { ...base, gender: 'feminine' }, [], seeded(4));
+    assert.ok(piece && piece._kor.jp && piece._kor.givenZ === src.kor.givenZ && piece._kor.famZ !== src.kor.famZ);
+    const piece2 = api.cachePiece(src, 1, { ...base, gender: 'feminine' }, [], seeded(4));
+    assert.ok(piece2 && piece2._kor.famZ === src.kor.famZ && piece2._kor.givenZ !== src.kor.givenZ);
+    // No places yet: alone it says so; with another root only that root makes places.
+    assert.equal(api.cacheNeed({ ...base, target: 'place' }), 'jpPlace');
+    assert.match(api.cacheChipsHtml({ ...base, target: 'place' }), /id="tbd_jp_place">/);
+    const mixed = api.cacheNames({ ...base, target: 'place', roots: ['japanese', 'latin'], kind: 'any' }, 10, [], seeded(6));
+    assert.ok(mixed.length === 10 && mixed.every(n => n.root === 'latin'));
+    // Merge runs as Split, with a note; the chips show the Japanese family ratio.
+    const merge = { ...base, roots: ['japanese', 'latin'], rootMix: 'merge' };
+    assert.ok(api.jpMergeOff(merge) && !api.cacheMerge(merge));
+    const html = api.cacheChipsHtml(merge);
+    assert.match(html, /id="tbd_jp_mix">/);
+    assert.match(html, /id="tbd_jpfam">/);
+    assert.match(html, /id="tbd_jp_kind">/);
+    assert.match(html, /class="tbd-chip tbd-mix-off" data-chip="rootmix" data-v="merge"/);
+    assert.match(api.cacheChipsHtml({ ...base, parts: ['given'] }), /id="tbd_jpfam" hidden/);
+    assert.match(api.cacheChipsHtml({ ...base, roots: ['latin'] }), /id="tbd_jp_kind" hidden/);
+    const both = api.cacheNames({ ...base, roots: ['japanese', 'latin'] }, 10, [], seeded(8));
+    assert.ok(both.some(n => n.root === 'japanese') && both.some(n => n.root === 'latin'));
+});
