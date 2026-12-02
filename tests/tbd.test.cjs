@@ -5246,9 +5246,9 @@ test('v0.2.109: Japanese names (Archive) — names in use with one reading, Hang
     const { api } = load({ lang: 'ko' });
     const R = api.jpRomaji, H = k => api.jpHangul(api.jpRomaji(k));
     // Hepburn without long marks; Hangul by the Korean rules for Japanese (외래어 표기법).
-    for (const [k, r, h] of [['たなか', 'tanaka', '다나카'], ['さとう', 'sato', '사토'], ['いのうえ', 'inoue', '이노우에'], ['おおつか', 'otsuka', '오쓰카'],
-        ['ちば', 'chiba', '지바'], ['まつもと', 'matsumoto', '마쓰모토'], ['はると', 'haruto', '하루토'], ['りゅうのすけ', 'ryunosuke', '류노스케'],
-        ['しょうた', 'shota', '쇼타'], ['ちなつ', 'chinatsu', '지나쓰'], ['かのん', 'kanon', '가논'], ['あんな', 'anna', '안나'], ['けいた', 'keita', '게이타'],
+    for (const [k, r, h] of [['たなか', 'tanaka', '다나카'], ['さとう', 'sato', '사토'], ['いのうえ', 'inoue', '이노우에'], ['おおつか', 'otsuka', '오츠카'],
+        ['ちば', 'chiba', '지바'], ['まつもと', 'matsumoto', '마츠모토'], ['はると', 'haruto', '하루토'], ['りゅうのすけ', 'ryunosuke', '류노스케'],
+        ['しょうた', 'shota', '쇼타'], ['ちなつ', 'chinatsu', '지나츠'], ['かのん', 'kanon', '가논'], ['あんな', 'anna', '안나'], ['けいた', 'keita', '게이타'],
         ['だいち', 'daichi', '다이치'], ['すい', 'sui', '스이'], ['いっせい', 'issei', '잇세이'], ['けんいち', "ken'ichi", '겐이치'], ['きょうこ', 'kyoko', '교코'], ['じゅん', 'jun', '준']]) {
         assert.equal(R(k), r, k);
         assert.equal(H(k), h, k);

@@ -1757,8 +1757,8 @@
     }
     const jpCap = s => s.charAt(0).toUpperCase() + s.slice(1);
     // Hepburn (no long marks) → Hangul by the Korean rules for Japanese (외래어 표기법): ka is 가 at the start of a word
-    // and 카 after it (다나카), tsu is 쓰, ん is ㄴ under the syllable before, っ is ㅅ under it (홋카이도).
-    const JP_ONSETS = [['ch', [12, 14]], ['sh', 9], ['ts', 10], ['ky', [0, 15]], ['gy', 0], ['ny', 2], ['hy', 18], ['by', 7], ['py', 17], ['my', 6], ['ry', 5],
+    // and 카 after it (다나카), tsu is 츠 (the common spelling, not the official 쓰), ん is ㄴ under the syllable before, っ is ㅅ under it (홋카이도).
+    const JP_ONSETS = [['ch', [12, 14]], ['sh', 9], ['ts', 14], ['ky', [0, 15]], ['gy', 0], ['ny', 2], ['hy', 18], ['by', 7], ['py', 17], ['my', 6], ['ry', 5],
         ['k', [0, 15]], ['g', 0], ['s', 9], ['z', 12], ['j', 12], ['t', [3, 16]], ['d', 3], ['n', 2], ['h', 18], ['f', 18], ['b', 7], ['p', 17], ['m', 6], ['y', 11], ['r', 5], ['w', 11]];
     function jpHangul(romaji) {
         const w = String(romaji).toLowerCase().replace(/'/g, '|');
@@ -9293,7 +9293,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.109';
+    const TBD_VERSION = '0.2.110';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
