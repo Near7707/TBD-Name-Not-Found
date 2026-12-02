@@ -5358,7 +5358,8 @@ test('v0.2.112: Japanese given names keep long vowels in Hangul (유우키, 소�
         for (const n of api.cacheNames(base, 20, [], seeded(7100 + b))) {
             const k = n.kor;
             assert.equal(k.famH, '사토');
-            assert.equal(k.givenH, api.jpHangul(api.jpRomaji(k.kana.split(' ')[1], true)));
+            const gk = k.kana.split(' ')[1];
+            assert.equal(k.givenH, api.jpHangul(api.jpRomaji(gk, true).replace(/rou$/, gk.endsWith('ろう') ? 'ro' : 'rou')));
             assert.equal(k.roman, `Sato ${k.givenR}`);
             assert.doesNotMatch(k.givenR, /ou|uu|oo/i);
             assert.ok(!api.JP_NOT.has(k.hanja.replace(/ /g, '')));
@@ -5367,3 +5368,16 @@ test('v0.2.112: Japanese given names keep long vowels in Hangul (유우키, 소�
     }
     assert.ok(seenLong);
 });
+
+test('v0.2.113: a Japanese given name ending in -ro u is written 코타로, not 코타로우; other long vowels stay', () => {
+    const { api } = load({ lang: 'ko' });
+    const kotaro = api.JP_NAMES.find(n => n.k === 'こたろう');
+    assert.ok(kotaro);
+    const hit = [];
+    for (let b = 0; b < 40 && !hit.length; b++)
+        hit.push(...api.cacheNames({ target: 'person', method: 'cache', roots: ['japanese'], ckinds: ['common'], parts: ['given'], gender: 'masculine' }, 20, [], seeded(7300 + b)).filter(n => n.kor.kana === 'こたろう'));
+    assert.ok(hit.length);
+    assert.equal(hit[0].kor.givenH, '코타로');
+    assert.equal(hit[0].kor.roman, 'Kotaro');
+});
+

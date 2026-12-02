@@ -1822,7 +1822,9 @@
         return n;
     }
     function jpFinish(fam, given, g, ko) {
-        const givenR = jpCap(jpRomaji(given.k)), givenH = jpHangul(jpRomaji(given.k, true));
+        // v0.2.113: a name ending in -ろう keeps the familiar short end (코타로, like 이치로), not 코타로우.
+        const longR = jpRomaji(given.k, true).replace(/(?<=r)ou$/, given.k.endsWith('ろう') ? 'o' : 'ou');
+        const givenR = jpCap(jpRomaji(given.k)), givenH = jpHangul(longR);
         const kor = { jp: true, givenH, givenZ: given.z, givenR, stem: given.z, hangul: givenH, hanja: given.z, kana: given.k, roman: givenR, chars: [given.z] };
         const pieces = [];
         if (fam) {
@@ -9298,7 +9300,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.112';
+    const TBD_VERSION = '0.2.113';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
