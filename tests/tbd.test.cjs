@@ -4461,9 +4461,9 @@ test('v0.2.99: three more famous Scandinavian pairs, no Dongus, shorter Era note
     const ko = api.latEraHtml(base), e = en.latEraHtml(base);
     assert.match(ko, /요즘: 지금 실제로 쓰는 이름과 성이에요\. 어느 나라 이름인지는 fragments 줄에 나와요\./);
     assert.doesNotMatch(ko, /아직 요즘 목록이 없어서/);
-    assert.doesNotMatch(ko, /이탈리아|노르웨이/);
+    assert.doesNotMatch(api.latEraTipText(base), /이탈리아|노르웨이/);
     assert.match(e, /the fragments line says which country/);
-    assert.doesNotMatch(e, /Italy|Norway/);
+    assert.doesNotMatch(en.latEraTipText(base), /Italy|Norway/);
 });
 
 test('v0.2.100: Celtic Today gives real Irish and Welsh names, one land per person (Aoife Gallagher, one Jones)', () => {
@@ -4835,4 +4835,116 @@ test('v0.2.104: Slavic Today gives real Polish names, a woman gets the woman for
     assert.doesNotMatch(api.latEraHtml({ ...base, roots: all }), /아직 요즘 목록이 없어서/);
     assert.doesNotMatch(en.latEraHtml({ ...base, roots: all }), /No Today list yet/);
     assert.match(api.latEraHtml({ ...base, roots: ['slavic'] }), /어느 나라 이름인지는 fragments 줄에 나와요/);
+});
+
+test('v0.2.105: Spain and Portugal Today lists are real names with two family names (Lucia Fernandez Ruiz, Joao Pereira Costa)', () => {
+    const { api } = load({ lang: 'ko' });
+    const ES = api.SPANISH_NOW.es, PT = api.PORTUGUESE_NOW.pt;
+    assert.ok(ES.m.length >= 90 && ES.f.length >= 90 && ES.family.length >= 100, `${ES.m.length} ${ES.f.length} ${ES.family.length}`);
+    assert.ok(PT.m.length >= 85 && PT.f.length >= 80 && PT.family.length >= 100, `${PT.m.length} ${PT.f.length} ${PT.family.length}`);
+    const word = /^[A-ZÁÉÍÓÚÑÂÊÔÃÕÇ][a-záéíóúñüâêôãõç]+$/;
+    for (const D of [ES, PT]) {
+        for (const list of [D.m, D.f, D.family]) {
+            assert.equal(new Set(list.map(x => x.t)).size, list.length);
+            for (const x of list) assert.ok(word.test(x.t) && x.en && x.ko && x.from && !/\(/.test(x.en) && api.LAT_FROM[x.from], JSON.stringify(x));
+        }
+        assert.ok(!D.m.some(x => D.f.some(y => y.t === x.t)));
+        // One list never holds two spellings of one family name (Fernandez / Fernandes are one key).
+        const keys = D.family.map(x => api.ibFamKey({ text: x.t }));
+        assert.equal(new Set(keys).size, keys.length);
+    }
+    assert.deepEqual([...api.LAT_FROM.pt], ['Portuguese', '포르투갈어']);
+    assert.equal(api.ibFamKey({ text: 'Fernández' }), api.ibFamKey({ text: 'Fernandes' }));
+    assert.equal(api.ibFamKey({ text: 'López' }), api.ibFamKey({ text: 'Lopes' }));
+    assert.notEqual(api.ibFamKey({ text: 'Sanz' }), api.ibFamKey({ text: 'Sánchez' }));
+    // Every name in a same-name group is in a list.
+    const given = new Set([...ES.m, ...ES.f, ...PT.m, ...PT.f].map(x => x.t));
+    for (const g of api.IB_SAME) for (const t of g.split(' ')) assert.ok(given.has(t), t);
+    // Given name and a family name made from it are kept apart.
+    for (const [g, f] of [['Fernando', 'Fernández'], ['Gonçalo', 'Gonçalves'], ['Nuno', 'Nunes'], ['Pedro', 'Pires'], ['Diego', 'Díaz'], ['Martim', 'Martins']])
+        assert.ok(api.ibKin(g, f), g + ' ' + f);
+    assert.ok(!api.ibKin('Lucía', 'Fernández') && !api.ibKin('Mateo', 'Costa'));
+});
+
+test('v0.2.105: Latin countries chips pick the country, one per name; only Italy on keeps the old names', () => {
+    const { api } = load({ lang: 'ko' });
+    const base = { target: 'person', method: 'cache', roots: ['latin'], ckinds: ['common'], rootEra: { latin: 'now' }, parts: ['given', 'family'], gender: 'any' };
+    assert.deepEqual([...api.pickedLatLands({})], ['it']);
+    assert.deepEqual([...api.pickedLatLands({ latLands: [] })], ['it']);
+    assert.deepEqual([...api.pickedLatLands({ latLands: ['pt', 'xx', 'es'] })], ['es', 'pt']);
+    assert.equal(JSON.stringify(api.cacheNames({ ...base, latLands: ['it'] }, 10, [], seeded(2030))), JSON.stringify(api.cacheNames(base, 10, [], seeded(2030))));
+    for (const c of ['es', 'pt']) {
+        const r = api.cacheNames({ ...base, latLands: [c] }, 20, [], seeded(2030));
+        assert.ok(r.every(n => n.latNow === c && n.pieces.filter(p => p.role === 'family').length === 2), c);
+        const D = c === 'es' ? api.SPANISH_NOW.es : api.PORTUGUESE_NOW.pt;
+        for (const n of r) {
+            const fams = n.pieces.filter(p => p.role === 'family');
+            assert.ok(fams.every(p => D.family.some(x => x.t === p.text)), n.name);
+            assert.notEqual(api.ibFamKey(fams[0]), api.ibFamKey(fams[1]), n.name);
+            assert.equal(n.pieces[n.pieces.length - 1].branch, c === 'es' ? 'nowes' : 'nowpt');
+        }
+    }
+    let seen = new Set();
+    for (let b = 0; b < 30; b++) for (const n of api.cacheNames({ ...base, latLands: ['it', 'es', 'pt'] }, 10, [], seeded(500 + b))) seen.add(n.latNow);
+    assert.deepEqual([...seen].sort(), ['es', 'it', 'pt']);
+    // A family name typed in is the one people go by: first in Spain, last in Portugal.
+    for (const n of api.cacheNames({ ...base, latLands: ['es', 'pt'], fixedFamily: 'Vela' }, 20, [], seeded(2030))) {
+        const fams = n.pieces.filter(p => p.role === 'family');
+        assert.equal(fams.length, 2);
+        assert.equal((n.latNow === 'es' ? fams[0] : fams[1]).text, 'Vela', n.name);
+        assert.ok(fams.filter(p => p.fixed).length === 1);
+    }
+    // Given name only: no family names.
+    assert.ok(api.cacheNames({ ...base, parts: ['given'], latLands: ['es'] }, 10, [], seeded(2030)).every(n => !n.pieces && n.latNow === 'es'));
+    // Famous pairs, kin pairs and the same family twice stay out over many lists.
+    for (let b = 0; b < 40; b++) {
+        const r = api.cacheNames({ ...base, latLands: ['es', 'pt'], gender: b % 2 ? 'feminine' : 'masculine' }, 20, [], seeded(4040 + b));
+        const keys = [];
+        for (const n of r) {
+            const g = n.pieces[0].text, fams = n.pieces.filter(p => p.role === 'family');
+            const NOT = n.latNow === 'es' ? api.ES_NOW_NOT : api.PT_NOW_NOT;
+            assert.ok(!fams.some(f => NOT.has(`${g} ${f.text}`.toLowerCase()) || api.ibKin(g, f.text)), n.name);
+            for (const f of fams) keys.push(api.nowFamKey(n.latNow, f));
+        }
+        assert.equal(new Set(keys).size, keys.length);
+    }
+});
+
+test('v0.2.105: each of the two family names rerolls on its own, keeping the other and the country', () => {
+    const { api } = load({ lang: 'ko' });
+    const form = { target: 'person', method: 'cache', roots: ['latin'], ckinds: ['common'], rootEra: { latin: 'now' }, parts: ['given', 'family'], gender: 'feminine', latLands: ['pt'] };
+    const [n] = api.cacheNames(form, 1, [], seeded(11));
+    for (const k of [1, 2]) {
+        const out = api.latinNowPiece(n, k, [], seeded(7));
+        assert.ok(out && out.role === 'family' && out.text !== n.pieces[k].text, String(k));
+        assert.ok(api.PORTUGUESE_NOW.pt.family.some(x => x.t === out.text));
+        const other = n.pieces[3 - k];
+        assert.notEqual(api.ibFamKey(out), api.ibFamKey(other));
+    }
+    const g = api.latinNowPiece(n, 0, [], seeded(7));
+    assert.ok(api.PORTUGUESE_NOW.pt.f.some(x => x.t === g.text));
+});
+
+test('v0.2.105: Latin countries row shows under the Era row with Latin on Today, and Copy all names the countries', () => {
+    const { api } = load({ lang: 'ko' });
+    const en = load({ lang: 'en' }).api;
+    const form = { target: 'person', method: 'cache', roots: ['latin'], ckinds: ['common'], rootEra: { latin: 'now' }, latLands: ['es', 'pt'], parts: ['given', 'family'] };
+    assert.ok(api.latLandShow(form));
+    assert.ok(!api.latLandShow({ ...form, rootEra: {} }));
+    assert.ok(!api.latLandShow({ ...form, roots: ['germanic'] }));
+    assert.ok(!api.latLandShow({ ...form, target: 'place' }));
+    const html = api.latEraHtml(form);
+    assert.match(html, /id="tbd_latland"/);
+    assert.match(html, /라틴 나라 \(요즘\)/);
+    assert.match(html, /data-chip="latland" data-v="es" aria-pressed="true">스페인/);
+    assert.match(html, /data-chip="latland" data-v="it" aria-pressed="false">이탈리아/);
+    assert.match(en.latLandHtml(form), /Latin countries \(Today\)[\s\S]*Portugal[\s\S]*two family names/);
+    assert.match(api.latLandHtml({ ...form, rootEra: {} }), /id="tbd_latland" hidden/);
+    const r = en.cacheNames(form, 3, [], seeded(2030));
+    en.setResults(r);
+    const text = en.reviewText();
+    assert.match(text, /real name list: (Spain|Portugal) today/);
+    assert.ok(r.every(n => /^(Spain|Portugal) today$/.test({ nowes: 'Spain today', nowpt: 'Portugal today' }[n.pieces[n.pieces.length - 1].branch])));
+    assert.match(en.reviewFormLine(form), /Latin names: Era: Today \(Spain, Portugal, common names\)/);
+    assert.match(en.reviewFormLine({ ...form, latLands: undefined }), /Latin names: Era: Today \(Italy, common names\)/);
 });

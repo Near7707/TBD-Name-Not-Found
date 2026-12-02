@@ -111,13 +111,13 @@
             mergeOff: { place: 'Split for now: "Real places only" can\'t give place names that blend two roots.', person: 'Split for now: "Real names only" can\'t give names that blend two roots.' },
             aiRootAny: 'Any', aiRootOff: { like: 'Not used now: the "Like this" words lead.', cosmic: 'Not used now: Lovecraftian invented names stay eldritch.' },
             ck: { common: 'Common name', noble: 'Noble house', religious: 'Monastic / saint', royal: 'Royal / ruler', warrior: 'Warrior / byname', scholar: 'Scholar (Latin)' },
-            branch: { patron: "father's name", place: 'home place', dwell: 'where they lived', trade: 'trade', looks: 'looks / nickname', pure: 'native Korean', now: 'Italy today', nowde: 'Germany today', nowfr: 'France today', nowgb: 'Britain today', nowsc: 'Scandinavia today', nowscn: 'Scandinavia today (Norway)', nowscs: 'Scandinavia today (Sweden)', nowscd: 'Scandinavia today (Denmark)', nowce: 'Celtic today', nowcei: 'Celtic today (Ireland)', nowcew: 'Celtic today (Wales)', nowgr: 'Greece today', nowpl: 'Poland today', sam: 'Three Kingdoms', joseon: 'Goryeo–Joseon', wuxia: 'Wuxia', xianxia: 'Xianxia', epithet: 'Epithet', daoname: 'Dao name' },
+            branch: { patron: "father's name", place: 'home place', dwell: 'where they lived', trade: 'trade', looks: 'looks / nickname', pure: 'native Korean', now: 'Italy today', nowde: 'Germany today', nowfr: 'France today', nowgb: 'Britain today', nowsc: 'Scandinavia today', nowscn: 'Scandinavia today (Norway)', nowscs: 'Scandinavia today (Sweden)', nowscd: 'Scandinavia today (Denmark)', nowce: 'Celtic today', nowcei: 'Celtic today (Ireland)', nowcew: 'Celtic today (Wales)', nowgr: 'Greece today', nowpl: 'Poland today', nowes: 'Spain today', nowpt: 'Portugal today', sam: 'Three Kingdoms', joseon: 'Goryeo–Joseon', wuxia: 'Wuxia', xianxia: 'Xianxia', epithet: 'Epithet', daoname: 'Dao name' },
             fragments: 'fragments', cacheTag: 'ARCHIVE', cacheTip: 'Built from name fragments. No AI was used.',
             foundCache: n => `200 OK — ${n} name${n === 1 ? '' : 's'} from the archive`,
             cacheEmpty: 'No new names left in the archive for these choices. Try other roots or conditions.',
             needPick: { roots: 'Pick at least one root.', kinds: 'Pick at least one kind of name.', koreanPlace: 'Korean has no place names yet. Pick another root too.', zhPlace: 'Chinese has no place names yet. Pick another root too.', koKinds: 'Pick at least one kind of Korean name.', koPlaceKinds: 'Pick at least one kind of Korean place name.' },
             koRare: 'rare family name', koRareTip: 'Fewer than 10,000 people have this family name (2015 Korean census).',
-            koNote: { mix: 'Using Split for now: Korean names can\'t be blended with another root.', place: 'Native Korean names don\'t fit countries, cities, buildings, forts or planets; those boards use hanja names.', kind: 'The kinds of name above are for the other roots. Korean names are family + given only; middle names and special names aren\'t added.' }, koKindLabel: 'Korean names', koKind: { hanja: 'Hanja names', pure: 'Native Korean names' }, koKindTip: 'Both on: mixed.', koPlaceLabel: 'Korean places', koPlaceKind: { hanja: 'Hanja places', pure: 'Native Korean places' }, koEraLabel: 'Era', koEra: { now: 'Today', sam: 'Three Kingdoms', joseon: 'Goryeo–Joseon' }, koEraTip: { now: '', sam: 'Three Kingdoms: old family names like Eulji and Heukchi, old endings like -bu and -hui. Famous figures of the time are left out.', joseon: 'Goryeo–Joseon: hanja names like old scholar families; women get old endings like -ok, -hyang, -wol, -rye. Famous figures of the time are left out.' }, koEraPure: 'Old-era names are hanja names only, so native Korean names aren\'t used now.', zhNote: { mix: 'Using Split for now: Chinese names and places can\'t be blended with another root.', place: 'Chinese has no place names yet; place boards use the other roots.', kind: 'The kinds of name above are for the other roots. Chinese names are family + given only.' }, zhDok: 'Korean reading', zhEra: { now: 'Today', wuxia: 'Wuxia', xianxia: 'Xianxia' }, zhEraTip: { now: '', wuxia: 'Wuxia: two-character family names like Murong and Nangong, and martial-story characters for sword, wind and snow. Famous wuxia characters are left out.', xianxia: 'Xianxia: the same two-character family names, with names of immortals and cultivators (玄, 瑶, 璃, 霄). Famous xianxia characters are left out.' }, zhTitleLabel: 'Titles', zhTitle: { off: 'Off', on: 'On', only: 'Titles only' }, zhTitleTip: { wuxia: 'On: an epithet like Iron-Blood Sword above each name. Tap it to copy just the epithet.', xianxia: 'On: a Dao name like Master Clear Void above each name. Tap it to copy just the Dao name.' }, zhTitleOnlyTip: { wuxia: 'Titles only: just epithets like Iron-Blood Sword, no names. Family and given name aren\'t used.', xianxia: 'Titles only: just Dao names like Master Clear Void, no names. Family and given name aren\'t used.' }, titleKind: { wuxia: 'Epithet', xianxia: 'Dao name' }, zhPlaceEraTip: { now: '', wuxia: 'Wuxia places: martial-story names like Qingyun Valley and Luoyan Peak. About one in ten is a famous place of the genre (Mount Hua, Peach Blossom Island), kept and marked. The Korean screen shows the Korean reading.', xianxia: 'Xianxia places: immortal realms, palaces and grotto abodes. About one in ten is a famous place of myth or story (Penglai, Kunlun), kept and marked. The Korean screen shows the Korean reading.' }, famousTag: { wuxia: 'famous in wuxia', xianxia: 'famous in xianxia' }, famousTip: { real: 'A real place, well known from wuxia stories.', story: 'A place from well-known stories of the genre.', myth: 'A place from Chinese myth and legend.' }, latEraLabel: 'Era (Western roots)', latEra: { old: 'Old', now: 'Today' }, latEraTip: { old: '', now: 'Today: real names and family names people have now; the fragments line says which country. Only common names; other kinds of name stay old.' }, latEraOld: 'No Today list yet for {roots}: those stay old.', latMix: 'Using Split for now: names of today are real names and aren\'t blended with another root.', zhSound: 'Chinese sound', zhSoundTip: 'The Chinese sound written in Hangul.', zhDokTip: 'The characters read the Korean way.', zhFamLabel: 'Chinese family names', zhFamTip: { real: 'Like real life: Wang, Li, Zhang, Liu and Chen about one in three.', mid: 'Balanced: Wang, Li, Zhang, Liu and Chen about one in seven; the rest spread out.', even: 'Even: all 105 family names equally.' }, koFamLabel: 'Family names', koFam: { real: 'Like real life', mid: 'Balanced', even: 'Even' }, koFamTip: { real: 'Like real life: mostly Kim, Lee, Park; rare family names hardly ever.', mid: 'Balanced: common family names like Kim, Lee, Park about one in three; rare ones now and then.', even: 'Even: all 115 family names equally; rare ones come up often.' }, needErr: m => `400 — ${m}`,
+            koNote: { mix: 'Using Split for now: Korean names can\'t be blended with another root.', place: 'Native Korean names don\'t fit countries, cities, buildings, forts or planets; those boards use hanja names.', kind: 'The kinds of name above are for the other roots. Korean names are family + given only; middle names and special names aren\'t added.' }, koKindLabel: 'Korean names', koKind: { hanja: 'Hanja names', pure: 'Native Korean names' }, koKindTip: 'Both on: mixed.', koPlaceLabel: 'Korean places', koPlaceKind: { hanja: 'Hanja places', pure: 'Native Korean places' }, koEraLabel: 'Era', koEra: { now: 'Today', sam: 'Three Kingdoms', joseon: 'Goryeo–Joseon' }, koEraTip: { now: '', sam: 'Three Kingdoms: old family names like Eulji and Heukchi, old endings like -bu and -hui. Famous figures of the time are left out.', joseon: 'Goryeo–Joseon: hanja names like old scholar families; women get old endings like -ok, -hyang, -wol, -rye. Famous figures of the time are left out.' }, koEraPure: 'Old-era names are hanja names only, so native Korean names aren\'t used now.', zhNote: { mix: 'Using Split for now: Chinese names and places can\'t be blended with another root.', place: 'Chinese has no place names yet; place boards use the other roots.', kind: 'The kinds of name above are for the other roots. Chinese names are family + given only.' }, zhDok: 'Korean reading', zhEra: { now: 'Today', wuxia: 'Wuxia', xianxia: 'Xianxia' }, zhEraTip: { now: '', wuxia: 'Wuxia: two-character family names like Murong and Nangong, and martial-story characters for sword, wind and snow. Famous wuxia characters are left out.', xianxia: 'Xianxia: the same two-character family names, with names of immortals and cultivators (玄, 瑶, 璃, 霄). Famous xianxia characters are left out.' }, zhTitleLabel: 'Titles', zhTitle: { off: 'Off', on: 'On', only: 'Titles only' }, zhTitleTip: { wuxia: 'On: an epithet like Iron-Blood Sword above each name. Tap it to copy just the epithet.', xianxia: 'On: a Dao name like Master Clear Void above each name. Tap it to copy just the Dao name.' }, zhTitleOnlyTip: { wuxia: 'Titles only: just epithets like Iron-Blood Sword, no names. Family and given name aren\'t used.', xianxia: 'Titles only: just Dao names like Master Clear Void, no names. Family and given name aren\'t used.' }, titleKind: { wuxia: 'Epithet', xianxia: 'Dao name' }, zhPlaceEraTip: { now: '', wuxia: 'Wuxia places: martial-story names like Qingyun Valley and Luoyan Peak. About one in ten is a famous place of the genre (Mount Hua, Peach Blossom Island), kept and marked. The Korean screen shows the Korean reading.', xianxia: 'Xianxia places: immortal realms, palaces and grotto abodes. About one in ten is a famous place of myth or story (Penglai, Kunlun), kept and marked. The Korean screen shows the Korean reading.' }, famousTag: { wuxia: 'famous in wuxia', xianxia: 'famous in xianxia' }, famousTip: { real: 'A real place, well known from wuxia stories.', story: 'A place from well-known stories of the genre.', myth: 'A place from Chinese myth and legend.' }, latEraLabel: 'Era (Western roots)', latEra: { old: 'Old', now: 'Today' }, latEraTip: { old: '', now: 'Today: real names and family names people have now; the fragments line says which country. Only common names; other kinds of name stay old.' }, latEraOld: 'No Today list yet for {roots}: those stay old.', latLandLabel: 'Latin countries (Today)', latLand: { it: 'Italy', es: 'Spain', pt: 'Portugal' }, latLandTip: 'Several on: mixed. Spanish and Portuguese names have two family names.', latMix: 'Using Split for now: names of today are real names and aren\'t blended with another root.', zhSound: 'Chinese sound', zhSoundTip: 'The Chinese sound written in Hangul.', zhDokTip: 'The characters read the Korean way.', zhFamLabel: 'Chinese family names', zhFamTip: { real: 'Like real life: Wang, Li, Zhang, Liu and Chen about one in three.', mid: 'Balanced: Wang, Li, Zhang, Liu and Chen about one in seven; the rest spread out.', even: 'Even: all 105 family names equally.' }, koFamLabel: 'Family names', koFam: { real: 'Like real life', mid: 'Balanced', even: 'Even' }, koFamTip: { real: 'Like real life: mostly Kim, Lee, Park; rare family names hardly ever.', mid: 'Balanced: common family names like Kim, Lee, Park about one in three; rare ones now and then.', even: 'Even: all 115 family names equally; rare ones come up often.' }, needErr: m => `400 — ${m}`,
             polishTag: 'AI polished', polishTip: 'Built from name fragments, then the AI smoothed the sound a little. The meanings are from the archive, not the AI.',
             keptTip: 'Built from name fragments. The AI read it and left the spelling as it was; the reading and note are from the AI.',
             polishWas: 'was', polishing: 'Polishing…',
@@ -250,13 +250,13 @@
             mergeOff: { place: '지금은 Split로 뽑아요: "실제 지명만"은 두 뿌리를 섞은 지명을 줄 수 없어요.', person: '지금은 Split로 뽑아요: "실제 이름만"은 두 뿌리를 섞은 이름을 줄 수 없어요.' },
             aiRootAny: '상관없음', aiRootOff: { like: '지금은 안 써요: "비슷하게" 단어를 따라가요.', cosmic: '지금은 안 써요: 러브크래프트풍 지어낸 이름은 이질적인 이름이라서요.' },
             ck: { common: '일반 인명', noble: '귀족 가문', religious: '수도원·성인', royal: '왕족·군주', warrior: '전사·별칭', scholar: '학자 (라틴식)' },
-            branch: { patron: '아버지 이름', place: '출신 지명', dwell: '사는 곳', trade: '직업', looks: '생김새·별명', pure: '순우리말', now: '요즘 이탈리아', nowde: '요즘 독일', nowfr: '요즘 프랑스', nowgb: '요즘 영국', nowsc: '요즘 북유럽', nowscn: '요즘 북유럽 (노르웨이)', nowscs: '요즘 북유럽 (스웨덴)', nowscd: '요즘 북유럽 (덴마크)', nowce: '요즘 켈트', nowcei: '요즘 켈트 (아일랜드)', nowcew: '요즘 켈트 (웨일스)', nowgr: '요즘 그리스', nowpl: '요즘 폴란드', sam: '삼국풍', joseon: '고려·조선풍', wuxia: '무협', xianxia: '선협', epithet: '별호', daoname: '도호' },
+            branch: { patron: '아버지 이름', place: '출신 지명', dwell: '사는 곳', trade: '직업', looks: '생김새·별명', pure: '순우리말', now: '요즘 이탈리아', nowde: '요즘 독일', nowfr: '요즘 프랑스', nowgb: '요즘 영국', nowsc: '요즘 북유럽', nowscn: '요즘 북유럽 (노르웨이)', nowscs: '요즘 북유럽 (스웨덴)', nowscd: '요즘 북유럽 (덴마크)', nowce: '요즘 켈트', nowcei: '요즘 켈트 (아일랜드)', nowcew: '요즘 켈트 (웨일스)', nowgr: '요즘 그리스', nowpl: '요즘 폴란드', nowes: '요즘 스페인', nowpt: '요즘 포르투갈', sam: '삼국풍', joseon: '고려·조선풍', wuxia: '무협', xianxia: '선협', epithet: '별호', daoname: '도호' },
             fragments: 'fragments', cacheTag: 'ARCHIVE', cacheTip: '이름 조각으로 만든 이름이에요. AI는 안 썼어요.',
             foundCache: n => `200 OK — 아카이브에서 이름 ${n}개 찾음`,
             cacheEmpty: '이 조건으론 아카이브에서 새 이름을 더 못 찾았어요. 뿌리나 조건을 바꿔 보세요.',
             needPick: { roots: '뿌리를 하나 이상 골라 주세요.', kinds: '이름 종류를 하나 이상 골라 주세요.', koreanPlace: '한국 지명은 아직 없어요. 다른 뿌리도 골라 주세요.', zhPlace: '중국 지명은 아직 없어요. 다른 뿌리도 골라 주세요.', koKinds: '한국 이름 종류를 하나 이상 골라 주세요.', koPlaceKinds: '한국 지명 종류를 하나 이상 골라 주세요.' },
             koRare: '희귀 성', koRareTip: '이 성을 가진 사람이 1만 명이 안 돼요(2015년 인구주택총조사).',
-            koNote: { mix: '지금은 Split로 뽑아요: 한국 이름은 다른 뿌리와 섞을 수 없어요.', place: '나라·도시·건물·요새·행성 판에선 순우리말 지명이 안 어울려서 한자 지명으로 뽑아요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 한국 이름은 성 + 이름으로만 만들고, 미들네임·특수한 이름은 안 붙어요.' }, koKindLabel: '한국 이름', koKind: { hanja: '한자 이름', pure: '순우리말 이름' }, koKindTip: '둘 다 켜면 섞어서 뽑아요.', koPlaceLabel: '한국 지명', koPlaceKind: { hanja: '한자 지명', pure: '순우리말 지명' }, koEraLabel: '시대 느낌', koEra: { now: '요즘', sam: '삼국풍', joseon: '고려·조선풍' }, koEraTip: { now: '', sam: '삼국풍: 을지·흑치 같은 옛 성과 -부·-희 같은 옛 이름 끝. 그 시대 유명 인물 이름은 안 나와요.', joseon: '고려·조선풍: 옛 양반 이름 같은 한자 조합, 여자는 -옥·-향·-월·-례 같은 옛 끝. 그 시대 유명 인물 이름은 안 나와요.' }, koEraPure: '옛 시대 느낌은 한자 이름으로만 뽑아요. 지금은 순우리말 이름을 안 써요.', zhNote: { mix: '지금은 Split로 뽑아요: 중국 이름·지명은 다른 뿌리와 섞을 수 없어요.', place: '중국 지명은 아직 없어요. 장소 판에선 다른 뿌리만 써요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 중국 이름은 성 + 이름으로만 만들어요.' }, zhDok: '독음', zhEra: { now: '요즘', wuxia: '무협', xianxia: '선협' }, zhEraTip: { now: '', wuxia: '무협: 모용·남궁 같은 복성과 검·풍·설 같은 무협 글자. 한국어 화면에선 한국식 독음으로 크게 보이고, 복사도 독음으로 해요. 유명 무협 인물 이름은 안 나와요.', xianxia: '선협: 무협과 같은 복성에 현·요·리·소 같은 신선·수도자 느낌 이름. 한국어 화면에선 한국식 독음으로 크게 보이고, 복사도 독음으로 해요. 유명 선협 인물 이름은 안 나와요.' }, zhTitleLabel: '호 붙이기', zhTitle: { off: '안 붙임', on: '붙임', only: '호만' }, zhTitleTip: { wuxia: '붙임: 이름 위에 철혈검 같은 별호가 붙어요. 누르면 별호만 복사돼요.', xianxia: '붙임: 이름 위에 청허자 같은 도호가 붙어요. 누르면 도호만 복사돼요.' }, zhTitleOnlyTip: { wuxia: '호만: 이름 없이 철혈검 같은 별호만 뽑아요. 성·이름 칸은 안 써요.', xianxia: '호만: 이름 없이 청허자 같은 도호만 뽑아요. 성·이름 칸은 안 써요.' }, titleKind: { wuxia: '별호', xianxia: '도호' }, zhPlaceEraTip: { now: '', wuxia: '무협 지명: 청운곡·낙안봉 같은 무협풍 이름. 열에 하나쯤은 화산·도화도 같은 유명한 무협 명소가 그대로 나오고 표시가 붙어요. 한국어 화면에선 독음으로 보여요.', xianxia: '선협 지명: 신선 사는 궁·봉우리·동부 같은 이름. 열에 하나쯤은 봉래·곤륜 같은 신화·작품 속 명소가 그대로 나오고 표시가 붙어요. 한국어 화면에선 독음으로 보여요.' }, famousTag: { wuxia: '무협 명소', xianxia: '선협 명소' }, famousTip: { real: '실제 장소예요. 무협에 자주 나와요.', story: '작품 속 장소예요.', myth: '신화·전설 속 장소예요.' }, latEraLabel: '서양 뿌리 시대 느낌', latEra: { old: '옛날', now: '요즘' }, latEraTip: { old: '', now: '요즘: 지금 실제로 쓰는 이름과 성이에요. 어느 나라 이름인지는 fragments 줄에 나와요. 일반 인명만 요즘이고, 다른 이름 종류는 옛날 그대로예요.' }, latEraOld: '{roots}: 아직 요즘 목록이 없어서 옛날로 뽑아요.', latMix: '지금은 Split로 뽑아요: 요즘 이름은 실제 이름이라 다른 뿌리와 섞지 않아요.', zhSound: '중국어 소리', zhSoundTip: '중국어 소리를 한글로 적은 것이에요.', zhDokTip: '한자를 한국식으로 읽은 것이에요. 복사하면 이름 뒤 괄호에 같이 들어가요.', zhFamLabel: '중국 성 비율', zhFamTip: { real: '실제처럼: 왕·리·장·류·천이 셋에 하나쯤 나와요.', mid: '적당히: 왕·리·장·류·천이 일곱에 하나쯤, 나머지는 고르게.', even: '골고루: 105개 성을 모두 같은 비율로 뽑아요.' }, koFamLabel: '성 비율', koFam: { real: '실제처럼', mid: '적당히', even: '골고루' }, koFamTip: { real: '실제처럼: 김·이·박이 대부분이고, 희귀 성은 거의 안 나와요.', mid: '적당히: 김·이·박 같은 흔한 성이 셋에 하나쯤, 희귀 성은 가끔.', even: '골고루: 115개 성을 모두 같은 비율로 뽑아요. 희귀 성도 자주 나와요.' }, needErr: m => `400 — ${m}`,
+            koNote: { mix: '지금은 Split로 뽑아요: 한국 이름은 다른 뿌리와 섞을 수 없어요.', place: '나라·도시·건물·요새·행성 판에선 순우리말 지명이 안 어울려서 한자 지명으로 뽑아요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 한국 이름은 성 + 이름으로만 만들고, 미들네임·특수한 이름은 안 붙어요.' }, koKindLabel: '한국 이름', koKind: { hanja: '한자 이름', pure: '순우리말 이름' }, koKindTip: '둘 다 켜면 섞어서 뽑아요.', koPlaceLabel: '한국 지명', koPlaceKind: { hanja: '한자 지명', pure: '순우리말 지명' }, koEraLabel: '시대 느낌', koEra: { now: '요즘', sam: '삼국풍', joseon: '고려·조선풍' }, koEraTip: { now: '', sam: '삼국풍: 을지·흑치 같은 옛 성과 -부·-희 같은 옛 이름 끝. 그 시대 유명 인물 이름은 안 나와요.', joseon: '고려·조선풍: 옛 양반 이름 같은 한자 조합, 여자는 -옥·-향·-월·-례 같은 옛 끝. 그 시대 유명 인물 이름은 안 나와요.' }, koEraPure: '옛 시대 느낌은 한자 이름으로만 뽑아요. 지금은 순우리말 이름을 안 써요.', zhNote: { mix: '지금은 Split로 뽑아요: 중국 이름·지명은 다른 뿌리와 섞을 수 없어요.', place: '중국 지명은 아직 없어요. 장소 판에선 다른 뿌리만 써요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 중국 이름은 성 + 이름으로만 만들어요.' }, zhDok: '독음', zhEra: { now: '요즘', wuxia: '무협', xianxia: '선협' }, zhEraTip: { now: '', wuxia: '무협: 모용·남궁 같은 복성과 검·풍·설 같은 무협 글자. 한국어 화면에선 한국식 독음으로 크게 보이고, 복사도 독음으로 해요. 유명 무협 인물 이름은 안 나와요.', xianxia: '선협: 무협과 같은 복성에 현·요·리·소 같은 신선·수도자 느낌 이름. 한국어 화면에선 한국식 독음으로 크게 보이고, 복사도 독음으로 해요. 유명 선협 인물 이름은 안 나와요.' }, zhTitleLabel: '호 붙이기', zhTitle: { off: '안 붙임', on: '붙임', only: '호만' }, zhTitleTip: { wuxia: '붙임: 이름 위에 철혈검 같은 별호가 붙어요. 누르면 별호만 복사돼요.', xianxia: '붙임: 이름 위에 청허자 같은 도호가 붙어요. 누르면 도호만 복사돼요.' }, zhTitleOnlyTip: { wuxia: '호만: 이름 없이 철혈검 같은 별호만 뽑아요. 성·이름 칸은 안 써요.', xianxia: '호만: 이름 없이 청허자 같은 도호만 뽑아요. 성·이름 칸은 안 써요.' }, titleKind: { wuxia: '별호', xianxia: '도호' }, zhPlaceEraTip: { now: '', wuxia: '무협 지명: 청운곡·낙안봉 같은 무협풍 이름. 열에 하나쯤은 화산·도화도 같은 유명한 무협 명소가 그대로 나오고 표시가 붙어요. 한국어 화면에선 독음으로 보여요.', xianxia: '선협 지명: 신선 사는 궁·봉우리·동부 같은 이름. 열에 하나쯤은 봉래·곤륜 같은 신화·작품 속 명소가 그대로 나오고 표시가 붙어요. 한국어 화면에선 독음으로 보여요.' }, famousTag: { wuxia: '무협 명소', xianxia: '선협 명소' }, famousTip: { real: '실제 장소예요. 무협에 자주 나와요.', story: '작품 속 장소예요.', myth: '신화·전설 속 장소예요.' }, latEraLabel: '서양 뿌리 시대 느낌', latEra: { old: '옛날', now: '요즘' }, latEraTip: { old: '', now: '요즘: 지금 실제로 쓰는 이름과 성이에요. 어느 나라 이름인지는 fragments 줄에 나와요. 일반 인명만 요즘이고, 다른 이름 종류는 옛날 그대로예요.' }, latEraOld: '{roots}: 아직 요즘 목록이 없어서 옛날로 뽑아요.', latLandLabel: '라틴 나라 (요즘)', latLand: { it: '이탈리아', es: '스페인', pt: '포르투갈' }, latLandTip: '여러 개 켜면 섞어서 뽑아요. 스페인·포르투갈 이름은 성이 둘이에요.', latMix: '지금은 Split로 뽑아요: 요즘 이름은 실제 이름이라 다른 뿌리와 섞지 않아요.', zhSound: '중국어 소리', zhSoundTip: '중국어 소리를 한글로 적은 것이에요.', zhDokTip: '한자를 한국식으로 읽은 것이에요. 복사하면 이름 뒤 괄호에 같이 들어가요.', zhFamLabel: '중국 성 비율', zhFamTip: { real: '실제처럼: 왕·리·장·류·천이 셋에 하나쯤 나와요.', mid: '적당히: 왕·리·장·류·천이 일곱에 하나쯤, 나머지는 고르게.', even: '골고루: 105개 성을 모두 같은 비율로 뽑아요.' }, koFamLabel: '성 비율', koFam: { real: '실제처럼', mid: '적당히', even: '골고루' }, koFamTip: { real: '실제처럼: 김·이·박이 대부분이고, 희귀 성은 거의 안 나와요.', mid: '적당히: 김·이·박 같은 흔한 성이 셋에 하나쯤, 희귀 성은 가끔.', even: '골고루: 115개 성을 모두 같은 비율로 뽑아요. 희귀 성도 자주 나와요.' }, needErr: m => `400 — ${m}`,
             polishTag: 'AI 다듬음', polishTip: '이름 조각으로 만든 뒤 AI가 소리를 살짝 다듬었어요. 뜻은 AI가 아니라 아카이브 자료예요.',
             keptTip: '이름 조각으로 만든 이름이에요. AI가 보고 철자는 그대로 뒀어요. 읽는 법과 설명은 AI가 썼어요.',
             polishWas: '원래', polishing: '다듬는 중…',
@@ -3698,7 +3698,7 @@
         la: ['Latin', '라틴어'], gr: ['Greek', '그리스어'], he: ['Hebrew', '히브리어'], ge: ['Germanic', '게르만어'], it: ['Italian', '이탈리아어'],
         ar: ['Aramaic', '아람어'], ce: ['Celtic', '켈트어'], pe: ['Persian', '페르시아어'], sa: ['Sardinian', '사르데냐어'],
         de: ['German', '독일어'], no: ['Norse', '북유럽어'], sl: ['Slavic', '슬라브어'],
-        fr: ['French', '프랑스어'], es: ['Spanish', '스페인어'], eu: ['Basque', '바스크어'], ab: ['Arabic', '아랍어'], en: ['English', '영어'], pl: ['Polish', '폴란드어'],
+        fr: ['French', '프랑스어'], es: ['Spanish', '스페인어'], eu: ['Basque', '바스크어'], ab: ['Arabic', '아랍어'], en: ['English', '영어'], pl: ['Polish', '폴란드어'], pt: ['Portuguese', '포르투갈어'],
     };
     const latNowRow = s => { const [t, en, ko, from = 'it'] = s.split('|'); return { t, en, ko, from }; };
     const LATIN_NOW = {
@@ -4655,19 +4655,239 @@
     // Bartosz / Bartłomiej, Jan / Janusz, Anna / Hanna are one name in another form.
     const PL_SAME = ['Bartosz Bartłomiej', 'Jan Janusz', 'Stefan Szczepan', 'Anna Hanna', 'Maria Marianna', 'Helena Lena', 'Elżbieta Eliza Izabela',
         'Róża Rozalia', 'Łucja Lucyna'];
+    // ---------- v0.2.105: Latin "Today" — Spain and Portugal, as chips beside Italy ----------
+    // With Latin on Today, a "Latin countries" chip row picks Italy, Spain and/or Portugal (several on: one person,
+    // one country). Spanish and Portuguese names are taken whole from names people have now (INE / IRN newborn
+    // lists of recent years and grown-ups' names) and carry two family names, as on their papers: in Spain the
+    // father's then the mother's (Lucía García López), in Portugal the mother's then the father's (João Silva Costa).
+    const LAT_LANDS = ['it', 'es', 'pt'];
+    const pickedLatLands = (form = {}) => {
+        const a = Array.isArray(form.latLands) ? LAT_LANDS.filter(x => form.latLands.includes(x)) : [];
+        return a.length ? a : ['it'];
+    };
+    const ibNowRow = c => s => { const [t, en, ko, from = c] = s.split('|'); return { t, en, ko, from }; };
+    const SPANISH_NOW = {
+        es: {
+            m: [
+                'Hugo|mind, spirit|마음·정신|ge', 'Mateo|gift of God|하느님의 선물|he', 'Martín|of Mars|마르스의|la', 'Leo|lion|사자|la',
+                'Manuel|God with us|하느님이 우리와 함께|he', 'Lucas|from Lucania|루카니아 출신|gr', 'Daniel|God is my judge|하느님은 나의 심판관|he',
+                'Alejandro|defender of men|사람들을 지키는 이|gr', 'Pablo|small|작은|la', 'Álvaro|guardian of all|모두를 지키는 이|ge',
+                'Mario|of Mars, manly|마르스의·사내다운|la', 'Miguel|who is like God?|누가 하느님과 같은가|he', 'Adrián|from Hadria|하드리아 출신|la',
+                'Diego|held by the heel|발꿈치를 잡은|he', 'David|beloved|사랑받는|he', 'Marcos|of Mars|마르스의|la', 'Santiago|Saint James|성 야고보',
+                'Bruno|brown|갈색|ge', 'Javier|new house|새 집|eu', 'Gonzalo|battle|싸움|ge', 'Antonio|Roman family name|로마 가문 이름|la',
+                'Marco|of Mars|마르스의|la', 'Gael|Gael, Irish|게일 사람|ce', 'Carlos|free man|자유민|ge', 'Juan|God is gracious|하느님은 자비로우시다|he',
+                'Ángel|messenger, angel|사자(使者)·천사|gr', 'Nicolás|victory of the people|백성의 승리|gr', 'José|God will add|하느님이 더하시리라|he',
+                'Sergio|Roman family name|로마 가문 이름|la', 'Gabriel|God is my strength|하느님은 나의 힘|he', 'Jorge|farmer|농부|gr',
+                'Darío|holding the good|선을 지닌 이|pe', 'Samuel|heard by God|하느님이 들으신|he', 'Héctor|steadfast|굳건히 지키는|gr',
+                'Francisco|Frankish, free|프랑크 사람·자유로운|la', 'Rodrigo|famous ruler|이름난 통치자|ge', 'Jesús|God saves|하느님이 구원하신다|he',
+                'Jaime|held by the heel|발꿈치를 잡은|he', 'Rubén|behold, a son|보라, 아들이다|he', 'Iván|God is gracious|하느님은 자비로우시다|he',
+                'Víctor|winner|이긴 이|la', 'Guillermo|resolute protector|굳센 수호자|ge', 'Luis|famous in battle|싸움에서 이름난|ge',
+                'Pedro|rock|바위|gr', 'Rafael|God heals|하느님이 고치신다|he', 'Saúl|asked for|구해 얻은|he', 'Alberto|noble and bright|고귀하고 빛나는|ge',
+                'Raúl|wolf counsel|늑대의 지혜|ge', 'Matías|gift of God|하느님의 선물|he', 'Fernando|bold journey|대담한 여정|ge',
+                'Andrés|manly, brave|사내다운·용감한|gr', 'Alonso|noble and ready|고귀하고 준비된|ge', 'Ismael|God hears|하느님이 들으신다|he',
+                'Joel|the Lord is God|주님은 하느님|he', 'Unai|cowherd|소치기|eu', 'Teo|god|신|gr', 'Eric|ever ruler|영원한 통치자|no',
+                'Pau|small|작은|la', 'Marc|of Mars|마르스의|la', 'Jordi|farmer|농부|gr', 'Pol|small|작은|la', 'Biel|God is my strength|하느님은 나의 힘|he',
+                'Óscar|spear of God|신의 창|no', 'Enrique|ruler of the home|집안의 주인|ge', 'Ramón|wise protector|지혜로운 수호자|ge',
+                'Vicente|conquering|이기는|la', 'Joaquín|raised by God|하느님이 세우신|he', 'Eduardo|guardian of wealth|재산의 수호자|ge',
+                'Roberto|bright fame|빛나는 명성|ge', 'Ignacio|fiery|불같은|la', 'Alfonso|noble and ready|고귀하고 준비된|ge',
+                'Ricardo|strong ruler|강한 통치자|ge', 'Salvador|saviour|구원자|la', 'Emilio|eager, rival|열심인·맞수|la',
+                'Julio|Roman family name, Julius|로마 가문 이름(율리우스)|la', 'Julián|Roman family name, Julius|로마 가문 이름(율리우스)|la',
+                'Tomás|twin|쌍둥이|ar', 'Agustín|venerable|존엄한|la', 'Felipe|lover of horses|말을 사랑하는 이|gr', 'Sebastián|revered|존경받는|gr',
+                'Esteban|crown|왕관|gr', 'Lorenzo|from Laurentum|라우렌툼 출신|la', 'Marcelo|little Marcus|작은 마르쿠스|la',
+                'Ernesto|earnest|진지한|ge', 'Arturo|bear|곰|ce', 'Gregorio|watchful|깨어 있는|gr', 'Benjamín|son of the right hand|오른손의 아들|he',
+                'Cristian|follower of Christ|그리스도를 따르는 이|gr', 'Alfredo|elf counsel|요정의 지혜|en', 'Mariano|of Marius|마리우스의|la',
+                'Domingo|of the Lord|주님의|la', 'Gerardo|brave spear|용감한 창|ge', 'Leandro|lion man|사자 같은 사람|gr',
+                'Bernardo|brave as a bear|곰처럼 용감한|ge', 'Valentín|strong, healthy|굳센·건강한|la', 'Cristóbal|bearer of Christ|그리스도를 나르는 이|gr',
+                'Emiliano|of Aemilius|아이밀리우스의|la', 'Simón|he has heard|그분이 들으셨다|he', 'Elías|my God is the Lord|나의 하느님은 주님|he',
+            ].map(ibNowRow('es')),
+            f: [
+                'Sofía|wisdom|지혜|gr', 'Lucía|light|빛|la', 'Martina|of Mars|마르스의|la', 'María|Mary, Miriam|마리아(미리암)|he',
+                'Vega|meadow|초원', 'Julia|Roman family name, Julius|로마 가문 이름(율리우스)|la', 'Olivia|olive|올리브|la',
+                'Valeria|strong, healthy|굳센·건강한|la', 'Mía|mine|나의', 'Emma|whole, universal|온전한·온 세상의|ge', 'Paula|small|작은|la',
+                'Daniela|God is my judge|하느님은 나의 심판관|he', 'Carla|free woman|자유민|ge', 'Alba|dawn|새벽|la', 'Noa|movement|움직임|he',
+                'Alma|soul|영혼', 'Sara|princess|공주|he', 'Carmen|garden, Mount Carmel|정원·갈멜산|he', 'Valentina|strong, healthy|굳센·건강한|la',
+                'Claudia|Roman family name|로마 가문 이름|la', 'Jimena|old Spanish name, Ximena|옛 스페인 이름(시메나)', 'Lola|sorrows, Dolores|슬픔(돌로레스)',
+                'Aitana|a mountain in Alicante|알리칸테의 산 이름', 'Abril|April|4월|la', 'Ana|grace|은총|he', 'Triana|a quarter of Seville|세비야의 동네 이름',
+                'Elena|torch, bright|횃불·빛나는|gr', 'Adriana|from Hadria|하드리아 출신|la', 'Candela|candle|촛불|la', 'Vera|true|참된|la',
+                'Laura|laurel|월계수|la', 'Irene|peace|평화|gr', 'Alejandra|defender of men|사람들을 지키는 이|gr', 'Marina|of the sea|바다의|la',
+                'Manuela|God with us|하느님이 우리와 함께|he', 'Ainhoa|a Basque village of Our Lady|성모 마을 이름(바스크)|eu', 'Zoe|life|생명|gr',
+                'Victoria|victory|승리|la', 'Elsa|God is my oath|하느님은 나의 맹세|he', 'Nora|honour|명예|la', 'Ariadna|most holy|가장 거룩한|gr',
+                'Carlota|free woman|자유민|ge', 'Inés|pure, holy|순결한·거룩한|gr', 'Rocío|dew|이슬', 'Leire|a Basque abbey of Our Lady|성모 수도원 이름(바스크)|eu',
+                'Blanca|white|흰|ge', 'Natalia|Christmas, birth|성탄·탄생|la', 'Luna|moon|달|la', 'Andrea|brave|용감한|gr', 'Nerea|sea nymph|바다 요정|gr',
+                'Aurora|dawn|새벽|la', 'Isabel|God is my oath|하느님은 나의 맹세|he', 'Teresa|harvester|수확하는 이|gr',
+                'Cristina|follower of Christ|그리스도를 따르는 이|gr', 'Marta|lady|여주인|ar', 'Pilar|pillar, Our Lady of the Pillar|기둥(필라르 성모)|la',
+                'Dolores|sorrows|슬픔|la', 'Raquel|ewe|암양|he', 'Rosa|rose|장미|la', 'Beatriz|she who blesses|축복하는 이|la', 'Silvia|of the forest|숲의|la',
+                'Nuria|a shrine in the Pyrenees|피레네 성지 이름', 'Patricia|noble|귀족의|la', 'Montserrat|serrated mountain|톱니 모양 산',
+                'Alicia|noble kind|고귀한|ge', 'Sonia|wisdom|지혜|gr', 'Sandra|defender of men|사람들을 지키는 이|gr', 'Ángela|messenger, angel|사자(使者)·천사|gr',
+                'Susana|lily|백합|he', 'Margarita|pearl|진주|gr', 'Eva|life|생명|he', 'Esther|star|별|pe', 'Noelia|Christmas|성탄|la',
+                'Verónica|bringer of victory|승리를 가져오는 이|gr', 'Lorena|from Lorraine|로렌 출신|fr', 'Catalina|pure|순수한|gr',
+                'Mercedes|mercies|자비', 'Amparo|shelter|보살핌', 'Inmaculada|immaculate|티 없는', 'Concepción|conception|잉태(성모)',
+                'Gloria|glory|영광|la', 'Celia|heavenly|하늘의|la', 'Clara|bright, clear|맑은·밝은|la', 'Elisa|God is my oath|하느님은 나의 맹세|he',
+                'Lidia|from Lydia|리디아 출신|gr', 'Ruth|friend|벗|he', 'Rebeca|to tie|묶는|he', 'Iria|a Galician town|갈리시아 마을 이름',
+                'Olga|holy|거룩한|no', 'Ainara|swallow|제비|eu', 'Gala|from Gaul|갈리아 출신|la', 'Estrella|star|별', 'Paloma|dove|비둘기',
+            ].map(ibNowRow('es')),
+            // Most common family names in Spain (INE); a name says where it comes from when it isn't Spanish.
+            family: [
+                'García|from the old name García|옛 이름 가르시아에서|eu', 'Rodríguez|son of Rodrigo|로드리고의 아들', 'González|son of Gonzalo|곤살로의 아들',
+                'Fernández|son of Fernando|페르난도의 아들', 'López|son of Lope, wolf|로페(늑대)의 아들', 'Martínez|son of Martín|마르틴의 아들',
+                'Sánchez|son of Sancho|산초의 아들', 'Pérez|son of Pedro|페드로의 아들', 'Gómez|son of Gome|고메의 아들', 'Martín|Martin|마르틴',
+                'Jiménez|son of Jimeno|히메노의 아들', 'Hernández|son of Hernando|에르난도의 아들', 'Ruiz|son of Ruy|루이의 아들', 'Díaz|son of Diego|디에고의 아들',
+                'Moreno|dark-haired|거무스름한', 'Muñoz|son of Muño|무뇨의 아들', 'Álvarez|son of Álvaro|알바로의 아들', 'Romero|pilgrim to Rome|로마 순례자',
+                'Gutiérrez|son of Gutierre|구티에레의 아들', 'Alonso|noble and ready|고귀하고 준비된', 'Navarro|from Navarre|나바라 출신', 'Torres|towers|탑들',
+                'Domínguez|son of Domingo|도밍고의 아들', 'Ramos|branches|나뭇가지들', 'Vázquez|son of Vasco|바스코의 아들', 'Ramírez|son of Ramiro|라미로의 아들',
+                'Gil|Giles|힐(옛 이름)', 'Serrano|from the hills|산골 사람', 'Morales|mulberry trees|뽕나무들', 'Molina|mill|방앗간', 'Blanco|white|흰',
+                'Suárez|son of Suero|수에로의 아들', 'Castro|fort|성채', 'Delgado|slender|마른', 'Ortiz|son of Orti|오르티의 아들', 'Marín|of the sea|바다의',
+                'Rubio|blond|금발', 'Núñez|son of Nuño|누뇨의 아들', 'Medina|town|도시|ab', 'Sanz|son of Sancho|산초의 아들', 'Castillo|castle|성',
+                'Iglesias|churches|교회들', 'Cortés|courteous|예의 바른', 'Garrido|handsome|멋진', 'Santos|saints|성인들', 'Guerrero|warrior|전사',
+                'Lozano|lively, proud|씩씩한', 'Cano|grey-haired|흰머리의', 'Cruz|cross|십자가', 'Méndez|son of Mendo|멘도의 아들', 'Flores|flowers|꽃들',
+                'Prieto|dark|검은', 'Herrera|ironworks|대장간', 'Peña|crag|바위 벼랑', 'León|lion, from León|사자·레온 출신', 'Márquez|son of Marcos|마르코스의 아들',
+                'Cabrera|goat pasture|염소 치는 곳', 'Gallego|from Galicia|갈리시아 사람', 'Calvo|bald|대머리', 'Vidal|of life|생명의', 'Campos|fields|들판',
+                'Vega|meadow|초원', 'Fuentes|springs|샘들', 'Carrasco|holm oak|떡갈나무', 'Reyes|kings|왕들', 'Caballero|knight|기사', 'Nieto|grandson|손자',
+                'Aguilar|eagle place|독수리 사는 곳', 'Pascual|of Easter|부활절의', 'Herrero|smith|대장장이', 'Hidalgo|nobleman|하급 귀족',
+                'Montero|huntsman|사냥꾼', 'Ibáñez|son of Ibán|이반의 아들', 'Ferrer|smith|대장장이', 'Durán|enduring|오래가는', 'Vicente|conquering|이기는|la',
+                'Benítez|son of Benito|베니토의 아들', 'Mora|blackberry|오디', 'Arias|from the old name Arias|옛 이름 아리아스에서', 'Vargas|sloping meadows|비탈 풀밭',
+                'Carmona|from Carmona|카르모나 출신', 'Crespo|curly-haired|곱슬머리', 'Román|Roman|로마 사람', 'Pastor|shepherd|목자', 'Soto|grove|작은 숲',
+                'Velasco|little crow|작은 까마귀|eu', 'Soler|sunny place|볕 드는 곳', 'Parra|grapevine|포도덩굴', 'Esteban|crown|왕관|gr', 'Bravo|fierce|용맹한',
+                'Gallardo|gallant|늠름한', 'Rojas|red lands|붉은 땅', 'Figueroa|fig tree|무화과나무', 'Salazar|old hall|옛 저택|eu', 'Mendoza|cold mountain|차가운 산|eu',
+                'Aguirre|open place|탁 트인 곳|eu', 'Robles|oaks|떡갈나무들', 'Ríos|rivers|강들', 'Paredes|walls|담벼락들', 'Escobar|broom thicket|금작화 덤불',
+                'Rivera|riverbank|강가', 'Valle|valley|골짜기', 'Miranda|viewpoint|전망 좋은 곳', 'Bermúdez|son of Bermudo|베르무도의 아들', 'Pardo|grey-brown|잿빛 갈색',
+                'Quintero|tenant farmer|소작농', 'Cuesta|slope|비탈', 'Toledo|from Toledo|톨레도 출신', 'Bueno|good|착한', 'Lara|from Lara|라라 출신',
+                'Salinas|salt pans|소금밭', 'Rincón|corner|모퉁이',
+            ].map(ibNowRow('es')),
+        },
+    };
+    const PORTUGUESE_NOW = {
+        pt: {
+            m: [
+                'Francisco|Frankish, free|프랑크 사람·자유로운|la', 'Lourenço|from Laurentum|라우렌툼 출신|la', 'Tomás|twin|쌍둥이|ar', 'Vicente|conquering|이기는|la',
+                'João|God is gracious|하느님은 자비로우시다|he', 'Duarte|guardian of wealth|재산의 수호자|en', 'Afonso|noble and ready|고귀하고 준비된|ge',
+                'Gabriel|God is my strength|하느님은 나의 힘|he', 'Miguel|who is like God?|누가 하느님과 같은가|he', 'Santiago|Saint James|성 야고보',
+                'Martim|of Mars|마르스의|la', 'Salvador|saviour|구원자|la', 'Rodrigo|famous ruler|이름난 통치자|ge', 'Gustavo|staff of the gods|신들의 지팡이|no',
+                'Guilherme|resolute protector|굳센 수호자|ge', 'Lucas|from Lucania|루카니아 출신|gr', 'Rafael|God heals|하느님이 고치신다|he', 'Gonçalo|battle|싸움|ge',
+                'Pedro|rock|바위|gr', 'Diogo|held by the heel|발꿈치를 잡은|he', 'Simão|he has heard|그분이 들으셨다|he', 'Manuel|God with us|하느님이 우리와 함께|he',
+                'Henrique|ruler of the home|집안의 주인|ge', 'Leonardo|brave as a lion|사자처럼 용감한|ge', 'Dinis|of Dionysus|디오니소스의|gr',
+                'Tiago|held by the heel|발꿈치를 잡은|he', 'Benjamim|son of the right hand|오른손의 아들|he', 'Mateus|gift of God|하느님의 선물|he',
+                'David|beloved|사랑받는|he', 'Bernardo|brave as a bear|곰처럼 용감한|ge', 'Isaac|he laughs|웃는 이|he', 'Samuel|heard by God|하느님이 들으신|he',
+                'Matias|gift of God|하느님의 선물|he', 'António|Roman family name|로마 가문 이름|la', 'José|God will add|하느님이 더하시리라|he',
+                'Luís|famous in battle|싸움에서 이름난|ge', 'Carlos|free man|자유민|ge', 'Paulo|small|작은|la', 'Jorge|farmer|농부|gr',
+                'Rui|famous ruler, Rodrigo|이름난 통치자(로드리구)|ge', 'Nuno|old Iberian name Nuno|옛 이베리아 이름 누누', 'Ricardo|strong ruler|강한 통치자|ge',
+                'Fernando|bold journey|대담한 여정|ge', 'Joaquim|raised by God|하느님이 세우신|he', 'Mário|of Mars, manly|마르스의·사내다운|la',
+                'Bruno|brown|갈색|ge', 'André|manly, brave|사내다운·용감한|gr', 'Vítor|winner|이긴 이|la', 'Daniel|God is my judge|하느님은 나의 심판관|he',
+                'Sérgio|Roman family name|로마 가문 이름|la', 'Hugo|mind, spirit|마음·정신|ge', 'Fábio|bean grower, Fabius|콩 농사꾼(파비우스)|la',
+                'Filipe|lover of horses|말을 사랑하는 이|gr', 'Marco|of Mars|마르스의|la', 'Alexandre|defender of men|사람들을 지키는 이|gr',
+                'Armando|army man|군대의 사람|ge', 'Artur|bear|곰|ce', 'Álvaro|guardian of all|모두를 지키는 이|ge', 'Eduardo|guardian of wealth|재산의 수호자|ge',
+                'Jaime|held by the heel|발꿈치를 잡은|he', 'Raul|wolf counsel|늑대의 지혜|ge', 'Xavier|new house|새 집|eu', 'Domingos|of the Lord|주님의|la',
+                'Augusto|venerable|존엄한|la', 'Abel|breath|숨결|he', 'Valter|ruler of the army|군대의 통치자|ge', 'Leonel|little lion|작은 사자|la',
+                'Renato|reborn|다시 태어난|la', 'Sebastião|revered|존경받는|gr', 'Gil|Giles|질(옛 이름)|gr', 'Emanuel|God with us|하느님이 우리와 함께|he',
+                'Caetano|from Gaeta|가에타 출신|la', 'Óscar|spear of God|신의 창|no', 'Vasco|Basque|바스크 사람|eu', 'Amadeu|loves God|하느님을 사랑하는|la',
+                'Teodoro|gift of God|하느님의 선물|gr', 'Gaspar|treasurer|보물 관리인|pe', 'Adriano|from Hadria|하드리아 출신|la',
+                'Júlio|Roman family name, Julius|로마 가문 이름(율리우스)|la', 'Ivo|yew|주목나무|ge', 'César|Caesar|카이사르|la', 'Rúben|behold, a son|보라, 아들이다|he',
+                'Fausto|lucky|행운의|la', 'Luciano|light|빛|la', 'Hélio|sun|태양|gr', 'Valentim|strong, healthy|굳센·건강한|la', 'Ângelo|messenger, angel|사자(使者)·천사|gr',
+                'Germano|brother|형제|la', 'Inácio|fiery|불같은|la', 'Leandro|lion man|사자 같은 사람|gr', 'Emílio|eager, rival|열심인·맞수|la', 'Patrício|noble|귀족의|la',
+            ].map(ibNowRow('pt')),
+            f: [
+                'Maria|Mary, Miriam|마리아(미리암)|he', 'Alice|noble kind|고귀한|ge', 'Benedita|blessed|축복받은|la', 'Matilde|mighty in battle|싸움에 강한|ge',
+                'Leonor|old royal name, Eleanor|옛 왕비 이름(엘레오노르)', 'Carolina|free woman|자유민|ge', 'Aurora|dawn|새벽|la',
+                'Camila|helper at the rites|제사를 돕는 아이|la', 'Margarida|pearl|진주|gr', 'Beatriz|she who blesses|축복하는 이|la',
+                'Francisca|Frankish, free|프랑크 사람·자유로운|la', 'Constança|steadfast|한결같은|la', 'Madalena|from Magdala|막달라 출신|he',
+                'Clara|bright, clear|맑은·밝은|la', 'Inês|pure, holy|순결한·거룩한|gr', 'Ana|grace|은총|he', 'Laura|laurel|월계수|la', 'Sofia|wisdom|지혜|gr',
+                'Helena|torch, bright|횃불·빛나는|gr', 'Íris|rainbow|무지개|gr', 'Joana|God is gracious|하느님은 자비로우시다|he',
+                'Mafalda|mighty in battle|싸움에 강한|ge', 'Pilar|pillar|기둥|la', 'Eva|life|생명|he', 'Rita|pearl, Margarita|진주(마르가리타)|gr',
+                'Teresa|harvester|수확하는 이|gr', 'Vitória|victory|승리|la', 'Júlia|Roman family name, Julius|로마 가문 이름(율리우스)|la', 'Diana|divine|신성한|la',
+                'Mia|mine|나의', 'Olívia|olive|올리브|la', 'Gabriela|God is my strength|하느님은 나의 힘|he', 'Isabel|God is my oath|하느님은 나의 맹세|he',
+                'Fernanda|bold journey|대담한 여정|ge', 'Rosa|rose|장미|la', 'Cristina|follower of Christ|그리스도를 따르는 이|gr',
+                'Sandra|defender of men|사람들을 지키는 이|gr', 'Paula|small|작은|la', 'Sónia|wisdom|지혜|gr', 'Patrícia|noble|귀족의|la', 'Susana|lily|백합|he',
+                'Marta|lady|여주인|ar', 'Catarina|pure|순수한|gr', 'Sara|princess|공주|he', 'Filipa|lover of horses|말을 사랑하는 이|gr', 'Andreia|brave|용감한|gr',
+                'Cláudia|Roman family name|로마 가문 이름|la', 'Daniela|God is my judge|하느님은 나의 심판관|he', 'Vanessa|a name made by a poet|시인이 지은 이름|en',
+                'Raquel|ewe|암양|he', 'Lúcia|light|빛|la', 'Fátima|Our Lady of Fátima|파티마(성모 발현지)|ab', 'Conceição|conception|잉태(성모)',
+                'Graça|grace|은총', 'Manuela|God with us|하느님이 우리와 함께|he', 'Luísa|famous in battle|싸움에서 이름난|ge', 'Carla|free woman|자유민|ge',
+                'Célia|heavenly|하늘의|la', 'Elisa|God is my oath|하느님은 나의 맹세|he', 'Glória|glory|영광|la', 'Irene|peace|평화|gr',
+                'Lurdes|Our Lady of Lourdes|루르드 성모|fr', 'Natália|Christmas, birth|성탄·탄생|la', 'Rosário|rosary|묵주', 'Sílvia|of the forest|숲의|la',
+                'Vera|true|참된|la', 'Alexandra|defender of men|사람들을 지키는 이|gr', 'Bárbara|foreign|이방인|gr', 'Adriana|from Hadria|하드리아 출신|la',
+                'Mariana|of Marius|마리우스의|la', 'Amélia|work|일|ge', 'Cecília|Roman family name|로마 가문 이름|la', 'Luz|light|빛', 'Estela|star|별|la',
+                'Lívia|Roman family name|로마 가문 이름|la', 'Noémia|pleasant|상냥한|he', 'Odete|wealth|재산|ge', 'Violeta|violet|제비꽃|la',
+                'Ema|whole, universal|온전한·온 세상의|ge', 'Carmo|Mount Carmel|갈멜산(성모)|he', 'Dulce|sweet|달콤한|la', 'Elsa|God is my oath|하느님은 나의 맹세|he',
+                'Judite|woman of Judea|유다 여인|he', 'Ester|star|별|pe', 'Salomé|peace|평화|he', 'Branca|white|흰|ge', 'Leonilde|lion battle|사자의 싸움|ge',
+            ].map(ibNowRow('pt')),
+            // Most common family names in Portugal.
+            family: [
+                'Silva|forest|숲|la', 'Santos|saints|성인들', 'Ferreira|ironworks|대장간', 'Pereira|pear tree|배나무', 'Oliveira|olive tree|올리브나무',
+                'Costa|coast|해안', 'Rodrigues|son of Rodrigo|로드리구의 아들', 'Martins|son of Martim|마르팅의 아들', 'Jesus|Jesus|예수',
+                'Sousa|from the river Sousa|소자강 출신', 'Fernandes|son of Fernando|페르난두의 아들', 'Gonçalves|son of Gonçalo|곤살루의 아들',
+                'Gomes|son of Gome|고메의 아들', 'Lopes|son of Lopo, wolf|로푸(늑대)의 아들', 'Marques|son of Marcos|마르쿠스의 아들', 'Alves|son of Álvaro|알바루의 아들',
+                'Almeida|the plateau|평평한 땅|ab', 'Ribeiro|stream|시냇가', 'Pinto|chick|병아리', 'Carvalho|oak|떡갈나무', 'Teixeira|yew grove|주목 숲',
+                'Moreira|mulberry tree|뽕나무', 'Correia|leather strap|가죽끈', 'Mendes|son of Mendo|멘두의 아들', 'Nunes|son of Nuno|누누의 아들',
+                'Soares|son of Soeiro|소에이루의 아들', 'Vieira|scallop|가리비', 'Monteiro|huntsman|사냥꾼', 'Cardoso|thistle field|엉겅퀴 밭', 'Rocha|rock|바위',
+                'Neves|snows, Our Lady of the Snows|눈(설지 성모)', 'Coelho|rabbit|토끼', 'Cruz|cross|십자가', 'Cunha|wedge|쐐기', 'Pires|son of Pedro|페드루의 아들',
+                'Ramos|branches|나뭇가지들', 'Reis|kings|왕들', 'Simões|son of Simão|시망의 아들', 'Antunes|son of António|안토니우의 아들', 'Matos|thickets|덤불들',
+                'Fonseca|dry spring|마른 샘', 'Machado|axe|도끼', 'Araújo|from Araújo|아라우주 출신', 'Tavares|from Tavares|타바르스 출신',
+                'Lourenço|from Laurentum|라우렌툼 출신|la', 'Castro|fort|성채', 'Figueiredo|fig grove|무화과 숲', 'Azevedo|holly grove|호랑가시나무 숲',
+                'Freitas|broken stones|부서진 돌들', 'Batista|baptist|세례자|gr', 'Henriques|son of Henrique|엔히크의 아들', 'Barros|clay|진흙',
+                'Brito|from Brito|브리투 출신', 'Paiva|from the river Paiva|파이바강 출신', 'Dias|son of Diogo|디오구의 아들', 'Faria|from Faria|파리아 출신',
+                'Morais|mulberry trees|뽕나무들', 'Nascimento|birth, Christmas|탄생(성탄)', 'Garcia|from the old name García|옛 이름 가르시아에서|eu',
+                'Domingues|son of Domingos|도밍구스의 아들', 'Abreu|from Abreu|아브레우 출신', 'Leite|milk|우유', 'Valente|brave|용감한', 'Torres|towers|탑들',
+                'Campos|fields|들판', 'Pinheiro|pine tree|소나무', 'Moura|from Moura|모라 출신', 'Cabral|goat pasture|염소 치는 곳', 'Vaz|son of Vasco|바스쿠의 아들',
+                'Guerreiro|warrior|전사', 'Andrade|from Andrade|안드라드 출신', 'Duarte|guardian of wealth|재산의 수호자|en', 'Esteves|son of Estêvão|에스테방의 아들',
+                'Magalhães|from Magalhães|마갈량이스 출신', 'Miranda|viewpoint|전망 좋은 곳', 'Sá|hall|저택', 'Branco|white|흰', 'Leal|loyal|충직한',
+                'Melo|from Melo|멜루 출신', 'Bastos|thick, dense|빽빽한', 'Viana|from Viana|비아나 출신', 'Freire|friar|수도사', 'Brandão|torch|횃불',
+                'Loureiro|laurel tree|월계수', 'Medeiros|from Medeiros|메데이루스 출신', 'Lima|from the river Lima|리마강 출신', 'Macedo|from Macedo|마세두 출신',
+                'Jorge|farmer|농부|gr', 'Sequeira|dry land|메마른 땅', 'Mota|mound|흙둔덕', 'Couto|enclosed land|울타리 친 땅',
+                'Vasconcelos|from Vasconcelos|바스콘셀루스 출신', 'Rebelo|rebel|반항아', 'Gaspar|treasurer|보물 관리인|pe', 'Carneiro|ram|숫양',
+                'Borges|townsman|읍내 사람', 'Pinho|pine|소나무', 'Calado|silent|과묵한', 'Guimarães|from Guimarães|기마랑이스 출신',
+                'Coutinho|little enclosure|작은 울타리 땅', 'Peixoto|little fish|작은 물고기', 'Seixas|pebbles|조약돌들', 'Rosa|rose|장미|la', 'Salgado|salty|짠',
+                'Quaresma|Lent|사순절', 'Assunção|Assumption|성모 승천', 'Frade|friar|수도사', 'Fragoso|rocky|바위투성이',
+            ].map(ibNowRow('pt')),
+        },
+    };
+    // Real people (and the stock "Juan Pérez", "José da Silva") are left out: a given name with either family name, or both.
+    const ES_NOW_NOT = new Set(['Juan Pérez', 'Penélope Cruz', 'Antonio Banderas', 'Rafael Nadal', 'Fernando Alonso', 'Pablo Picasso', 'Salvador Dalí',
+        'Enrique Iglesias', 'Julio Iglesias', 'Andrés Iniesta', 'Sergio Ramos', 'Fernando Torres', 'Carlos Alcaraz', 'Pedro Sánchez', 'Mariano Rajoy',
+        'Pedro Almodóvar', 'Javier Bardem', 'Carlos Sainz', 'Pau Gasol', 'Marc Gasol', 'Iker Casillas', 'David Villa', 'Alejandro Sanz', 'Pablo Alborán',
+        'Lola Flores', 'Rocío Jurado', 'Francisco Franco', 'Felipe González', 'Miguel Indurain', 'Alberto Contador', 'Carolina Marín', 'Arantxa Sánchez',
+        'Sergio García', 'Raúl González', 'Fernando Hierro', 'Xavi Hernández', 'Jordi Alba', 'David Silva', 'Álvaro Morata', 'Diego Velázquez',
+        'Federico García', 'Plácido Domingo', 'José Carreras', 'Montserrat Caballé', 'Paz Vega', 'Mario Casas', 'Belén Rueda', 'Pedro Pérez',
+        'Antonio Machado', 'Miguel Hernández', 'Isabel Díaz', 'Santiago Abascal', 'Pablo Iglesias', 'Albert Rivera'].map(n => n.toLowerCase()));
+    const PT_NOW_NOT = new Set(['José Silva', 'João Silva', 'José Mourinho', 'Luís Figo', 'Rui Costa', 'João Félix', 'Bernardo Silva', 'Bruno Fernandes',
+        'Rúben Dias', 'Fernando Pessoa', 'José Saramago', 'Amália Rodrigues', 'António Costa', 'Marcelo Rebelo', 'Ana Moura', 'Nuno Gomes', 'Ricardo Quaresma',
+        'João Moutinho', 'Gonçalo Ramos', 'António Guterres', 'Mário Soares', 'Vasco Gama', 'Fernão Magalhães', 'João Cancelo', 'Rui Patrício',
+        'Ricardo Carvalho', 'André Silva', 'Paulo Futre', 'Jorge Jesus', 'Fernando Santos', 'Rosa Mota', 'Carlos Lopes', 'Fernanda Ribeiro',
+        'Telma Monteiro', 'Daniela Ruah', 'Joaquim Almeida', 'Salvador Sobral', 'Dulce Pontes', 'Luís Camões', 'Manoel Oliveira', 'Marcelo Caetano',
+        'José Sócrates', 'Pedro Passos', 'Aníbal Silva', 'Pedro Cabral', 'Nuno Mendes', 'Diogo Dalot', 'Rafael Leão', 'Pedro Neto'].map(n => n.toLowerCase()));
+    // Spanish and Portuguese spellings of one family name are one name in a list (Fernández / Fernandes, López / Lopes).
+    const ibPlain = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const ibFamKey = p => 'ib:' + ibPlain(p.text).replace(/z$/, 's');
+    // A given name and a family name made from it read like a joke (Fernando Fernández, Nuno Nunes): kept apart.
+    const IB_KIN = ['Fernando Fernanda : fernand', 'Rodrigo Rui : rodrig', 'Gonzalo Gonçalo : gonzal goncal', 'Martín Martim Martina : martin',
+        'Pedro : perez pires', 'Diego Diogo : diaz dias', 'Álvaro : alvarez alves', 'Domingo Domingos : doming', 'Marcos Marco : marquez marques',
+        'Enrique Henrique : henriqu', 'Nuno : nunes nunez', 'Lorenzo Lourenço : lorenz louren', 'Esteban : esteban esteves', 'Antonio António : antunes',
+        'Vicente : vicente', 'Jorge : jorge', 'Simão Simón : simoes', 'Iván : ibanez', 'Santiago : santiago', 'Jesús : jesus', 'Gil : gil',
+        'Vasco : vaz vazquez', 'Duarte : duarte', 'Gaspar : gaspar', 'Rosa : rosa', 'Alonso : alonso'];
+    const IB_KIN_STEMS = {};
+    for (const g of IB_KIN) { const [names, stems] = g.split(' : '); for (const n of names.split(' ')) IB_KIN_STEMS[ibPlain(n)] = stems.split(' '); }
+    const ibKin = (given, fam) => (IB_KIN_STEMS[ibPlain(given)] || []).some(s => ibPlain(fam).includes(s));
+    // Spanish and Portuguese forms of one given name count as one in a list (Juan / João, Lucía / Lúcia).
+    const IB_SAME = ['Juan João', 'Mateo Mateus', 'Matías Matias', 'Martín Martim', 'Lucía Lúcia', 'Inés Inês', 'Sofía Sofia Sonia Sónia',
+        'Diego Diogo', 'Santiago Tiago', 'Alfonso Alonso Afonso', 'Pablo Paulo Pau Pol', 'Jorge Jordi', 'Marc Marco Marcos', 'Gabriel Biel', 'Luis Luís',
+        'Julia Júlia', 'Olivia Olívia', 'Victoria Vitória', 'Víctor Vítor', 'Antonio António', 'Simón Simão', 'Benjamín Benjamim', 'Joaquín Joaquim',
+        'Ignacio Inácio', 'Sebastián Sebastião', 'Valentín Valentim', 'Felipe Filipe', 'Raúl Raul', 'Natalia Natália', 'Patricia Patrícia',
+        'Claudia Cláudia', 'Rubén Rúben', 'Margarita Margarida Rita', 'Mario Mário', 'Julio Júlio', 'Emilio Emílio', 'Ángel Ángela Ângelo', 'Silvia Sílvia',
+        'Gloria Glória', 'Andrea Andreia', 'Mía Mia', 'Carla Carlota Carolina', 'Emma Ema', 'Esther Ester', 'Celia Célia', 'Elena Helena',
+        'Lucas Luciano', 'Matilde Mafalda', 'Isabel Elisa Elsa', 'Leo Leonardo Leandro Leonel'];
     // Which roots have a Today list, and from which country. The one Era row turns all of them on together.
     const NOW_ROOTS = { latin: 'it', germanic: 'de', norman: 'fr', oldenglish: 'gb', norse: 'sc', celtic: 'ce', greek: 'gr', slavic: 'pl' };
-    const NOW_NAMES = { it: LATIN_NOW.it, de: GERMAN_NOW.de, fr: FRENCH_NOW.fr, gb: BRITISH_NOW.gb, sc: SCANDI_NOW.sc, ce: CELTIC_NOW.ce, gr: GREEK_NOW.gr, pl: POLISH_NOW.pl };
-    const NOW_NOT = { it: LAT_NOW_NOT, de: DE_NOW_NOT, fr: FR_NOW_NOT, gb: GB_NOW_NOT, sc: SC_NOW_NOT, ce: CE_NOW_NOT, gr: GR_NOW_NOT, pl: PL_NOW_NOT };
-    const NOW_BRANCH = { it: 'now', de: 'nowde', fr: 'nowfr', gb: 'nowgb', sc: 'nowsc', ce: 'nowce', gr: 'nowgr', pl: 'nowpl' };
-    const NOW_COUNTRY_EN = { it: 'Italy', de: 'Germany', fr: 'France', gb: 'Britain', sc: 'Scandinavia', ce: 'Ireland and Wales', gr: 'Greece', pl: 'Poland' };
-    const nowCountry = c => (Object.values(NOW_ROOTS).includes(c) ? c : '');
+    const NOW_NAMES = { it: LATIN_NOW.it, de: GERMAN_NOW.de, fr: FRENCH_NOW.fr, gb: BRITISH_NOW.gb, sc: SCANDI_NOW.sc, ce: CELTIC_NOW.ce, gr: GREEK_NOW.gr, pl: POLISH_NOW.pl, es: SPANISH_NOW.es, pt: PORTUGUESE_NOW.pt };
+    const NOW_NOT = { it: LAT_NOW_NOT, de: DE_NOW_NOT, fr: FR_NOW_NOT, gb: GB_NOW_NOT, sc: SC_NOW_NOT, ce: CE_NOW_NOT, gr: GR_NOW_NOT, pl: PL_NOW_NOT, es: ES_NOW_NOT, pt: PT_NOW_NOT };
+    const NOW_BRANCH = { it: 'now', de: 'nowde', fr: 'nowfr', gb: 'nowgb', sc: 'nowsc', ce: 'nowce', gr: 'nowgr', pl: 'nowpl', es: 'nowes', pt: 'nowpt' };
+    const NOW_COUNTRY_EN = { it: 'Italy', de: 'Germany', fr: 'France', gb: 'Britain', sc: 'Scandinavia', ce: 'Ireland and Wales', gr: 'Greece', pl: 'Poland', es: 'Spain', pt: 'Portugal' };
+    const nowCountry = c => (Object.values(NOW_ROOTS).includes(c) || LAT_LANDS.includes(c) ? c : '');
+    // v0.2.105: Spain and Portugal give two family names: the first is the one people go by in Spain, the last in Portugal.
+    const NOW_TWO_FAM = { es: 'first', pt: 'last' };
     // v0.2.98: a Scandinavian name says its land too ("Scandinavia today (Sweden)"); v0.2.100: so does a Celtic one
     // ("Celtic today (Wales)"). The other lists have one country each.
     const NOW_LANDS = { sc: SC_LANDS, ce: CE_LANDS };
     // v0.2.102: Greece — a woman takes the woman's form of a family name; a given name never meets a family name made from it.
     // v0.2.104: Poland the same way (Kowalski / Kowalska; no Piotr Piotrowski).
-    const NOW_KIN = { gr: grKin, pl: plKin };
+    const NOW_KIN = { gr: grKin, pl: plKin, es: ibKin, pt: ibKin };
     const nowFamForm = (row, g) => (g === 'f' && row.tf ? { ...row, t: row.tf } : row);
     const nowLandOf = (c, land) => (NOW_LANDS[c] && NOW_LANDS[c].includes(land) ? land : '');
     const nowBranchOf = r => (nowLandOf(r.latNow, r.latLand) ? NOW_BRANCH[r.latNow] + r.latLand : NOW_BRANCH[r.latNow]);
@@ -4690,7 +4910,9 @@
     }
     // One name: a given name (and a second one for a middle name) and a family name, with no famous pairs.
     function nowOne(form, root, rnd = Math.random) {
-        const c = NOW_ROOTS[root];
+        // v0.2.105: Latin picks one of the Latin countries chips (no more of rnd while only Italy is on).
+        const lands = root === 'latin' ? pickedLatLands(form) : null;
+        const c = lands ? (lands.length > 1 ? pick(lands, rnd) : lands[0]) : NOW_ROOTS[root];
         const NOT = NOW_NOT[c];
         const g = genderOf(form, rnd);
         // v0.2.98: Scandinavia — one person is from one land (Norway, Sweden or Denmark), given and family name both.
@@ -4707,17 +4929,25 @@
             const middle = parts.includes('middle') ? pick(D[g].filter(x => x.t !== given.t), rnd) : null;
             const fam = parts.includes('family') && !fixed ? nowFamForm(pick(D.family, rnd), g) : null;
             const famText = fixed || (fam ? fam.t : '');
-            best = { given, middle, fam };
-            if (famText && (famText.toLowerCase() === given.t.toLowerCase() || (middle && famText.toLowerCase() === middle.t.toLowerCase()))) continue;
-            if (famText && NOT.has(`${given.t} ${famText}`.toLowerCase())) continue;
-            if (famText && NOW_KIN[c] && [given, middle].some(x => x && NOW_KIN[c](x.t, famText))) continue;
+            // v0.2.105: a second family name for Spain and Portugal (not the same family twice).
+            const fam2 = famText && NOW_TWO_FAM[c] ? pick(D.family, rnd) : null;
+            best = { given, middle, fam, fam2 };
+            const fams = [famText, fam2 ? fam2.t : ''].filter(Boolean);
+            if (fam2 && nowFamKey(c, { text: famText }) === nowFamKey(c, { text: fam2.t })) continue;
+            if (fams.some(f => f.toLowerCase() === given.t.toLowerCase() || (middle && f.toLowerCase() === middle.t.toLowerCase()))) continue;
+            if (fams.some(f => NOT.has(`${given.t} ${f}`.toLowerCase())) || (fam2 && NOT.has(`${given.t} ${fams.join(' ')}`.toLowerCase()))) continue;
+            if (NOW_KIN[c] && fams.some(f => [given, middle].some(x => x && NOW_KIN[c](x.t, f)))) continue;
             break;
         }
-        const { given, middle, fam } = best;
+        const { given, middle, fam, fam2 } = best;
         const pieces = [{ role: 'given', text: given.t, frags: [latNowFrag(given, c)] }];
         if (middle) pieces.push({ role: 'middle', text: middle.t, frags: [latNowFrag(middle, c)] });
-        if (fixed) pieces.push({ role: 'family', text: fixed, fixed: true });
-        else if (fam) pieces.push({ role: 'family', text: fam.t, frags: [latNowFrag(fam, c)] });
+        const famPieces = [];
+        if (fixed) famPieces.push({ role: 'family', text: fixed, fixed: true });
+        else if (fam) famPieces.push({ role: 'family', text: fam.t, frags: [latNowFrag(fam, c)] });
+        // The family name typed in is the one people go by: first in Spain, last in Portugal.
+        if (fam2) famPieces[NOW_TWO_FAM[c] === 'last' ? 'unshift' : 'push']({ role: 'family', text: fam2.t, frags: [latNowFrag(fam2, c)] });
+        pieces.push(...famPieces);
         // The "Italy today" / "Germany today" mark goes once, on the last part that has fragments.
         const last = [...pieces].reverse().find(p => p.frags);
         if (last) last.branch = br;
@@ -4744,6 +4974,15 @@
             if (pair && NOT.has(pair.toLowerCase())) continue;
             const KIN = NOW_KIN[c];
             if (KIN && (p.role === 'family' ? src.pieces.some((q, j) => j !== k && (q.role === 'given' || q.role === 'middle') && KIN(q.text, row.t)) : family && KIN(row.t, family.text))) continue;
+            // v0.2.105: with two family names, the other one counts too (not the same family twice, no famous pair).
+            const fams2 = src.pieces.filter((q, j) => j !== k && q.role === 'family');
+            if (NOW_TWO_FAM[c] && fams2.length) {
+                if (p.role === 'family' && fams2.some(q => nowFamKey(c, q) === nowFamKey(c, { text: row.t }))) continue;
+                const g2 = p.role === 'given' ? row.t : given?.text;
+                const all = src.pieces.map((q, j) => (j === k ? row.t : q.text)).filter((x, j) => src.pieces[j].role === 'family');
+                if (all.some(f => NOT.has(`${g2} ${f}`.toLowerCase())) || NOT.has(`${g2} ${all.join(' ')}`.toLowerCase())) continue;
+                if (KIN && all.some(f => src.pieces.some((q, j) => (q.role === 'given' || q.role === 'middle') && KIN(j === k ? row.t : q.text, f)))) continue;
+            }
             const out = { ...p, text: row.t, frags: [latNowFrag(row, c)] };
             return out;
         }
@@ -4801,19 +5040,21 @@
         'Birgitta Birgitte Berit Britt', 'Margareta Marit Mette', 'Karin Kari Kaja Katrine Trine', 'Sigrid Siri', 'Solveig Solvej', 'Liv Live Liva',
         'Ulrika Ulla', 'Karla Lotte'];
     // v0.2.100: Celtic family names use the British key, so a Welsh Jones and a British Jones are one name in a list.
-    const nowFamKey = (c, p) => (c === 'de' ? deFamKey(p) : c === 'fr' ? frFamKey(p) : c === 'gb' || c === 'ce' ? gbFamKey(p) : c === 'sc' ? scFamKey(p) : c === 'gr' ? grFamKey(p) : c === 'pl' ? plFamKey(p) : latFamKey(p));
+    const nowFamKey = (c, p) => (c === 'de' ? deFamKey(p) : c === 'fr' ? frFamKey(p) : c === 'gb' || c === 'ce' ? gbFamKey(p) : c === 'sc' ? scFamKey(p) : c === 'gr' ? grFamKey(p) : c === 'pl' ? plFamKey(p) : c === 'es' || c === 'pt' ? ibFamKey(p) : latFamKey(p));
     // v0.2.95: German given names that are one name in another form count as one (Sophia / Sophie,
     // Hanna / Johanna / Anna, Jan / Hannes / Johannes / Hans), so one list doesn't give both.
     const DE_SAME = ['Sophia Sophie', 'Lea Lia', 'Luisa Luise', 'Hanna Johanna Jana Anna Anja Annika Anke', 'Christina Christine Kerstin',
         'Katharina Katrin Karin', 'Elisa Elisabeth Lisa Bettina', 'Lena Helena Leni', 'Charlotte Lotta Carla', 'Marie Mia Marlene', 'Margarete Greta',
         'Inge Ingrid', 'Birgit Brigitte', 'Jan Hannes Johannes Hans Jens', 'Leon Leo', 'Max Maximilian', 'Niklas Nils Klaus', 'Jürgen Jörg Georg',
         'Heinrich Heinz Hendrik', 'Friedrich Fritz', 'Mats Matthias', 'Lorenz Lars', 'Kurt Konrad', 'Tom Thomas', 'Dieter Dirk', 'Rolf Rudolf', 'Ben Benjamin'];
-    const NOW_SAME = { de: DE_SAME, fr: FR_SAME, gb: GB_SAME, sc: SC_SAME, ce: CE_SAME, gr: GR_SAME, pl: PL_SAME };
+    const NOW_SAME = { de: DE_SAME, fr: FR_SAME, gb: GB_SAME, sc: SC_SAME, ce: CE_SAME, gr: GR_SAME, pl: PL_SAME, es: IB_SAME };
     const NOW_SAME_KEY = {};
     for (const [c, groups] of Object.entries(NOW_SAME)) {
         NOW_SAME_KEY[c] = {};
         groups.forEach((g, i) => { for (const t of g.split(' ')) NOW_SAME_KEY[c][t] = c + i; });
     }
+    // v0.2.105: Spain and Portugal share one table, so Juan and João count as one name across the two.
+    NOW_SAME_KEY.pt = NOW_SAME_KEY.es;
     // One list doesn't give the same given name twice while others are left.
     function latNowHeads(n) {
         const key = t => 'n:' + ((NOW_SAME_KEY[n.latNow] && NOW_SAME_KEY[n.latNow][t]) || t.toLowerCase());
@@ -4822,6 +5063,8 @@
     // The Era row: shown for people when a Western root is on; the tip names the countries and the roots still old.
     const WEST_ROOTS = CACHE_ROOTS;
     const latEraShow = form => form.target === 'person' && pickedRoots(form).some(r => WEST_ROOTS.includes(r));
+    // v0.2.105: the Latin countries row, under the Era row while Latin is on and the Era is Today.
+    const latLandShow = form => latEraShow(form) && pickedRoots(form).includes('latin') && nowSet(form);
     function latEraTipText(form = {}, L = T()) {
         const era = nowSet(form) ? 'now' : 'old';
         if (era === 'old') return '';
@@ -5738,6 +5981,7 @@
         st.form.zhTitle = ZH_TITLE_MODES.includes(st.form.zhTitle) ? st.form.zhTitle : 'off';
         st.form.koEra = koEra(st.form);
         st.form.rootEra = rootEraClean(st.form);
+        st.form.latLands = pickedLatLands(st.form);
         st.form.aiRoots = (Array.isArray(st.form.aiRoots) ? st.form.aiRoots : []).filter(x => CACHE_ROOTS.includes(x));
         if (!ROOT_MIXES.includes(st.form.rootMix)) st.form.rootMix = 'split';
         if (!ROOT_MIXES.includes(st.form.aiRootMix)) st.form.aiRootMix = 'split';
@@ -6659,7 +6903,15 @@
         const era = nowSet(form) ? 'now' : 'old';
         return `<div id="tbd_latera"${latEraShow(form) ? '' : ' hidden'}><div class="tbd-chips-label">${escapeHtml(L.latEraLabel)}</div>
             <div class="tbd-chips">${LAT_ERAS.map(v => chipHtml('latera', v, L.latEra[v], era === v)).join('')}</div>
-            <div class="tbd-note" id="tbd_latera_tip"${era !== 'old' ? '' : ' hidden'}>${escapeHtml(latEraTipText(form, L))}</div></div>`;
+            <div class="tbd-note" id="tbd_latera_tip"${era !== 'old' ? '' : ' hidden'}>${escapeHtml(latEraTipText(form, L))}</div>${latLandHtml(form)}</div>`;
+    }
+    // v0.2.105: Italy / Spain / Portugal for Latin names of today. Several can be on; the last one stays on.
+    function latLandHtml(form) {
+        const L = T();
+        const lands = pickedLatLands(form);
+        return `<div id="tbd_latland"${latLandShow(form) ? '' : ' hidden'}><div class="tbd-chips-label">${escapeHtml(L.latLandLabel)}</div>
+            <div class="tbd-chips">${LAT_LANDS.map(v => chipHtml('latland', v, L.latLand[v], lands.includes(v))).join('')}</div>
+            <div class="tbd-note" id="tbd_latland_tip">${escapeHtml(L.latLandTip)}</div></div>`;
     }
     const latMixOn = form => latMergeOff(form) && !koMergeOff(form) && !zhMergeOff(form);
     function latMixHtml(form) {
@@ -6791,6 +7043,7 @@
         $('#tbd_rootmix .tbd-chip[data-v=merge]').toggleClass('tbd-mix-off', koMergeOff(form) || zhMergeOff(form) || latMergeOff(form));
         $('#tbd_latera').prop('hidden', !latEraShow(form));
         $('#tbd_latera_tip').text(latEraTipText(form, T())).prop('hidden', !nowSet(form));
+        $('#tbd_latland').prop('hidden', !latLandShow(form));
         $('#tbd_lat_mix').prop('hidden', !latMixOn(form));
     }
     // The other two ways of writing a Korean name, under it: 金瑞允 · Kim Seo-yun (tap to copy).
@@ -7156,7 +7409,7 @@
             const roots = cacheRoots(form);
             bits.push(`Roots: ${roots.map(r => en.roots[r]).join(', ')}${roots.length > 1 ? ` (${cacheMerge(form) ? 'Merge' : 'Split'})` : ''}`);
             if (form.target === 'person') bits.push(`Kind of name: ${cacheKinds(form).map(k => en.ck[k]).join(', ')}`);
-            if (form.target === 'person' && nowSet(form)) for (const r of roots) if (NOW_ROOTS[r]) bits.push(`${en.roots[r]} names: Era: Today (${NOW_COUNTRY_EN[NOW_ROOTS[r]]}, common names)`);
+            if (form.target === 'person' && nowSet(form)) for (const r of roots) if (NOW_ROOTS[r]) bits.push(`${en.roots[r]} names: Era: Today (${r === 'latin' ? pickedLatLands(form).map(c => NOW_COUNTRY_EN[c]).join(', ') : NOW_COUNTRY_EN[NOW_ROOTS[r]]}, common names)`);
             if (form.target === 'place' && roots.includes('chinese') && isWx(zhPlaceEra(form))) bits.push(`Chinese places: Era: ${en.zhEra[zhPlaceEra(form)]}`);
             if (form.target === 'place' && roots.includes('korean')) bits.push(`Korean places: ${koPlaceKinds(form).map(k => en.koPlaceKind[k]).join(', ')}`);
             if (form.target === 'person' && roots.includes('chinese') && isWx(zhEra(form))) bits.push(`Chinese names: Era: ${en.zhEra[zhEra(form)]}${zhTitleOn(form) ? ', titles' : zhTitleOnly(form) ? ', titles only' : ''}`);
@@ -7337,6 +7590,7 @@
             zhTitle: ZH_TITLE_MODES.includes(st.form.zhTitle) ? st.form.zhTitle : 'off',
             koEra: koEra(st.form),
             rootEra: rootEraClean(st.form),
+            latLands: pickedLatLands(st.form),
             aiRoots: (Array.isArray(st.form.aiRoots) ? st.form.aiRoots : []).filter(x => CACHE_ROOTS.includes(x)),
             rootMix: st.form.rootMix === 'merge' ? 'merge' : 'split',
             aiRootMix: st.form.aiRootMix === 'merge' ? 'merge' : 'split',
@@ -7936,7 +8190,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.104';
+    const TBD_VERSION = '0.2.105';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
@@ -8177,6 +8431,16 @@
                     $(this).attr('aria-pressed', String($(this).data('v')) === (nowSet(form) ? 'now' : 'old') ? 'true' : 'false');
                 });
                 refreshKoNotes(form);
+                save();
+                return;
+            }
+            if (group === 'latland') {
+                const set = new Set(pickedLatLands(form));
+                if (set.has(v0)) { if (set.size > 1) set.delete(v0); } else if (LAT_LANDS.includes(v0)) set.add(v0);
+                form.latLands = LAT_LANDS.filter(x => set.has(x));
+                $('#tbd_latland .tbd-chip').each(function () {
+                    $(this).attr('aria-pressed', set.has(String($(this).data('v'))) ? 'true' : 'false');
+                });
                 save();
                 return;
             }
@@ -8493,7 +8757,7 @@
             LATIN_NOW, LAT_NOW_NOT, LAT_ERAS, rootEra, rootEraClean, latNowOn, latinNowOne, latinNowPiece, latEraHtml, latMergeOff,
             GERMAN_NOW, DE_NOW_NOT, NOW_ROOTS, NOW_NAMES, nowOne, latEraTipText, latEraShow, deFamKey, DE_SAME,
             FRENCH_NOW, FR_NOW_NOT, frFamKey, FR_SAME, NOW_SAME, LAT_FROM,
-            BRITISH_NOW, GB_NOW_NOT, gbFamKey, GB_SAME, SCANDI_NOW, SC_NOW_NOT, scFamKey, SC_SAME, SC_LANDS, CELTIC_NOW, CE_NOW_NOT, CE_SAME, CE_LANDS, NOW_LANDS, nowBranchOf, nowFamKey, GREEK_NOW, GR_NOW_NOT, GR_KIN, grKin, grFamKey, GR_SAME, nowFamForm, POLISH_NOW, PL_NOW_NOT, PL_KIN, plKin, plFamKey, PL_SAME,
+            BRITISH_NOW, GB_NOW_NOT, gbFamKey, GB_SAME, SCANDI_NOW, SC_NOW_NOT, scFamKey, SC_SAME, SC_LANDS, CELTIC_NOW, CE_NOW_NOT, CE_SAME, CE_LANDS, NOW_LANDS, nowBranchOf, nowFamKey, GREEK_NOW, GR_NOW_NOT, GR_KIN, grKin, grFamKey, GR_SAME, nowFamForm, POLISH_NOW, PL_NOW_NOT, PL_KIN, plKin, plFamKey, PL_SAME, SPANISH_NOW, PORTUGUESE_NOW, ES_NOW_NOT, PT_NOW_NOT, ibFamKey, ibKin, IB_SAME, LAT_LANDS, pickedLatLands, latLandShow, latLandHtml, NOW_TWO_FAM,
             CACHE, CACHE_ROOTS, CACHE_KINDS, ARCHIVE_ROOTS, ZH_FAMILY, ZH_NAMES, ZH_CHARS, ZH_NOT, ZH_KO, ZH_PLACE_MOD, ZH_PLACE_NAT, ZH_PLACE_END, ZH_CITY_TAIL, ZH_STREET_WORD, ZH_PLACE_NOT, ZH_PLACE_NOT_KO, chinesePlace, ZH_WXP_FRONT, ZH_WXP_END, ZH_WXP_FAMOUS, ZH_WXP_NOT_KO, zhPlaceEra, wxPlace, zhPlaceEraHtml, koDueum, zhKoWord, copyName, ZH_XX_NAMES, isWx, ZH_WX_FAMILY, ZH_WX_GIVEN, ZH_WX_NAMES, ZH_WX_NOT, ZH_WX_NOT_KO, ZH_TITLE_FRONT, ZH_TITLE_END, ZH_TITLE_NOT, wxTitle, zhTitleOn, zhTitleOnly, titleOnlyOne, titlePiece, cachePiece, partsHidden, checkTargets, personPartsHtml, titleHtml, zhTitleHtml, zhEra, wxGiven, wxFamily, zhHangulSyllable, zhFamily, zhGiven, chineseOne, zhFamRatio, zhMergeOff, KO_SAM_FAMILY, KO_SAM_GIVEN, KO_SAM_NOT, koEra, samGiven, samRoman, KO_JO_GIVEN, KO_JO_NOT, joGiven, KO_GIVEN, KO_FAMILY, KO_PURE, KO_KINDS, pickedKoKinds, cacheNeed, KO_NAMES, koFamRatio, KO_NOT_NAMES, koRoman, koSoundScore, koreanOne, koreanPlace, koRomanPlace, koreanPurePlace, koNInsert, KO_PURE_FRONT, KO_PURE_END, KO_PURE_PLACE_NOT, KO_PURE_NOT_KINDS, pickedKoPlaceKinds, KO_PLACE_MOD, KO_PLACE_NAT, KO_PLACE_END, KO_PLACE_NOT, koMergeOff, koAltHtml, isCache, isPolish, polishRoles, foundEntry, foundKey, isFound, toggleFound, foundExportText, foundImport, foundHtml, tabsHtml, FOUND_MAX, buildPolishMessages, polishAnswers, polishOk, applyPolish, polishNames, METHODS, cacheRoots, cacheOne, cacheNames, cachePiece, cacheFamily, cacheFamilyBranch, cachePlace, royalEpithet, royalTitle, warEpithet, latinGiven, fragsHtml, aiForm, glue, sayable, soundScore,
             checkTargets, readWikiAnswer, wikiLookup, checkNames, checkHtml, checkWarns, buildCheckMessages, googleUrl,
             setResults: list => { results = list; },
