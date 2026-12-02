@@ -4611,7 +4611,7 @@ test('v0.2.102: Greek Today gives real Greek names, a woman gets the woman form 
     // Formal forms stay out (Giorgos, not Georgios).
     assert.ok(!D.m.some(x => /^(Georgios|Ioannis|Konstantinos|Dimitrios|Nikolaos)$/.test(x.t)));
     // Every family name has a woman's form that follows the rule; the two forms are one family.
-    const fem = m => (/ou$/.test(m) ? m : m.replace(/idis$/, 'idou').replace(/akis$/, 'aki').replace(/(?<!id|ak)is$/, 'i').replace(/os$/, 'ou').replace(/as$/, 'a'));
+    const fem = m => (/ou$/.test(m) ? m : m.replace(/([ai])dis$/, '$1dou').replace(/akis$/, 'aki').replace(/(?<!id|ak)is$/, 'i').replace(/os$/, 'ou').replace(/as$/, 'a'));
     const keys = {};
     for (const x of D.family) {
         assert.ok(word.test(x.tf) && x.tf === fem(x.t), x.t + '/' + x.tf);
@@ -4702,4 +4702,14 @@ test('v0.2.102: Greek Today gives real Greek names, a woman gets the woman form 
     assert.ok(fe.latNow === 'gr' && !('latLand' in fe) && fe.pieces[1].branch === 'nowgr' && fe.pieces[1].text === n.pieces[1].text);
     assert.doesNotMatch(api.latEraHtml({ ...base, roots: ['greek'] }), /아직 요즘 목록이 없어서/);
     assert.match(api.latEraHtml({ ...base, roots: ['greek', 'slavic'] }), /슬라브: 아직 요즘 목록이 없어서 옛날로 뽑아요/);
+});
+
+test('v0.2.103: a Greek -adis family name is -adou for a woman (Georgiadou, not Georgiadi)', () => {
+    const { api } = load({ lang: 'ko' });
+    const D = api.GREEK_NOW.gr;
+    for (const [m, f] of [['Georgiadis', 'Georgiadou'], ['Antoniadis', 'Antoniadou'], ['Ioannidis', 'Ioannidou'], ['Nikolaidis', 'Nikolaidou'], ['Makris', 'Makri'], ['Manolakis', 'Manolaki']])
+        assert.equal(D.family.find(x => x.t === m).tf, f, m);
+    assert.ok(!D.family.some(x => /adi$/.test(x.tf)));
+    const base = { target: 'person', method: 'cache', roots: ['greek'], ckinds: ['common'], parts: ['given', 'family'], gender: 'feminine', rootEra: { greek: 'now' } };
+    for (let b = 0; b < 10; b++) for (const n of api.cacheNames(base, 20, [], seeded(2100 + b))) assert.doesNotMatch(n.pieces[1].text, /adi$/, n.name);
 });

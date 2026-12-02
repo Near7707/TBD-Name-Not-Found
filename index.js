@@ -4395,6 +4395,7 @@
     // Rows are 'name|English meaning|Korean meaning|origin' in Latin letters, the everyday form (Giorgos, Dimitris,
     // Katerina), no accents. Origin left out = gr, Greek — shown without brackets. Family names give the man's and the
     // woman's form, 'Papadopoulos/Papadopoulou': a woman gets the second one.
+    // v0.2.103: -adis turns into -adou for a woman (Georgiadou), like -idis into -idou; it was -adi by mistake.
     const grNowRow = s => { const [t0, en, ko, from = 'gr'] = s.split('|'); const [t, tf] = t0.split('/'); return tf ? { t, tf, en, ko, from } : { t, en, ko, from }; };
     const GREEK_NOW = {
         gr: {
@@ -4450,7 +4451,7 @@
                 'Vasileiou/Vasileiou|son of Vasileios|바실리오스의 아들', 'Nikolaou/Nikolaou|son of Nikolaos|니콜라오스의 아들', 'Karagiannis/Karagianni|dark John|검은 요안니스',
                 'Vlachos/Vlachou|Vlach, shepherd|블라크 사람·목동', 'Antoniou/Antoniou|son of Antonios|안토니오스의 아들', 'Makris/Makri|tall|키 큰',
                 'Papanikolaou/Papanikolaou|son of priest Nikolaos|니콜라오스 신부의 아들', 'Dimitriou/Dimitriou|son of Dimitrios|디미트리오스의 아들',
-                'Ioannidis/Ioannidou|son of Ioannis|요안니스의 아들', 'Georgiadis/Georgiadi|son of George|게오르기오스의 아들', 'Triantafyllou/Triantafyllou|son of the rose|장미의 아들',
+                'Ioannidis/Ioannidou|son of Ioannis|요안니스의 아들', 'Georgiadis/Georgiadou|son of George|게오르기오스의 아들', 'Triantafyllou/Triantafyllou|son of the rose|장미의 아들',
                 'Papadakis/Papadaki|little priest\'s son|사제의 작은 아들', 'Athanasiou/Athanasiou|son of Athanasios|아타나시오스의 아들',
                 'Konstantinidis/Konstantinidou|son of Konstantinos|콘스탄티노스의 아들', 'Ioannou/Ioannou|son of Ioannis|요안니스의 아들', 'Alexiou/Alexiou|son of Alexios|알렉시오스의 아들',
                 'Christodoulou/Christodoulou|son of Christ\'s servant|그리스도의 종의 아들', 'Theodorou/Theodorou|son of Theodoros|테오도로스의 아들',
@@ -4459,7 +4460,7 @@
                 'Panagiotopoulos/Panagiotopoulou|son of Panagiotis|파나요티스의 아들', 'Papakonstantinou/Papakonstantinou|son of priest Konstantinos|콘스탄티노스 신부의 아들',
                 'Papathanasiou/Papathanasiou|son of priest Athanasios|아타나시오스 신부의 아들', 'Antonopoulos/Antonopoulou|son of Antonis|안토니스의 아들',
                 'Dimopoulos/Dimopoulou|son of Dimos|디모스의 아들', 'Anastasiou/Anastasiou|son of Anastasios|아나스타시오스의 아들',
-                'Dimitriadis/Dimitriadi|son of Dimitrios|디미트리오스의 아들', 'Vasileiadis/Vasileiadi|son of Vasileios|바실리오스의 아들',
+                'Dimitriadis/Dimitriadou|son of Dimitrios|디미트리오스의 아들', 'Vasileiadis/Vasileiadou|son of Vasileios|바실리오스의 아들',
                 'Giannakopoulos/Giannakopoulou|son of little Giannis|작은 야니스의 아들', 'Angelopoulos/Angelopoulou|son of Angelos|앙겔로스의 아들',
                 'Dimou/Dimou|son of Dimos|디모스의 아들', 'Nikolopoulos/Nikolopoulou|son of Nikolaos|니콜라오스의 아들', 'Mylonas/Mylona|miller|방앗간 주인',
                 'Stergiou/Stergiou|son of Stergios|스테르기오스의 아들', 'Apostolou/Apostolou|son of Apostolos|아포스톨로스의 아들', 'Petropoulos/Petropoulou|son of Petros|페트로스의 아들',
@@ -4468,14 +4469,14 @@
                 'Athanasopoulos/Athanasopoulou|son of Athanasios|아타나시오스의 아들', 'Alexopoulos/Alexopoulou|son of Alexios|알렉시오스의 아들',
                 'Christopoulos/Christopoulou|son of Christos|흐리스토스의 아들', 'Stavropoulos/Stavropoulou|son of Stavros|스타브로스의 아들',
                 'Anagnostopoulos/Anagnostopoulou|son of the reader|독경사의 아들', 'Markou/Markou|son of Markos|마르코스의 아들', 'Spanos/Spanou|beardless|수염 없는',
-                'Sidiropoulos/Sidiropoulou|son of the ironsmith|대장장이의 아들', 'Antoniadis/Antoniadi|son of Antonios|안토니오스의 아들',
+                'Sidiropoulos/Sidiropoulou|son of the ironsmith|대장장이의 아들', 'Antoniadis/Antoniadou|son of Antonios|안토니오스의 아들',
                 'Panagopoulos/Panagopoulou|son of Panagis|파나기스의 아들', 'Efthymiou/Efthymiou|son of Efthymios|에프티미오스의 아들', 'Spyropoulos/Spyropoulou|son of Spyros|스피로스의 아들',
                 'Theodoropoulos/Theodoropoulou|son of Theodoros|테오도로스의 아들', 'Pavlidis/Pavlidou|son of Pavlos|파블로스의 아들',
-                'Athanasiadis/Athanasiadi|son of Athanasios|아타나시오스의 아들', 'Apostolopoulos/Apostolopoulou|son of Apostolos|아포스톨로스의 아들',
+                'Athanasiadis/Athanasiadou|son of Athanasios|아타나시오스의 아들', 'Apostolopoulos/Apostolopoulou|son of Apostolos|아포스톨로스의 아들',
                 'Petrou/Petrou|son of Petros|페트로스의 아들', 'Michalopoulos/Michalopoulou|son of Michalis|미할리스의 아들', 'Arvanitis/Arvaniti|Arvanite|아르바니테스 사람',
                 'Lazaridis/Lazaridou|son of Lazaros|라자로스의 아들', 'Kontos/Kontou|short|키 작은', 'Georgopoulos/Georgopoulou|son of George|게오르기오스의 아들',
                 'Panagiotidis/Panagiotidou|son of Panagiotis|파나요티스의 아들', 'Theodoridis/Theodoridou|son of Theodoros|테오도로스의 아들', 'Chatzis/Chatzi|pilgrim|순례자',
-                'Anastasiadis/Anastasiadi|son of Anastasios|아나스타시오스의 아들', 'Papavasileiou/Papavasileiou|son of priest Vasileios|바실리오스 신부의 아들',
+                'Anastasiadis/Anastasiadou|son of Anastasios|아나스타시오스의 아들', 'Papavasileiou/Papavasileiou|son of priest Vasileios|바실리오스 신부의 아들',
                 'Papazoglou/Papazoglou|son of the priest|사제의 아들', 'Vasilopoulos/Vasilopoulou|son of Vasilis|바실리스의 아들', 'Iliopoulos/Iliopoulou|son of Ilias|일리아스의 아들',
                 'Kostopoulos/Kostopoulou|son of Kostas|코스타스의 아들', 'Politis/Politi|from the City, Constantinople|도시(콘스탄티노플) 사람', 'Galanis/Galani|blue-eyed|푸른 눈의',
                 'Stavrou/Stavrou|son of Stavros|스타브로스의 아들', 'Paraskevopoulos/Paraskevopoulou|son of Paraskevas|파라스케바스의 아들',
@@ -7792,7 +7793,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.102';
+    const TBD_VERSION = '0.2.103';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
