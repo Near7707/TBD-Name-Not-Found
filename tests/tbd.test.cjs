@@ -5342,3 +5342,28 @@ test('v0.2.109: Japanese names (Archive) — names in use with one reading, Hang
     const both = api.cacheNames({ ...base, roots: ['japanese', 'latin'] }, 10, [], seeded(8));
     assert.ok(both.some(n => n.root === 'japanese') && both.some(n => n.root === 'latin'));
 });
+
+test('v0.2.112: Japanese given names keep long vowels in Hangul (유우키, 소우타), family names and Hepburn do not; more famous names skipped; 奏 is a girl, 悠月 either', () => {
+    const { api } = load({ lang: 'ko' });
+    assert.equal(api.jpRomaji('ゆうき'), 'yuki');
+    assert.equal(api.jpRomaji('ゆうき', true), 'yuuki');
+    for (const [k, h] of [['ゆうき', '유우키'], ['そうた', '소우타'], ['そう', '소우'], ['しょうま', '쇼우마'], ['りょう', '료우'], ['こうき', '코우키'], ['ふうか', '후우카'], ['えいた', '에이타'], ['はると', '하루토']])
+        assert.equal(api.jpHangul(api.jpRomaji(k, true)), h, k);
+    assert.ok(!api.JP_NAMES.some(n => n.z === '奏' && n.g === 'm') && api.JP_NAMES.some(n => n.z === '奏' && n.g === 'f'));
+    assert.ok(api.JP_NAMES.some(n => n.z === '悠月' && n.g === 'c'));
+    for (const z of ['吉田直樹', '松井玲奈', '中村蒼', '佐藤楓', '遠藤さくら']) assert.ok(api.JP_NOT.has(z), z);
+    const base = { target: 'person', method: 'cache', roots: ['japanese'], ckinds: ['common'], parts: ['given', 'family'], fixedFamily: '사토' };
+    let seenLong = false;
+    for (let b = 0; b < 6; b++) {
+        for (const n of api.cacheNames(base, 20, [], seeded(7100 + b))) {
+            const k = n.kor;
+            assert.equal(k.famH, '사토');
+            assert.equal(k.givenH, api.jpHangul(api.jpRomaji(k.kana.split(' ')[1], true)));
+            assert.equal(k.roman, `Sato ${k.givenR}`);
+            assert.doesNotMatch(k.givenR, /ou|uu|oo/i);
+            assert.ok(!api.JP_NOT.has(k.hanja.replace(/ /g, '')));
+            if (/(.)우/.test(k.givenH) && /[ou]u/.test(api.jpRomaji(k.kana.split(' ')[1], true))) seenLong = true;
+        }
+    }
+    assert.ok(seenLong);
+});

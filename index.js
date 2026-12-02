@@ -1572,7 +1572,6 @@
             陸=りく=land=뭍
             海斗=かいと=sea + Big Dipper=바다 + 북두
             悠=ゆう=calm, far=느긋함
-            奏=かなで=play music=연주
             光=ひかる=light=빛
             翔=しょう=soar=날다
             健太=けんた=healthy + big=튼튼함 + 큼
@@ -1618,7 +1617,6 @@
             奏斗=かなと=play music + Big Dipper=연주 + 북두
             雄大=ゆうだい=grand=웅대함
             敦=あつし=earnest=도타움
-            悠月=ゆづき=calm + moon=느긋함 + 달
             翼=つばさ=wing=날개
             誠也=せいや=sincerity + also=정성 + 또한
             拓真=たくま=open up + true=개척 + 참
@@ -1713,18 +1711,22 @@
             志保=しほ=will + keep=뜻 + 지키다
             千晴=ちはる=thousand + clear=천 + 갬
             美紀=みき=beautiful + record=아름다움 + 기록
-            夢=ゆめ=dream=꿈`),
+            夢=ゆめ=dream=꿈
+            奏=かなで=play music=연주`),
         ...jpRows('c', `陽向=ひなた=toward the sun=볕을 향함
             葵=あおい=hollyhock=접시꽃
             楓=かえで=maple=단풍나무
             怜=れい=wise=영리함
             理央=りお=reason + center=이치 + 가운데
             瑞樹=みずき=auspicious + tree=상서로움 + 나무
-            司=つかさ=govern=맡다`),
+            司=つかさ=govern=맡다
+            悠月=ゆづき=calm + moon=느긋함 + 달`),
     ];
     // Whole names to skip: well-known people and characters (family name + given name, no space).
     const JP_NOT = new Set(('佐藤健 佐々木希 伊藤蘭 中島健人 山本美月 清水翔太 遠藤航 村上春樹 宮崎葵 松田翔太 石川遼 田中碧 千葉雄大 中野一花 藤原拓海 佐藤和真 渡辺翔太 ' +
-        '鈴木大地 今井翼 杉山愛 高橋愛 石田ひかり 大塚愛 水野美紀 桜井翔 杉本彩 太田光 金子大地').split(' '));
+        '鈴木大地 今井翼 杉山愛 高橋愛 石田ひかり 大塚愛 水野美紀 桜井翔 杉本彩 太田光 金子大地 ' +
+        // v0.2.112: more well-known people the lists can make (a game producer, actors, idols).
+        '吉田直樹 松井玲奈 中村蒼 橋本愛 田中樹 小島健 山本彩 原田葵 松田里奈 清水理央 山下美月 遠藤さくら 小川彩 佐藤楓').split(' '));
     // Kana → Hepburn: a table of one kana each; small ゃゅょ join the kana before; っ doubles the next consonant.
     const JP_KANA = new Map(('あ=a い=i う=u え=e お=o か=ka き=ki く=ku け=ke こ=ko さ=sa し=shi す=su せ=se そ=so た=ta ち=chi つ=tsu て=te と=to ' +
         'な=na に=ni ぬ=nu ね=ne の=no は=ha ひ=hi ふ=fu へ=he ほ=ho ま=ma み=mi む=mu め=me も=mo や=ya ゆ=yu よ=yo ら=ra り=ri る=ru れ=re ろ=ro ' +
@@ -1732,7 +1734,9 @@
         'ぱ=pa ぴ=pi ぷ=pu ぺ=pe ぽ=po').split(' ').map(x => x.split('=')));
     // Where a long-vowel rule would be wrong (井上 is i-no-ue, not a long o).
     const JP_ROMAJI_FIX = { 'いのうえ': 'inoue' };
-    function jpRomaji(kana) {
+    // long = true keeps the long vowels as written (ゆうき yuuki) — only for the Hangul of given names (v0.2.112: 유우키,
+    // 소우타); Hepburn on screen and family names stay without them (Yuki, 사토).
+    function jpRomaji(kana, long = false) {
         const k = String(kana);
         if (JP_ROMAJI_FIX[k]) return JP_ROMAJI_FIX[k];
         const morae = [];
@@ -1748,7 +1752,7 @@
         for (let i = 0; i < morae.length; i++) {
             const m = morae[i], last = out.slice(-1);
             // Long vowels aren't written: おう, おお → o; うう → u (さとう Sato, ゆうと Yuto, おおた Ota).
-            if ((m === 'u' && /[ou]/.test(last)) || (m === 'o' && last === 'o')) continue;
+            if (!long && ((m === 'u' && /[ou]/.test(last)) || (m === 'o' && last === 'o'))) continue;
             if (m === 'Q') { const nx = morae[i + 1] || ''; out += nx.startsWith('ch') ? 't' : nx.charAt(0); continue; }
             if (m === 'n' && /^[aiueoy]/.test(morae[i + 1] || '')) { out += "n'"; continue; }
             out += m;
@@ -1818,7 +1822,7 @@
         return n;
     }
     function jpFinish(fam, given, g, ko) {
-        const givenR = jpCap(jpRomaji(given.k)), givenH = jpHangul(givenR);
+        const givenR = jpCap(jpRomaji(given.k)), givenH = jpHangul(jpRomaji(given.k, true));
         const kor = { jp: true, givenH, givenZ: given.z, givenR, stem: given.z, hangul: givenH, hanja: given.z, kana: given.k, roman: givenR, chars: [given.z] };
         const pieces = [];
         if (fam) {
@@ -9294,7 +9298,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.111';
+    const TBD_VERSION = '0.2.112';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
