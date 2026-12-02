@@ -256,7 +256,7 @@
             cacheEmpty: '이 조건으론 아카이브에서 새 이름을 더 못 찾았어요. 뿌리나 조건을 바꿔 보세요.',
             needPick: { roots: '뿌리를 하나 이상 골라 주세요.', kinds: '이름 종류를 하나 이상 골라 주세요.', koreanPlace: '한국 지명은 아직 없어요. 다른 뿌리도 골라 주세요.', zhPlace: '중국 지명은 아직 없어요. 다른 뿌리도 골라 주세요.', jpPlace: '일본 지명은 아직 없어요. 다른 뿌리도 골라 주세요.', koKinds: '한국 이름 종류를 하나 이상 골라 주세요.', koPlaceKinds: '한국 지명 종류를 하나 이상 골라 주세요.' },
             koRare: '희귀 성', koRareTip: '이 성을 가진 사람이 1만 명이 안 돼요(2015년 인구주택총조사).',
-            koNote: { mix: '지금은 Split로 뽑아요: 한국 이름은 다른 뿌리와 섞을 수 없어요.', place: '나라·도시·건물·요새·행성 판에선 순우리말 지명이 안 어울려서 한자 지명으로 뽑아요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 한국 이름은 성 + 이름으로만 만들고, 미들네임·특수한 이름은 안 붙어요.' }, koKindLabel: '한국 이름', koKind: { hanja: '한자 이름', pure: '순우리말 이름' }, koKindTip: '둘 다 켜면 섞어서 뽑아요.', koPlaceLabel: '한국 지명', koPlaceKind: { hanja: '한자 지명', pure: '순우리말 지명' }, koEraLabel: '시대 느낌', koEra: { now: '요즘', sam: '삼국풍', joseon: '고려·조선풍' }, koEraTip: { now: '', sam: '삼국풍: 을지·흑치 같은 옛 성과 -부·-희 같은 옛 이름 끝. 그 시대 유명 인물 이름은 안 나와요.', joseon: '고려·조선풍: 옛 양반 이름 같은 한자 조합, 여자는 -옥·-향·-월·-례 같은 옛 끝. 그 시대 유명 인물 이름은 안 나와요.' }, koEraPure: '옛 시대 느낌은 한자 이름으로만 뽑아요. 지금은 순우리말 이름을 안 써요.', zhNote: { mix: '지금은 Split로 뽑아요: 중국 이름·지명은 다른 뿌리와 섞을 수 없어요.', place: '중국 지명은 아직 없어요. 장소 판에선 다른 뿌리만 써요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 중국 이름은 성 + 이름으로만 만들어요.' }, zhDok: '독음', zhEra: { now: '요즘', wuxia: '무협', xianxia: '선협' }, zhEraTip: { now: '', wuxia: '무협: 모용·남궁 같은 복성과 검·풍·설 같은 무협 글자. 한국어 화면에선 한국식 독음으로 크게 보이고, 복사도 독음으로 해요. 유명 무협 인물 이름은 안 나와요.', xianxia: '선협: 무협과 같은 복성에 현·요·리·소 같은 신선·수도자 느낌 이름. 한국어 화면에선 한국식 독음으로 크게 보이고, 복사도 독음으로 해요. 유명 선협 인물 이름은 안 나와요.' }, zhTitleLabel: '호 붙이기', zhTitle: { off: '안 붙임', on: '붙임', only: '호만' }, zhTitleTip: { wuxia: '붙임: 이름 위에 철혈검 같은 별호가 붙어요. 누르면 별호만 복사돼요.', xianxia: '붙임: 이름 위에 청허자 같은 도호가 붙어요. 누르면 도호만 복사돼요.' }, zhTitleOnlyTip: { wuxia: '호만: 이름 없이 철혈검 같은 별호만 뽑아요. 성·이름 칸은 안 써요.', xianxia: '호만: 이름 없이 청허자 같은 도호만 뽑아요. 성·이름 칸은 안 써요.' }, titleKind: { wuxia: '별호', xianxia: '도호' }, zhPlaceEraTip: { now: '', wuxia: '무협 지명: 청운곡·낙안봉 같은 무협풍 이름. 열에 하나쯤은 화산·도화도 같은 유명한 무협 명소가 그대로 나오고 표시가 붙어요. 한국어 화면에선 독음으로 보여요.', xianxia: '선협 지명: 신선 사는 궁·봉우리·동부 같은 이름. 열에 하나쯤은 봉래·곤륜 같은 신화·작품 속 명소가 그대로 나오고 표시가 붙어요. 한국어 화면에선 독음으로 보여요.' }, famousTag: { wuxia: '무협 명소', xianxia: '선협 명소' }, famousTip: { real: '실제 장소예요. 무협에 자주 나와요.', story: '작품 속 장소예요.', myth: '신화·전설 속 장소예요.' }, latEraLabel: '서양 뿌리 시대 느낌', latEra: { old: '옛날', now: '요즘' }, latEraTip: { old: '', now: '요즘: 지금 실제로 쓰는 이름과 성이에요. 어느 나라 이름인지는 fragments 줄에 나와요. 일반 인명만 요즘이고, 다른 이름 종류는 옛날 그대로예요.' }, latEraOld: '{roots}: 아직 요즘 목록이 없어서 옛날로 뽑아요.', latLandLabel: '라틴 나라 (요즘)', latLand: { it: '이탈리아', es: '스페인', pt: '포르투갈' }, latLandTip: '여러 개 켜면 섞어서 뽑아요. 스페인·포르투갈 이름은 성이 둘이에요.', landLabel: { celtic: '켈트 나라 (요즘)', norse: '북유럽 나라 (요즘)', slavic: '슬라브 나라 (요즘)' }, land: { i: '아일랜드', w: '웨일스', n: '노르웨이', s: '스웨덴', d: '덴마크', pl: '폴란드', cz: '체코', ru: '러시아', ua: '우크라이나', rs: '세르비아', bg: '불가리아' }, slavLandTip: '여러 개 켜면 섞어서 뽑아요. 러시아·우크라이나·불가리아 이름은 가운데 이름 자리에 아버지 이름이 들어가요.', latMix: '지금은 Split로 뽑아요: 요즘 이름은 실제 이름이라 다른 뿌리와 섞지 않아요.', zhSound: '중국어 소리', zhSoundTip: '중국어 소리를 한글로 적은 것이에요.', zhDokTip: '한자를 한국식으로 읽은 것이에요. 복사하면 이름 뒤 괄호에 같이 들어가요.', jpNote: { mix: '지금은 Split로 뽑아요: 일본 이름은 다른 뿌리와 섞을 수 없어요.', place: '일본 지명은 아직 없어요. 장소 판에선 다른 뿌리만 써요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 일본 이름은 성 + 이름으로만 만들어요.' }, jpFamLabel: '일본 성 비율', jpFamTip: { real: '실제처럼: 사토·스즈키·다카하시·다나카·이토가 일곱에 하나쯤 나와요.', mid: '적당히: 사토·스즈키·다카하시·다나카·이토가 열에 하나쯤, 나머지는 고르게.', even: '골고루: 104개 성을 모두 같은 비율로 뽑아요.' }, zhFamLabel: '중국 성 비율', zhFamTip: { real: '실제처럼: 왕·리·장·류·천이 셋에 하나쯤 나와요.', mid: '적당히: 왕·리·장·류·천이 일곱에 하나쯤, 나머지는 고르게.', even: '골고루: 105개 성을 모두 같은 비율로 뽑아요.' }, koFamLabel: '성 비율', koFam: { real: '실제처럼', mid: '적당히', even: '골고루' }, koFamTip: { real: '실제처럼: 김·이·박이 대부분이고, 희귀 성은 거의 안 나와요.', mid: '적당히: 김·이·박 같은 흔한 성이 셋에 하나쯤, 희귀 성은 가끔.', even: '골고루: 115개 성을 모두 같은 비율로 뽑아요. 희귀 성도 자주 나와요.' }, needErr: m => `400 — ${m}`,
+            koNote: { mix: '지금은 Split로 뽑아요: 한국 이름은 다른 뿌리와 섞을 수 없어요.', place: '나라·도시·건물·요새·행성 판에선 순우리말 지명이 안 어울려서 한자 지명으로 뽑아요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 한국 이름은 성 + 이름으로만 만들고, 미들네임·특수한 이름은 안 붙어요.' }, koKindLabel: '한국 이름', koKind: { hanja: '한자 이름', pure: '순우리말 이름' }, koKindTip: '둘 다 켜면 섞어서 뽑아요.', koPlaceLabel: '한국 지명', koPlaceKind: { hanja: '한자 지명', pure: '순우리말 지명' }, koEraLabel: '시대 느낌', koEra: { now: '요즘', sam: '삼국풍', joseon: '고려·조선풍' }, koEraTip: { now: '', sam: '삼국풍: 을지·흑치 같은 옛 성과 -부·-희 같은 옛 이름 끝. 그 시대 유명 인물 이름은 안 나와요.', joseon: '고려·조선풍: 옛 양반 이름 같은 한자 조합, 여자는 -옥·-향·-월·-례 같은 옛 끝. 그 시대 유명 인물 이름은 안 나와요.' }, koEraPure: '옛 시대 느낌은 한자 이름으로만 뽑아요. 지금은 순우리말 이름을 안 써요.', zhNote: { mix: '지금은 Split로 뽑아요: 중국 이름·지명은 다른 뿌리와 섞을 수 없어요.', place: '중국 지명은 아직 없어요. 장소 판에선 다른 뿌리만 써요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 중국 이름은 성 + 이름으로만 만들어요.' }, zhDok: '독음', zhEra: { now: '요즘', wuxia: '무협', xianxia: '선협' }, zhEraTip: { now: '', wuxia: '무협: 모용·남궁 같은 복성과 검·풍·설 같은 무협 글자. 한국어 화면에선 한국식 독음으로 크게 보이고, 복사도 독음으로 해요. 유명 무협 인물 이름은 안 나와요.', xianxia: '선협: 무협과 같은 복성에 현·요·리·소 같은 신선·수도자 느낌 이름. 한국어 화면에선 한국식 독음으로 크게 보이고, 복사도 독음으로 해요. 유명 선협 인물 이름은 안 나와요.' }, zhTitleLabel: '호 붙이기', zhTitle: { off: '안 붙임', on: '붙임', only: '호만' }, zhTitleTip: { wuxia: '붙임: 이름 위에 철혈검 같은 별호가 붙어요. 누르면 별호만 복사돼요.', xianxia: '붙임: 이름 위에 청허자 같은 도호가 붙어요. 누르면 도호만 복사돼요.' }, zhTitleOnlyTip: { wuxia: '호만: 이름 없이 철혈검 같은 별호만 뽑아요. 성·이름 칸은 안 써요.', xianxia: '호만: 이름 없이 청허자 같은 도호만 뽑아요. 성·이름 칸은 안 써요.' }, titleKind: { wuxia: '별호', xianxia: '도호' }, zhPlaceEraTip: { now: '', wuxia: '무협 지명: 청운곡·낙안봉 같은 무협풍 이름. 열에 하나쯤은 화산·도화도 같은 유명한 무협 명소가 그대로 나오고 표시가 붙어요. 한국어 화면에선 독음으로 보여요.', xianxia: '선협 지명: 신선 사는 궁·봉우리·동부 같은 이름. 열에 하나쯤은 봉래·곤륜 같은 신화·작품 속 명소가 그대로 나오고 표시가 붙어요. 한국어 화면에선 독음으로 보여요.' }, famousTag: { wuxia: '무협 명소', xianxia: '선협 명소' }, famousTip: { real: '실제 장소예요. 무협에 자주 나와요.', story: '작품 속 장소예요.', myth: '신화·전설 속 장소예요.' }, latEraLabel: '서양 뿌리 시대 느낌', latEra: { old: '옛날', now: '요즘' }, latEraTip: { old: '', now: '요즘: 지금 실제로 쓰는 이름과 성이에요. 어느 나라 이름인지는 fragments 줄에 나와요. 일반 인명만 요즘이고, 다른 이름 종류는 옛날 그대로예요.' }, latEraOld: '{roots}: 아직 요즘 목록이 없어서 옛날로 뽑아요.', latLandLabel: '라틴 나라 (요즘)', latLand: { it: '이탈리아', es: '스페인', pt: '포르투갈' }, latLandTip: '여러 개 켜면 섞어서 뽑아요. 스페인·포르투갈 이름은 성이 둘이에요.', landLabel: { celtic: '켈트 나라 (요즘)', norse: '북유럽 나라 (요즘)', slavic: '슬라브 나라 (요즘)' }, land: { i: '아일랜드', w: '웨일스', n: '노르웨이', s: '스웨덴', d: '덴마크', pl: '폴란드', cz: '체코', ru: '러시아', ua: '우크라이나', rs: '세르비아', bg: '불가리아' }, slavLandTip: '여러 개 켜면 섞어서 뽑아요. 러시아·우크라이나·불가리아 이름은 가운데 이름 자리에 아버지 이름이 들어가요.', latMix: '지금은 Split로 뽑아요: 요즘 이름은 실제 이름이라 다른 뿌리와 섞지 않아요.', zhSound: '중국어 소리', zhSoundTip: '중국어 소리를 한글로 적은 것이에요.', zhDokTip: '한자를 한국식으로 읽은 것이에요. 복사하면 이름 뒤 괄호에 같이 들어가요.', jpNote: { mix: '지금은 Split로 뽑아요: 일본 이름은 다른 뿌리와 섞을 수 없어요.', place: '일본 지명은 아직 없어요. 장소 판에선 다른 뿌리만 써요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 일본 이름은 성 + 이름으로만 만들어요.' }, jpFamLabel: '일본 성 비율', jpFamTip: { real: '실제처럼: 사토·스즈키·타카하시·타나카·이토가 일곱에 하나쯤 나와요.', mid: '적당히: 사토·스즈키·타카하시·타나카·이토가 열에 하나쯤, 나머지는 고르게.', even: '골고루: 104개 성을 모두 같은 비율로 뽑아요.' }, zhFamLabel: '중국 성 비율', zhFamTip: { real: '실제처럼: 왕·리·장·류·천이 셋에 하나쯤 나와요.', mid: '적당히: 왕·리·장·류·천이 일곱에 하나쯤, 나머지는 고르게.', even: '골고루: 105개 성을 모두 같은 비율로 뽑아요.' }, koFamLabel: '성 비율', koFam: { real: '실제처럼', mid: '적당히', even: '골고루' }, koFamTip: { real: '실제처럼: 김·이·박이 대부분이고, 희귀 성은 거의 안 나와요.', mid: '적당히: 김·이·박 같은 흔한 성이 셋에 하나쯤, 희귀 성은 가끔.', even: '골고루: 115개 성을 모두 같은 비율로 뽑아요. 희귀 성도 자주 나와요.' }, needErr: m => `400 — ${m}`,
             polishTag: 'AI 다듬음', polishTip: '이름 조각으로 만든 뒤 AI가 소리를 살짝 다듬었어요. 뜻은 AI가 아니라 아카이브 자료예요.',
             keptTip: '이름 조각으로 만든 이름이에요. AI가 보고 철자는 그대로 뒀어요. 읽는 법과 설명은 AI가 썼어요.',
             polishWas: '원래', polishing: '다듬는 중…',
@@ -1498,7 +1498,7 @@
     // ---------- v0.2.109: Japanese (Archive only) ----------
     // A Japanese name: a common family name and a given name taken whole from names given now, each with its one
     // reading (the same characters are read many ways, so the reading is stored, never guessed). Shown family first:
-    // the Korean screen writes the sound in Hangul the Korean way (외래어 표기법: 다나카 하루토, long vowels not written),
+    // the Korean screen writes the sound in Hangul the Korean way (the common spelling: 타나카 하루토, 마츠모토, 치바; long vowels not written),
     // the English screen in Hepburn without long marks (Tanaka Haruto); the characters and the kana sit underneath.
     // Results use the same `kor` shape as Korean and Chinese (with jp: true).
     // Family names: "characters=kana=people (thousands)=English meaning=Korean meaning". The first twenty counts are
@@ -1756,11 +1756,12 @@
         return out;
     }
     const jpCap = s => s.charAt(0).toUpperCase() + s.slice(1);
-    // Hepburn (no long marks) → Hangul by the Korean rules for Japanese (외래어 표기법): ka is 가 at the start of a word
-    // and 카 after it (다나카), tsu is 츠 (the common spelling, not the official 쓰), ん is ㄴ under the syllable before, っ is ㅅ under it (홋카이도).
+    // Hepburn (no long marks) → Hangul the way it is commonly written (not the official 외래어 표기법): ka, ta, chi, kya
+    // are 카 타 치 캬 everywhere (타나카, 치바), tsu is 츠 (마츠모토); plain = true gives the official 다나카 at the start
+    // (still accepted when a family name is typed). ん is ㄴ under the syllable before, っ is ㅅ under it (홋카이도).
     const JP_ONSETS = [['ch', [12, 14]], ['sh', 9], ['ts', 14], ['ky', [0, 15]], ['gy', 0], ['ny', 2], ['hy', 18], ['by', 7], ['py', 17], ['my', 6], ['ry', 5],
         ['k', [0, 15]], ['g', 0], ['s', 9], ['z', 12], ['j', 12], ['t', [3, 16]], ['d', 3], ['n', 2], ['h', 18], ['f', 18], ['b', 7], ['p', 17], ['m', 6], ['y', 11], ['r', 5], ['w', 11]];
-    function jpHangul(romaji) {
+    function jpHangul(romaji, plain = false) {
         const w = String(romaji).toLowerCase().replace(/'/g, '|');
         const out = [];
         const sylOf = (l, v, t = 0) => String.fromCharCode(0xAC00 + (l * 21 + v) * 28 + t);
@@ -1775,7 +1776,7 @@
             if (!/[aiueo]/.test(ch)) {
                 const hit = JP_ONSETS.find(([s]) => w.startsWith(s, i));
                 if (!hit) return '';
-                on = hit[0]; lead = Array.isArray(hit[1]) ? hit[1][out.length ? 1 : 0] : hit[1];
+                on = hit[0]; lead = Array.isArray(hit[1]) ? hit[1][plain && !out.length ? 0 : 1] : hit[1];
                 i += on.length;
             }
             const v = w[i];
@@ -1796,7 +1797,7 @@
     function jpFamily(rnd = Math.random, want = '', ratio = 'mid') {
         want = String(want || '').trim().toLowerCase();
         if (want) {
-            const f = JP_FAMILY.find(x => x.z === want || x.k === want || jpRomaji(x.k) === want || jpHangul(jpRomaji(x.k)) === want);
+            const f = JP_FAMILY.find(x => x.z === want || x.k === want || jpRomaji(x.k) === want || jpHangul(jpRomaji(x.k)) === want || jpHangul(jpRomaji(x.k), true) === want);
             if (f) return { ...f, fixed: true };
         }
         if (ratio === 'even') return pick(JP_FAMILY, rnd);
@@ -9293,7 +9294,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.110';
+    const TBD_VERSION = '0.2.111';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">

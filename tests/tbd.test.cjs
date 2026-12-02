@@ -5245,11 +5245,11 @@ test('v0.2.108: Slavic chips add Ukraine, Serbia and Bulgaria; the old picks giv
 test('v0.2.109: Japanese names (Archive) — names in use with one reading, Hangul and Hepburn, family ratio, no places, Merge as Split', () => {
     const { api } = load({ lang: 'ko' });
     const R = api.jpRomaji, H = k => api.jpHangul(api.jpRomaji(k));
-    // Hepburn without long marks; Hangul by the Korean rules for Japanese (외래어 표기법).
-    for (const [k, r, h] of [['たなか', 'tanaka', '다나카'], ['さとう', 'sato', '사토'], ['いのうえ', 'inoue', '이노우에'], ['おおつか', 'otsuka', '오츠카'],
-        ['ちば', 'chiba', '지바'], ['まつもと', 'matsumoto', '마츠모토'], ['はると', 'haruto', '하루토'], ['りゅうのすけ', 'ryunosuke', '류노스케'],
-        ['しょうた', 'shota', '쇼타'], ['ちなつ', 'chinatsu', '지나츠'], ['かのん', 'kanon', '가논'], ['あんな', 'anna', '안나'], ['けいた', 'keita', '게이타'],
-        ['だいち', 'daichi', '다이치'], ['すい', 'sui', '스이'], ['いっせい', 'issei', '잇세이'], ['けんいち', "ken'ichi", '겐이치'], ['きょうこ', 'kyoko', '교코'], ['じゅん', 'jun', '준']]) {
+    // Hepburn without long marks; Hangul as commonly written (타나카, 치바, 마츠모토).
+    for (const [k, r, h] of [['たなか', 'tanaka', '타나카'], ['さとう', 'sato', '사토'], ['いのうえ', 'inoue', '이노우에'], ['おおつか', 'otsuka', '오츠카'],
+        ['ちば', 'chiba', '치바'], ['まつもと', 'matsumoto', '마츠모토'], ['はると', 'haruto', '하루토'], ['りゅうのすけ', 'ryunosuke', '류노스케'],
+        ['しょうた', 'shota', '쇼타'], ['ちなつ', 'chinatsu', '치나츠'], ['かのん', 'kanon', '카논'], ['あんな', 'anna', '안나'], ['けいた', 'keita', '케이타'],
+        ['だいち', 'daichi', '다이치'], ['すい', 'sui', '스이'], ['いっせい', 'issei', '잇세이'], ['けんいち', "ken'ichi", '켄이치'], ['きょうこ', 'kyoko', '쿄코'], ['じゅん', 'jun', '준']]) {
         assert.equal(R(k), r, k);
         assert.equal(H(k), h, k);
     }
@@ -5315,7 +5315,7 @@ test('v0.2.109: Japanese names (Archive) — names in use with one reading, Hang
     const top = r => { let k = 0; for (let b = 0; b < 10; b++) for (const n of api.cacheNames({ ...base, jpFamRatio: r }, 20, [], seeded(400 + b))) if (['佐藤', '鈴木', '高橋', '田中', '伊藤'].includes(n.kor.famZ)) k++; return k; };
     assert.ok(top('real') > top('even') + 10, `${top('real')} ${top('even')}`);
     assert.equal(api.jpFamRatio({}), 'mid');
-    for (const w of ['田中', 'たなか', 'tanaka', '다나카']) assert.equal(api.jpFamily(seeded(1), w).z, '田中', w);
+    for (const w of ['田中', 'たなか', 'tanaka', '타나카', '다나카']) assert.equal(api.jpFamily(seeded(1), w).z, '田中', w);
     const fixed = api.cacheNames({ ...base, fixedFamily: '田中' }, 5, [], seeded(3));
     assert.ok(fixed.every(n => n.kor.famZ === '田中'));
     // 🔄 on one part keeps it Japanese and keeps the other part.
