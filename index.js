@@ -2994,7 +2994,7 @@
         '駅=えき=station=역=transit=3=h:역', '橋=ばし=bridge=다리=transit=2', '港=こう=port=항구=transit/sea=2=h:항', '津=つ=harbor=나루=transit/sea=1',
         '公園=こうえん=park=공원=park=3=h:공원', '庭=にわ=garden=뜰=park=1',
         '森=もり=forest=숲=forest=3', '林=ばやし=wood=수풀=forest=2', '谷=たに=valley=골짜기=forest/mountain=2',
-        '城=じょう=castle=성=fort=3=h:성', '砦=とりで=stockade=요새=fort=2=h', '関=せき=checkpoint=관문=fort/transit=1',
+        '城=じょう=castle=성=fort=3=h:성', '砦=とりで=stockade=요새=fort=2=h', '関=せき=checkpoint=관문=fort/transit=1=h:관문',
         '城跡=じょうあと=castle ruins=성터=ruins=2=h:성터', '遺跡=いせき=ruins=유적=ruins=2=h:유적', '古墳=こふん=burial mound=고분=ruins=1=h:고분',
         '廃村=はいそん=abandoned village=버려진 마을=ruins=1=h:폐촌',
     ].map(x => { const [t, k, en, ko, kinds, w, sep] = x.split('='); const [h, kos] = (sep || '').split(':'); return { t, k, en, ko, kinds: kinds.split('/'), w: Number(w), ...(h === 'h' ? { sep: true } : {}), ...(kos ? { kos } : {}) }; });
@@ -3015,10 +3015,11 @@
         '柳川=やな|がわ', '菊池=きく|ち', '月山=がっ|さん', '鹿島=か|しま', '熊谷=くま|がや', '萩原=はぎ|わら', '水戸=み|と', '松戸=まつ|ど',
     ].map(x => { const [z, r] = x.split('='); return [z, r.split('|')]; }));
     // Pairs that are everyday Japanese words, not names (雪山 snowy mountain, 松林 pine wood, 下水 sewer).
+    // v0.2.118: 鹿市 reads しかし ("but"), as in 中鹿市.
     const JP_PLACE_NOT = new Set(('白雪 白波 白桃 白熊 白鹿 白鶴 白星 白花 黒星 黒鳥 青竹 高波 高台 高原 大雪 大波 大水 大風 大霧 大関 大本 小石 小鳥 小雪 '
         + '小波 小鹿 小熊 小花 小菊 小水 長月 長波 長谷 長江 深山 深雪 深淵 深林 古風 古里 古池 古本 若桜 若鳥 北風 南波 南風 東風 '
         + '東寺 東宮 西鶴 西風 上水 上戸 下水 下町 下戸 中庭 奥月 三月 三水 三星 三岩 三宮 三蔵 三本 三戸 八月 八岳 八戸 八本 千鳥 '
-        + '千鶴 千石 千波 千里 千本 早稲 赤本 山林 山岳 川原 石庭 岩山 松林 杉林 竹島 竹林 竹岳 梅林 森林 雪山 雪原 水田 沢山 亀戸').split(' ').filter(Boolean));
+        + '千鶴 千石 千波 千里 千本 早稲 赤本 山林 山岳 川原 石庭 岩山 松林 杉林 竹島 竹林 竹岳 梅林 森林 雪山 雪原 水田 沢山 亀戸 鹿市').split(' ').filter(Boolean));
     // Hangul spellings that read as Korean words (하나만 "just one").
     const JP_PLACE_NOT_KO = new Set('하나만 하나다 하나에'.split(' '));
     function jpPlaceEnds(form) {
@@ -3053,9 +3054,10 @@
             if (end && end.sep && spec.length === 1 && JP_PLACE_MOD.includes(spec[0])) continue;
             if (end && /^[市県郡]$/.test(end.t) && spec.length === 1) continue;
             const all = (end ? [...spec, end] : spec).map(c => ({ ...c }));
-            for (let k = 0; k + 1 < all.length; k++) {
-                const o = JP_PLACE_READ.get(all[k].t + all[k + 1].t);
-                if (o) { all[k].k = o[0]; all[k + 1].k = o[1]; }
+            // v0.2.118: a piece already read by the pair before it keeps that reading (白山川 はくさんがわ, not 山川 やまかわ).
+            for (let k = 0, held = -1; k + 1 < all.length; k++) {
+                const o = k === held ? null : JP_PLACE_READ.get(all[k].t + all[k + 1].t);
+                if (o) { all[k].k = o[0]; all[k + 1].k = o[1]; held = k + 1; }
             }
             const hanja = all.map(c => c.t).join('');
             if (new Set(hanja).size < [...hanja].length) continue;
@@ -9708,7 +9710,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.117';
+    const TBD_VERSION = '0.2.118';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">

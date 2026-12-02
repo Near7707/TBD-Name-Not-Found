@@ -5680,9 +5680,10 @@ test('v0.2.117: Japanese places (Archive) — native readings, endings by kind, 
     const many = [];
     for (let b = 0; b < 30; b++) many.push(...api.cacheNames({ ...base, kind: 'any' }, 20, [], seeded(900 + b)));
     let hits = 0;
-    for (const n of many) for (let k = 0; k + 1 < n.frags.length; k++) {
-        const r = api.JP_PLACE_READ.get(n.frags[k].t + n.frags[k + 1].t);
-        if (r) { hits++; assert.ok(n.frags[k].rd === r[0] && n.frags[k + 1].rd === r[1], n.kor.hanja); }
+    // v0.2.118: a piece read by the pair before it keeps that reading (白山川: 白山 wins over 山川).
+    for (const n of many) for (let k = 0, held = -1; k + 1 < n.frags.length; k++) {
+        const r = k === held ? null : api.JP_PLACE_READ.get(n.frags[k].t + n.frags[k + 1].t);
+        if (r) { hits++; held = k + 1; assert.ok(n.frags[k].rd === r[0] && n.frags[k + 1].rd === r[1], n.kor.hanja); }
     }
     assert.ok(hits > 0);
     // English screen: Hepburn big.
@@ -5703,4 +5704,23 @@ test('v0.2.117: Japanese places (Archive) — native readings, endings by kind, 
     const merge = { ...base, roots: ['japanese', 'latin'], rootMix: 'merge' };
     assert.ok(api.jpMergeOff(merge) && !api.cacheMerge(merge));
     assert.match(api.cacheChipsHtml(merge), /id="tbd_jp_mix">[^<]*지명/);
+});
+
+test('v0.2.118: a checkpoint is written apart like a station (Fuka-seki, 후카 관문); 鹿市 never', () => {
+    const { api } = load({ lang: 'ko' });
+    const seki = api.JP_PLACE_END.find(e => e.t === '関');
+    assert.ok(seki.sep && seki.kos === '관문');
+    assert.ok(api.JP_PLACE_NOT.has('鹿市'));
+    let n = 0;
+    for (const kind of ['fort', 'transit', 'city']) for (let b = 0; b < 15; b++) {
+        for (const x of api.cacheNames({ target: 'place', method: 'cache', roots: ['japanese'], kind }, 20, [], seeded(700 + b))) {
+            assert.ok(!x.kor.hanja.includes('鹿市'), x.kor.hanja);
+            if (x.kor.hanja.endsWith('関')) { n++; assert.ok(x.kor.hangul.endsWith(' 관문') && /-seki$/.test(x.kor.roman), x.kor.hangul); }
+        }
+    }
+    assert.ok(n > 0);
+    // 白山 is はくさん, and the river after it stays がわ.
+    const hk = [];
+    for (let b = 0; b < 200 && !hk.length; b++) hk.push(...api.cacheNames({ target: 'place', method: 'cache', roots: ['japanese'], kind: 'water' }, 20, [], seeded(3000 + b)).filter(x => x.kor.hanja === '白山川'));
+    if (hk.length) assert.equal(hk[0].kor.kana, 'はくさんがわ');
 });
