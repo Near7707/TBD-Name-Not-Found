@@ -4948,3 +4948,161 @@ test('v0.2.105: Latin countries row shows under the Era row with Latin on Today,
     assert.match(en.reviewFormLine(form), /Latin names: Era: Today \(Spain, Portugal, common names\)/);
     assert.match(en.reviewFormLine({ ...form, latLands: undefined }), /Latin names: Era: Today \(Italy, common names\)/);
 });
+
+test('v0.2.106: Czech and Russian Today lists are real names with the woman form of a family name (Tereza Prochazkova, Darya Morozova)', () => {
+    const { api } = load({ lang: 'ko' });
+    const CZ = api.CZECH_NOW.cz, RU = api.RUSSIAN_NOW.ru;
+    assert.ok(CZ.m.length >= 75 && CZ.f.length >= 75 && CZ.family.length >= 95, `${CZ.m.length} ${CZ.f.length} ${CZ.family.length}`);
+    assert.ok(RU.m.length >= 75 && RU.f.length >= 70 && RU.family.length >= 110, `${RU.m.length} ${RU.f.length} ${RU.family.length}`);
+    const czWord = /^[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]+$/, ruWord = /^[A-Z][a-z]+$/;
+    for (const [D, word] of [[CZ, czWord], [RU, ruWord]]) {
+        for (const list of [D.m, D.f, D.family]) {
+            assert.equal(new Set(list.map(x => x.t)).size, list.length);
+            for (const x of list) assert.ok(word.test(x.t) && (!x.tf || word.test(x.tf)) && x.en && x.ko && x.from && !/\(/.test(x.en) && api.LAT_FROM[x.from], JSON.stringify(x));
+        }
+        assert.ok(!D.m.some(x => D.f.some(y => y.t === x.t)));
+        const keys = D.family.map(x => api.slFamKey({ text: x.t }));
+        assert.equal(new Set(keys).size, keys.length);
+    }
+    assert.deepEqual([...api.LAT_FROM.cz], ['Czech', '체코어']);
+    assert.deepEqual([...api.LAT_FROM.ru], ['Russian', '러시아어']);
+    // Czech: every family name has a woman form (-ý → -á, -a → -ová, -ek → -ková, -ec → -cová, else + -ová; Kadlecová keeps its e).
+    for (const x of CZ.family) {
+        const t = x.t;
+        const rule = /ý$/.test(t) ? t.replace(/ý$/, 'á') : /a$/.test(t) ? t.replace(/a$/, 'ová') : /něk$/.test(t) ? t.replace(/něk$/, 'ňková')
+            : /ek$/.test(t) ? t.replace(/ek$/, 'ková') : /ec$/.test(t) && t !== 'Kadlec' ? t.replace(/ec$/, 'cová') : t + 'ová';
+        assert.equal(x.tf, rule, t);
+    }
+    for (const [m, f] of [['Novák', 'Nováková'], ['Černý', 'Černá'], ['Procházka', 'Procházková'], ['Němec', 'Němcová'], ['Hájek', 'Hájková'], ['Vaněk', 'Vaňková']])
+        assert.ok(CZ.family.some(x => x.t === m && x.tf === f), m);
+    // Russian: -ov / -ev / -in + a, -sky → -skaya; -ykh / -ikh / -enko stay the same.
+    for (const x of RU.family) {
+        if (/(ykh|ikh|enko)$/.test(x.t)) assert.ok(!x.tf, x.t);
+        else assert.equal(x.tf, /sky$/.test(x.t) ? x.t.replace(/sky$/, 'skaya') : x.t + 'a', x.t);
+    }
+    // Every man's name gives a father's name for a son and a daughter.
+    assert.equal(api.RU_PATRO.m.length, RU.m.length);
+    assert.equal(api.RU_PATRO.f.length, RU.m.length);
+    for (const [g, pm, pf] of [['Ivan', 'Ivanovich', 'Ivanovna'], ['Ilya', 'Ilyich', 'Ilyinichna'], ['Sergei', 'Sergeyevich', 'Sergeyevna'], ['Lev', 'Lvovich', 'Lvovna'], ['Nikita', 'Nikitich', 'Nikitichna']])
+        assert.ok(RU.m.some(x => x.t === g && x.pm === pm && x.pf === pf), g);
+    assert.ok(api.RU_PATRO.m.every(x => /(ich)$/.test(x.t) && /\(.+\)/.test(x.en)) && api.RU_PATRO.f.every(x => /(na)$/.test(x.t)));
+    // Given name (or the father's name) and a family name made from it are kept apart.
+    for (const [g, f] of [['Petr', 'Pešková'], ['Jan', 'Janda'], ['Tomáš', 'Tůma'], ['Jakub', 'Kubát']]) assert.ok(api.czKin(g, f), g + ' ' + f);
+    for (const [g, f] of [['Pyotr', 'Petrov'], ['Ivan', 'Ivanova'], ['Ivanovich', 'Ivanov'], ['Sergeyevna', 'Sergeyeva'], ['Ilyich', 'Ilyin']]) assert.ok(api.ruKin(g, f), g + ' ' + f);
+    assert.ok(!api.czKin('Tereza', 'Novák') && !api.ruKin('Darya', 'Morozova') && !api.ruKin('Ivanovich', 'Sokolov'));
+    // One family across Poland and Czechia; the man's and the woman's form are one family.
+    assert.equal(api.slFamKey({ text: 'Novák' }), api.nowFamKey('pl', { text: 'Nowak' }));
+    assert.equal(api.slFamKey({ text: 'Nováková' }), api.slFamKey({ text: 'Novák' }));
+    assert.equal(api.slFamKey({ text: 'Uspenskaya' }), api.slFamKey({ text: 'Uspensky' }));
+    // Same-name lines start with the Polish form; the rest are in the Czech or Russian lists.
+    const pl = new Set([...api.POLISH_NOW.pl.m, ...api.POLISH_NOW.pl.f].map(x => x.t));
+    const other = new Set([...CZ.m, ...CZ.f, ...RU.m, ...RU.f].map(x => x.t));
+    for (const g of api.SL_SAME) { const [c, ...rest] = g.split(' '); assert.ok(pl.has(c), c); for (const t of rest) assert.ok(other.has(t), t); }
+    const head = (c, t) => [...api.latNowHeads({ latNow: c, name: t })][0];
+    assert.equal(head('cz', 'Petr'), head('pl', 'Piotr'));
+    assert.equal(head('ru', 'Pyotr'), head('pl', 'Piotr'));
+    assert.equal(head('cz', 'Hana'), head('pl', 'Anna'));
+    assert.notEqual(head('ru', 'Yury'), head('ru', 'Georgy'));
+    assert.ok(api.CZ_NOW_NOT.has('jan novák') && api.RU_NOW_NOT.has('ivan ivanov') && api.RU_NOW_NOT.has('vladimir putin'));
+});
+
+test('v0.2.106: Slavic countries chips pick Poland, Czechia or Russia, one per name; only Poland on keeps the old names', () => {
+    const { api } = load({ lang: 'ko' });
+    const base = { target: 'person', method: 'cache', roots: ['slavic'], ckinds: ['common'], rootEra: { slavic: 'now' }, parts: ['given', 'family'], gender: 'any' };
+    assert.deepEqual([...api.pickedSlavLands({})], ['pl']);
+    assert.deepEqual([...api.pickedSlavLands({ slavLands: ['ru', 'xx', 'cz'] })], ['cz', 'ru']);
+    assert.equal(JSON.stringify(api.cacheNames({ ...base, slavLands: ['pl'] }, 10, [], seeded(2030))), JSON.stringify(api.cacheNames(base, 10, [], seeded(2030))));
+    for (const c of ['cz', 'ru']) {
+        const D = c === 'cz' ? api.CZECH_NOW.cz : api.RUSSIAN_NOW.ru;
+        for (const gender of ['masculine', 'feminine']) {
+            const r = api.cacheNames({ ...base, slavLands: [c], gender }, 20, [], seeded(2030));
+            for (const n of r) {
+                assert.equal(n.latNow, c);
+                const g = n.pieces[0], f = n.pieces[1];
+                assert.ok(D[gender === 'feminine' ? 'f' : 'm'].some(x => x.t === g.text), n.name);
+                const row = D.family.find(x => x.t === f.text || x.tf === f.text);
+                assert.ok(row, n.name);
+                assert.equal(f.text, gender === 'feminine' && row.tf ? row.tf : row.t, n.name);
+                assert.equal(f.branch, c === 'cz' ? 'nowcz' : 'nowru');
+            }
+        }
+    }
+    // Russian middle name: the father's name, in the son's or the daughter's form.
+    for (const gender of ['masculine', 'feminine']) {
+        const r = api.cacheNames({ ...base, slavLands: ['ru'], gender, parts: ['given', 'middle', 'family'] }, 20, [], seeded(77));
+        for (const n of r) {
+            const mid = n.pieces.find(p => p.role === 'middle');
+            assert.ok(api.RU_PATRO[gender === 'feminine' ? 'f' : 'm'].some(x => x.t === mid.text), n.name);
+            assert.match(mid.frags[0].ko, /^아버지 이름 \(/);
+        }
+        // 🔄 on the middle name gives another father's name of the same form.
+        const out = api.latinNowPiece(r[0], 1, [], seeded(7));
+        assert.ok(out && out.text !== r[0].pieces[1].text && api.RU_PATRO[gender === 'feminine' ? 'f' : 'm'].some(x => x.t === out.text));
+    }
+    // A Czech middle name is a second given name, as before.
+    for (const n of api.cacheNames({ ...base, slavLands: ['cz'], parts: ['given', 'middle', 'family'] }, 10, [], seeded(77)))
+        assert.ok([...api.CZECH_NOW.cz.m, ...api.CZECH_NOW.cz.f].some(x => x.t === n.pieces[1].text), n.name);
+    let seen = new Set();
+    for (let b = 0; b < 30; b++) for (const n of api.cacheNames({ ...base, slavLands: ['pl', 'cz', 'ru'] }, 10, [], seeded(500 + b))) seen.add(n.latNow);
+    assert.deepEqual([...seen].sort(), ['cz', 'pl', 'ru']);
+    // Famous pairs, kin pairs and the same family twice stay out over many lists.
+    for (let b = 0; b < 40; b++) {
+        const r = api.cacheNames({ ...base, slavLands: ['pl', 'cz', 'ru'], parts: ['given', 'middle', 'family'], gender: b % 2 ? 'feminine' : 'masculine' }, 20, [], seeded(4040 + b));
+        const keys = [], heads = [];
+        for (const n of r) {
+            const g = n.pieces[0].text, m = n.pieces[1].text, f = n.pieces[2];
+            const NOT = { pl: api.PL_NOW_NOT, cz: api.CZ_NOW_NOT, ru: api.RU_NOW_NOT }[n.latNow];
+            const KIN = { pl: api.plKin, cz: api.czKin, ru: api.ruKin }[n.latNow];
+            assert.ok(!NOT.has(`${g} ${f.text}`.toLowerCase()) && !KIN(g, f.text) && !KIN(m, f.text), n.name);
+            keys.push(api.nowFamKey(n.latNow, f));
+            heads.push(...new Set(api.latNowHeads(n)));
+        }
+        assert.equal(new Set(keys).size, keys.length);
+        assert.equal(new Set(heads).size, heads.length);
+    }
+    // Given name only.
+    assert.ok(api.cacheNames({ ...base, parts: ['given'], slavLands: ['ru'] }, 10, [], seeded(2030)).every(n => !n.pieces && n.latNow === 'ru' && n.branch === 'nowru'));
+    // A family name typed in stays as typed.
+    assert.ok(api.cacheNames({ ...base, slavLands: ['cz'], fixedFamily: 'Vela', gender: 'feminine' }, 10, [], seeded(2030)).every(n => n.pieces[1].text === 'Vela'));
+});
+
+test('v0.2.106: Celtic and Norse country chips keep every land on by default and pick lands when some are off', () => {
+    const { api } = load({ lang: 'ko' });
+    const base = { target: 'person', method: 'cache', roots: ['norse', 'celtic'], ckinds: ['common'], rootEra: { norse: 'now' }, parts: ['given', 'family'], gender: 'any' };
+    assert.deepEqual([...api.pickedLands({}, 'norse')], ['n', 's', 'd']);
+    assert.deepEqual([...api.pickedLands({}, 'celtic')], ['i', 'w']);
+    assert.equal(JSON.stringify(api.cacheNames({ ...base, scLands: ['n', 's', 'd'], ceLands: ['w', 'i'] }, 20, [], seeded(2030))), JSON.stringify(api.cacheNames(base, 20, [], seeded(2030))));
+    for (let b = 0; b < 10; b++) {
+        const r = api.cacheNames({ ...base, scLands: ['s'], ceLands: ['w'] }, 20, [], seeded(300 + b));
+        for (const n of r) assert.equal(n.latLand, n.latNow === 'sc' ? 's' : 'w', n.name);
+    }
+    const r2 = api.cacheNames({ ...base, scLands: ['d', 'n'] }, 20, [], seeded(5));
+    assert.ok(r2.filter(n => n.latNow === 'sc').every(n => n.latLand === 'd' || n.latLand === 'n'));
+});
+
+test('v0.2.106: country rows show under the Era row with their root on Today, and Copy all names the countries', () => {
+    const { api } = load({ lang: 'ko' });
+    const en = load({ lang: 'en' }).api;
+    const form = { target: 'person', method: 'cache', roots: ['slavic', 'norse'], ckinds: ['common'], rootEra: { slavic: 'now' }, slavLands: ['cz', 'ru'], scLands: ['s'], parts: ['given', 'family'] };
+    assert.ok(api.landShow(form, 'slavic') && api.landShow(form, 'norse') && !api.landShow(form, 'celtic'));
+    assert.ok(!api.landShow({ ...form, rootEra: {} }, 'slavic'));
+    assert.ok(!api.landShow({ ...form, target: 'place' }, 'slavic'));
+    const html = api.latEraHtml(form);
+    assert.match(html, /id="tbd_slavland"/);
+    assert.match(html, /슬라브 나라 \(요즘\)/);
+    assert.match(html, /data-chip="slavland" data-v="cz" aria-pressed="true">체코/);
+    assert.match(html, /data-chip="slavland" data-v="pl" aria-pressed="false">폴란드/);
+    assert.match(html, /id="tbd_scland"><div class="tbd-chips-label">북유럽 나라 \(요즘\)/);
+    assert.match(html, /data-chip="scland" data-v="s" aria-pressed="true">스웨덴/);
+    assert.match(html, /id="tbd_celand" hidden/);
+    assert.match(html, /아버지 이름이 들어가요/);
+    assert.match(en.landRowHtml(form, 'slavic'), /Slavic countries \(Today\)[\s\S]*Czechia[\s\S]*middle name is the father/);
+    assert.match(en.reviewFormLine(form), /Slavic names: Era: Today \(Czechia, Russia, common names\)/);
+    assert.match(en.reviewFormLine(form), /Norse names: Era: Today \(Sweden, common names\)/);
+    const plain = en.reviewFormLine({ ...form, slavLands: undefined, scLands: undefined });
+    assert.match(plain, /Slavic names: Era: Today \(Poland, common names\)/);
+    assert.match(plain, /Norse names: Era: Today \(Scandinavia, common names\)/);
+    const r = en.cacheNames({ ...form, roots: ['slavic'] }, 3, [], seeded(2030));
+    en.setResults(r);
+    assert.match(en.reviewText(), /real name list: (Czechia|Russia) today/);
+});
