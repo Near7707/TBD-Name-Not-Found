@@ -5611,3 +5611,19 @@ test('v0.2.115: Slavic chips add Croatia and Slovakia after Bulgaria; the old pi
     en.setResults(r);
     assert.match(en.reviewText(), /real name list: (Croatia|Slovakia) today/);
 });
+
+test('v0.2.116: the result buttons sit on the part buttons\' line with ⋯ on wide screens too', () => {
+    const css = readFileSync(join(__dirname, '..', 'style.css'), 'utf8');
+    // The row rules are outside any @media block now; the phone block keeps only the foot line.
+    const top = css.split('\n').filter(l => l.startsWith('.tbd-row:not(.tbd-frow)'));
+    for (const r of [/^\.tbd-row:not\(\.tbd-frow\) \{ display: flex; flex-wrap: wrap;/, /> \.tbd-row-main \{ display: contents; \}/, /\.tbd-row-text \{ flex: 1 1 100%; \}/,
+        /\.tbd-row-btns \{ order: 2; display: flex;/, /\.tbd-row-btns > \.tbd-more-btn \{ display: inline-block; \}/,
+        /\.tbd-row-btns:not\(\.tbd-open\) > :is\(\.tbd-refine, \.tbd-check-btn\):not\(\.tbd-on\) \{ display: none; \}/])
+        assert.ok(top.some(l => r.test(l)), String(r));
+    const i = css.indexOf('.tbd-foot .tbd-status:has(~ .tbd-foot-btns #tbd_review)');
+    const media = css.slice(css.lastIndexOf('@media', i), css.indexOf('\n}', i));
+    assert.ok(!media.includes('.tbd-row'));
+    // Found rows keep the plain box (no ⋯).
+    assert.match(css, /\n\.tbd-row-btns \{ display: contents; \}/);
+    assert.match(css, /\n\.tbd-more-btn \{ display: none; \}/);
+});
