@@ -7826,10 +7826,22 @@
         return `tbd-panel tbd-theme-${st.theme}${st.effects ? '' : ' tbd-fx-off'}`;
     }
 
+    // v0.2.107: the window scrolls as one box, so a new page (⚙, Found, Roster) kept the old scroll and opened
+    // half-way down. A new page now starts at the top, and the name page comes back to where it was.
+    let shownView = null;
+    let formScroll = 0;
     function render() {
-        const st = settings();
         const $p = $('#tbd_panel');
         if (!$p.length) return;
+        const from = shownView;
+        if (from === 'form' && view !== 'form') formScroll = $p.scrollTop() || 0;
+        drawView($p);
+        shownView = view;
+        if (from !== view) $p.scrollTop(view === 'form' ? formScroll : 0);
+    }
+
+    function drawView($p) {
+        const st = settings();
         $p.attr('class', panelClasses(st));
         if (view === 'settings') {
             $p.html(`${headerHtml(st.theme)}<div class="tbd-psettings">${settingsFieldsHtml('p')}
@@ -8520,7 +8532,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.106';
+    const TBD_VERSION = '0.2.107';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
