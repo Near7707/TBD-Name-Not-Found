@@ -5381,3 +5381,86 @@ test('v0.2.113: a Japanese given name ending in -ro u is written 코타로, not 
     assert.equal(hit[0].kor.roman, 'Kotaro');
 });
 
+
+test('v0.2.114: Traditional characters chip for Chinese names and places', () => {
+    const { api } = load({ lang: 'ko' });
+    // The table: one Traditional form each, no character maps to itself, and Simplified comes back.
+    const T = [...api.ZH_TRAD];
+    assert.ok(T.length >= 220);
+    assert.equal(new Set(T.map(([, b]) => b)).size, T.length);
+    for (const [a, b] of T) { assert.notEqual(a, b); assert.equal(api.zhSimp(b), a); }
+    assert.equal(api.zhTrad('刘子涵'), '劉子涵');
+    assert.equal(api.zhTrad('欧阳晓风'), '歐陽曉風');
+    assert.equal(api.zhTrad('昆仑山'), '崑崙山');
+    assert.equal(api.zhTrad('诸葛云台'), '諸葛雲臺');
+    assert.equal(api.zhTrad('碧游宫'), '碧游宮');
+    for (const keep of ['余', '于', '范', '岳', '杰', '采', '松', '谷', '里', '沈', '胡', '姜']) assert.equal(api.zhTrad(keep), keep, keep);
+    assert.equal(api.zhSimp('崑崙'), '昆仑');
+    assert.equal(api.zhScript({}), 'simp');
+    assert.equal(api.zhScript({ zhScript: 'trad' }), 'trad');
+    assert.equal(api.zhScript({ zhScript: 'x' }), 'simp');
+    const simpled = [...api.ZH_TRAD.keys()];
+    const forms = [
+        { target: 'person', method: 'cache', roots: ['chinese'], ckinds: ['common'], parts: ['given', 'family'] },
+        { target: 'person', method: 'cache', roots: ['chinese'], ckinds: ['common'], parts: ['given', 'family'], zhEra: 'wuxia', zhTitle: 'on' },
+        { target: 'person', method: 'cache', roots: ['chinese'], ckinds: ['common'], parts: ['given', 'family'], zhEra: 'xianxia', zhTitle: 'only' },
+        { target: 'place', method: 'cache', roots: ['chinese'], kind: 'any' },
+        { target: 'place', method: 'cache', roots: ['chinese'], kind: 'any', zhPlaceEra: 'xianxia' },
+    ];
+    let changed = 0;
+    for (const [b, form] of forms.entries()) {
+        // Simplified (the default) is exactly the old result; Traditional draws the same names.
+        const a0 = api.cacheNames(form, 20, [], seeded(7100 + b));
+        const a1 = api.cacheNames({ ...form, zhScript: 'simp' }, 20, [], seeded(7100 + b));
+        assert.equal(JSON.stringify(a0), JSON.stringify(a1));
+        assert.ok(a0.every(r => !r.kor.trad));
+        const t = api.cacheNames({ ...form, zhScript: 'trad' }, 20, [], seeded(7100 + b));
+        assert.deepEqual(t.map(r => r.name), a0.map(r => r.name));
+        for (const r of t) {
+            assert.equal(r.kor.trad, true);
+            const shown = api.zhShown(r, r.kor.hanja);
+            if (shown !== r.kor.hanja) changed++;
+            assert.ok(![...shown].some(c => simpled.includes(c)), shown);
+            assert.ok(api.koAltHtml(r).includes(shown));
+            const fr = api.fragsHtml(r);
+            assert.ok(![...fr].some(c => simpled.includes(c)), fr);
+            if (r.title && !r.titleOnly) assert.ok(api.titleHtml(r).includes(api.zhTrad(r.title.z)));
+            const e = api.foundEntry(r);
+            assert.equal(e.kor.trad, true);
+            assert.ok(api.koAltHtml(e).includes(shown));
+        }
+        const txt = api.reviewText(t.map(r => ({ ...r, form: { ...form, zhScript: 'trad' } })));
+        assert.match(txt, /Chinese characters: Traditional/);
+        assert.ok(![...txt].some(c => simpled.includes(c)), 'copy all has no simplified-only characters');
+        assert.doesNotMatch(api.reviewText(a0.map(r => ({ ...r, form }))), /Chinese characters/);
+    }
+    assert.ok(changed > 40, `characters changed in ${changed} names`);
+    // 🔄 on one part keeps Traditional.
+    const pf = { target: 'person', method: 'cache', roots: ['chinese'], ckinds: ['common'], parts: ['given', 'family'], zhScript: 'trad' };
+    const src = api.cacheNames(pf, 1, [], seeded(7200))[0];
+    const next = api.cachePiece(src, src.pieces.findIndex(p => p.role === 'given'), pf, [], seeded(7201));
+    assert.ok(next && next._kor.trad);
+    const wf = { ...pf, zhEra: 'wuxia', zhTitle: 'only' };
+    const ws = api.cacheNames(wf, 1, [], seeded(7202))[0];
+    const wn = api.cachePiece(ws, 0, wf, [], seeded(7203));
+    assert.ok(wn && wn._kor.trad);
+    // The family-name field takes Traditional too.
+    assert.equal(api.zhFamily(seeded(1), '劉').z, '刘');
+    assert.equal(api.zhFamily(seeded(1), '歐陽').z, '欧阳');
+    const fixed = api.cacheNames({ ...pf, fixedFamily: '張' }, 5, [], seeded(7204));
+    assert.ok(fixed.every(r => r.kor.famZ === '张' && api.zhShown(r, r.kor.hanja).startsWith('張')));
+    // The chip rows: last Chinese row on person boards and place boards, hidden without Chinese.
+    const ph = api.cacheChipsHtml(pf);
+    assert.match(ph, /<div id="tbd_zhscript">/);
+    assert.match(ph, /data-chip="zhscript" data-v="trad" aria-pressed="true"/);
+    assert.match(ph, /번체: 타이완/);
+    assert.ok(ph.indexOf('tbd_zhscript') > ph.indexOf('tbd_zhfam'));
+    assert.match(api.cacheChipsHtml({ ...pf, zhScript: 'simp' }), /class="tbd-note tbd-zhscript-tip" hidden/);
+    const plh = api.cacheChipsHtml({ target: 'place', method: 'cache', roots: ['chinese'] });
+    assert.match(plh, /<div id="tbd_zhpscript">/);
+    assert.match(plh, /data-chip="zhscript" data-v="simp" aria-pressed="true"/);
+    assert.match(api.cacheChipsHtml({ target: 'person', method: 'cache', roots: ['latin'], ckinds: ['common'] }), /<div id="tbd_zhscript" hidden>/);
+    assert.match(api.cacheChipsHtml({ target: 'place', method: 'cache', roots: ['latin'] }), /<div id="tbd_zhpscript" hidden>/);
+    const { api: en } = load({ lang: 'en' });
+    assert.match(en.cacheChipsHtml(pf), /Chinese characters[\s\S]*Simplified[\s\S]*Traditional/);
+});
