@@ -184,12 +184,12 @@ test('reshape prompt asks for real sound changes and can ask for just one', () =
 
 test('places get place rules, kind and setting-fitting seeds', () => {
     const { api } = load();
-    const form = { target: 'place', vibe: 'scifi', kind: 'planet', kindText: '', gender: 'any', length: 'any', sound: 'any', mustContain: '' };
+    const form = { target: 'place', vibe: 'scifi', kind: 'transit', kindText: '', gender: 'any', length: 'any', sound: 'any', mustContain: '' };
     const seeds = api.rollSeeds(20, form, seeded(4));
     for (const s of seeds) assert.ok(api.SPARKS.scifi.includes(s.spark), `sci-fi seed should be sci-fi: ${s.spark}`);
     assert.ok(!seeds.some(s => ['-wyn', '-ia', '-el'].includes(s.ending)), 'places never get person endings');
     const user = api.buildMessages(form, seeds.slice(0, 3), {})[1].content;
-    assert.match(user, /specifically a planet, moon or space station/);
+    assert.match(user, /specifically a station, port or airport/);
     assert.match(user, /not like a person's first name/);
     assert.match(user, /tech or corporate roots/);
     assert.match(user, /setting and what is being named come first/);
@@ -3887,7 +3887,7 @@ test('v0.2.91: wuxia and xianxia places (Era chips on place boards)', () => {
     }
     assert.ok(!api.ZH_WXP_FRONT.xianxia.some(f => f.t === '澄心' || f.t === '悬空' || f.t === '天音'));
     // Boards: Korean reading big, ending fits the kind, no doubles, famous places marked.
-    const kinds = ['any', 'region', 'city', 'town', 'street', 'building', 'transit', 'park', 'mountain', 'water', 'forest', 'sea', 'fort', 'ruins', 'planet'];
+    const kinds = ['any', 'region', 'city', 'town', 'street', 'building', 'transit', 'park', 'mountain', 'water', 'forest', 'sea', 'fort', 'ruins'];
     let famous = 0, all = 0;
     for (const era of ['wuxia', 'xianxia']) for (const kind of kinds) for (let b = 0; b < 3; b++) {
         const list = api.cacheNames({ ...base, kind, zhPlaceEra: era }, 20, [], seeded(2030 + b));
@@ -3908,7 +3908,7 @@ test('v0.2.91: wuxia and xianxia places (Era chips on place boards)', () => {
             assert.ok(!api.ZH_WXP_NOT_KO.has(k.dok.slice(1, 3)), k.dok);
             const end = [...api.ZH_WXP_END[era], ...api.ZH_PLACE_END].find(e => k.hanja.slice(2) === e.t);
             assert.ok(end, k.hanja);
-            if (kind !== 'any' && kind !== 'planet') assert.ok(end.kinds.includes(kind), `${era} ${kind} ${k.hanja}`);
+            if (kind !== 'any') assert.ok(end.kinds.includes(kind), `${era} ${kind} ${k.hanja}`);
         }
     }
     assert.ok(famous / all > 0.04 && famous / all < 0.14, `${famous}/${all}`);
@@ -5731,4 +5731,17 @@ test('v0.2.119: a stockade uses the Korean word too (사와 요새, Sawa-toride)
     const list = api.cacheNames({ target: 'place', method: 'cache', roots: ['japanese'], kind: 'fort' }, 20, [], seeded(7));
     const forts = list.filter(x => x.kor.hanja.endsWith('砦'));
     assert.ok(forts.length && forts.every(x => x.kor.hangul.endsWith(' 요새') && /-toride$/.test(x.kor.roman)));
+});
+
+test('v0.2.120: planet is gone from the place kinds; a saved planet becomes any', () => {
+    for (const lang of ['', 'ko']) {
+        const { api } = load({ lang });
+        assert.ok(!api.KINDS.place.includes('planet'));
+        assert.equal(api.normalizeKind('place', 'planet'), 'any');
+        assert.ok(!('planet' in api.STRINGS.en.k.place) && !('planet' in api.STRINGS.ko.k.place));
+        assert.ok(!/planet/.test(api.STRINGS.en.koNote.place) && !/행성/.test(api.STRINGS.ko.koNote.place));
+        assert.ok(!/planet/.test(api.targetText({ target: 'place', kind: 'planet', kindText: '' })));
+        const list = api.cacheNames({ target: 'place', method: 'cache', roots: ['korean'], kind: 'planet', koPlaceKinds: ['pure'] }, 20, [], seeded(9));
+        assert.equal(list.length, 20);
+    }
 });
