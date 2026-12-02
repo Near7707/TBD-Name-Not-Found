@@ -5724,3 +5724,11 @@ test('v0.2.118: a checkpoint is written apart like a station (Fuka-seki, 후카 
     for (let b = 0; b < 200 && !hk.length; b++) hk.push(...api.cacheNames({ target: 'place', method: 'cache', roots: ['japanese'], kind: 'water' }, 20, [], seeded(3000 + b)).filter(x => x.kor.hanja === '白山川'));
     if (hk.length) assert.equal(hk[0].kor.kana, 'はくさんがわ');
 });
+
+test('v0.2.119: a stockade uses the Korean word too (사와 요새, Sawa-toride)', () => {
+    const { api } = load({ lang: 'ko' });
+    assert.equal(api.JP_PLACE_END.find(e => e.t === '砦').kos, '요새');
+    const list = api.cacheNames({ target: 'place', method: 'cache', roots: ['japanese'], kind: 'fort' }, 20, [], seeded(7));
+    const forts = list.filter(x => x.kor.hanja.endsWith('砦'));
+    assert.ok(forts.length && forts.every(x => x.kor.hangul.endsWith(' 요새') && /-toride$/.test(x.kor.roman)));
+});

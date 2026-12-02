@@ -2994,7 +2994,7 @@
         '駅=えき=station=역=transit=3=h:역', '橋=ばし=bridge=다리=transit=2', '港=こう=port=항구=transit/sea=2=h:항', '津=つ=harbor=나루=transit/sea=1',
         '公園=こうえん=park=공원=park=3=h:공원', '庭=にわ=garden=뜰=park=1',
         '森=もり=forest=숲=forest=3', '林=ばやし=wood=수풀=forest=2', '谷=たに=valley=골짜기=forest/mountain=2',
-        '城=じょう=castle=성=fort=3=h:성', '砦=とりで=stockade=요새=fort=2=h', '関=せき=checkpoint=관문=fort/transit=1=h:관문',
+        '城=じょう=castle=성=fort=3=h:성', '砦=とりで=stockade=요새=fort=2=h:요새', '関=せき=checkpoint=관문=fort/transit=1=h:관문',
         '城跡=じょうあと=castle ruins=성터=ruins=2=h:성터', '遺跡=いせき=ruins=유적=ruins=2=h:유적', '古墳=こふん=burial mound=고분=ruins=1=h:고분',
         '廃村=はいそん=abandoned village=버려진 마을=ruins=1=h:폐촌',
     ].map(x => { const [t, k, en, ko, kinds, w, sep] = x.split('='); const [h, kos] = (sep || '').split(':'); return { t, k, en, ko, kinds: kinds.split('/'), w: Number(w), ...(h === 'h' ? { sep: true } : {}), ...(kos ? { kos } : {}) }; });
@@ -9710,7 +9710,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.118';
+    const TBD_VERSION = '0.2.119';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
