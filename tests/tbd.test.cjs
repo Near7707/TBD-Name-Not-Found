@@ -5324,11 +5324,11 @@ test('v0.2.109: Japanese names (Archive) — names in use with one reading, Hang
     assert.ok(piece && piece._kor.jp && piece._kor.givenZ === src.kor.givenZ && piece._kor.famZ !== src.kor.famZ);
     const piece2 = api.cachePiece(src, 1, { ...base, gender: 'feminine' }, [], seeded(4));
     assert.ok(piece2 && piece2._kor.famZ === src.kor.famZ && piece2._kor.givenZ !== src.kor.givenZ);
-    // No places yet: alone it says so; with another root only that root makes places.
-    assert.equal(api.cacheNeed({ ...base, target: 'place' }), 'jpPlace');
-    assert.match(api.cacheChipsHtml({ ...base, target: 'place' }), /id="tbd_jp_place">/);
+    // v0.2.117: places now — alone nothing is missing; with another root both make places.
+    assert.equal(api.cacheNeed({ ...base, target: 'place' }), '');
+    assert.match(api.cacheChipsHtml({ ...base, target: 'place' }), /id="tbd_jp_place" hidden/);
     const mixed = api.cacheNames({ ...base, target: 'place', roots: ['japanese', 'latin'], kind: 'any' }, 10, [], seeded(6));
-    assert.ok(mixed.length === 10 && mixed.every(n => n.root === 'latin'));
+    assert.ok(mixed.length === 10 && mixed.some(n => n.root === 'latin') && mixed.some(n => n.root === 'japanese'));
     // Merge runs as Split, with a note; the chips show the Japanese family ratio.
     const merge = { ...base, roots: ['japanese', 'latin'], rootMix: 'merge' };
     assert.ok(api.jpMergeOff(merge) && !api.cacheMerge(merge));
@@ -5626,4 +5626,81 @@ test('v0.2.116: the result buttons sit on the part buttons\' line with ⋯ on wi
     // Found rows keep the plain box (no ⋯).
     assert.match(css, /\n\.tbd-row-btns \{ display: contents; \}/);
     assert.match(css, /\n\.tbd-more-btn \{ display: none; \}/);
+});
+
+test('v0.2.117: Japanese places (Archive) — native readings, endings by kind, written apart', () => {
+    const { api } = load({ lang: 'ko' });
+    const base = { target: 'place', method: 'cache', roots: ['japanese'] };
+    const KINDS = ['mountain', 'water', 'sea', 'town', 'city', 'region', 'street', 'building', 'transit', 'park', 'forest', 'fort', 'ruins'];
+    const kanaRe = /^[ぁ-ゖ]+$/;
+    // The data: characters, kana, meanings; endings for known kinds; no piece twice.
+    for (const list of [api.JP_PLACE_MOD, api.JP_PLACE_NAT, api.JP_PLACE_END, api.JP_CITY_TAIL]) {
+        for (const c of list) assert.ok(/^[一-鿿々]+[り]?$/.test(c.t) && kanaRe.test(c.k) && c.en && c.ko, c.t);
+        assert.equal(new Set(list.map(c => c.t)).size, list.length);
+    }
+    for (const e of api.JP_PLACE_END) assert.ok(e.kinds.length && e.kinds.every(k => KINDS.includes(k)) && e.w > 0, e.t);
+    for (const k of KINDS) assert.ok(api.JP_PLACE_END.some(e => e.kinds.includes(k)), k);
+    for (const [z, r] of api.JP_PLACE_READ) assert.ok([...z].length === 2 && r.length === 2 && r.every(x => kanaRe.test(x)), z);
+    for (const w of api.JP_PLACE_NOT) assert.ok(!api.JP_PLACE_READ.has(w), w);
+    assert.ok(api.JP_PLACE_NOT.has('竹島') && api.JP_PLACE_NOT.has('下水'));
+    // Boards: every kind, twenty different names, Hangul big on the Korean screen, kana and Hepburn kept.
+    const endOf = n => (n.frags.length > 1 && api.JP_PLACE_END.find(e => e.t === n.frags[n.frags.length - 1].t)) || null;
+    let one = 0, all = 0;
+    for (const kind of KINDS) for (const seed of [3, 7]) {
+        const list = api.cacheNames({ ...base, kind }, 20, [], seeded(seed));
+        assert.equal(list.length, 20, kind);
+        assert.equal(new Set(list.map(n => n.name)).size, 20, kind);
+        for (const n of list) {
+            assert.ok(n.root === 'japanese' && n.cache && n.kor.jp && n.kor.place && !n.pieces, n.name);
+            assert.equal(n.name, n.kor.hangul);
+            assert.match(n.kor.hangul, /^[가-힣]+( [가-힣]+)?$/);
+            assert.match(n.kor.roman, /^[A-Z][a-z']+(-[a-z]+)?$/);
+            assert.ok(kanaRe.test(n.kor.kana) && n.kor.kana === n.frags.map(f => f.rd).join(''), n.kor.hanja);
+            assert.equal(n.kor.hanja, n.frags.map(f => f.t).join(''));
+            // A city or region of two parts with no ending (高松, 梅津 — 津 is an ending of ports too).
+            const twoPart = (kind === 'city' || kind === 'region') && n.frags.length === 2 && (api.JP_CITY_TAIL.some(c => c.t === n.frags[1].t) || api.JP_PLACE_NAT.some(c => c.t === n.frags[1].t));
+            const e = twoPart ? null : endOf(n);
+            if (e) assert.ok(e.kinds.includes(kind), `${kind} ${n.kor.hanja}`);
+            else assert.ok(kind === 'city' || kind === 'region', `${kind} ${n.kor.hanja}`);
+            assert.ok(n.frags.every((f, k) => !k || !api.JP_PLACE_NOT.has(n.frags[k - 1].t + f.t)), n.kor.hanja);
+            assert.ok(!api.JP_PLACE_NOT.has(n.kor.hanja) && !/竹島/.test(n.kor.hanja));
+            // An ending written apart: Shirahama-eki, 시라하마역 / 시라이시 공원.
+            if (e && e.sep) {
+                assert.match(n.kor.roman, /-/);
+                if (e.kos) assert.ok(n.kor.hangul.endsWith(e.kos), n.kor.hangul);
+                if (e.kos && e.kos.length > 1) assert.match(n.kor.hangul, / /);
+                assert.ok(n.frags.length === 3 || api.JP_PLACE_NAT.some(c => c.t === n.frags[0].t), n.kor.hanja);
+            } else assert.doesNotMatch(n.kor.roman, /-/);
+            if (e && /^[市県郡]$/.test(e.t)) assert.equal(n.frags.length, 3);
+            if (e) { all++; if (n.frags.length === 2) one++; }
+        }
+    }
+    assert.ok(one / all > 0.3 && one / all < 0.75, `one front ${one}/${all}`);
+    // Readings of well-known pairs (宮崎 みやざき, 小川 おがわ, 上野 うえの) win over the pieces' own.
+    const many = [];
+    for (let b = 0; b < 30; b++) many.push(...api.cacheNames({ ...base, kind: 'any' }, 20, [], seeded(900 + b)));
+    let hits = 0;
+    for (const n of many) for (let k = 0; k + 1 < n.frags.length; k++) {
+        const r = api.JP_PLACE_READ.get(n.frags[k].t + n.frags[k + 1].t);
+        if (r) { hits++; assert.ok(n.frags[k].rd === r[0] && n.frags[k + 1].rd === r[1], n.kor.hanja); }
+    }
+    assert.ok(hits > 0);
+    // English screen: Hepburn big.
+    const en = load({ lang: 'en' }).api;
+    const enList = en.cacheNames({ ...base, kind: 'transit' }, 10, [], seeded(5));
+    assert.ok(enList.every(n => n.name === n.kor.roman));
+    // Shown, copied, looked up and kept like Japanese names.
+    const n = many[0];
+    assert.ok(api.koAltHtml(n).includes(n.kor.hanja) && api.koAltHtml(n).includes(n.kor.kana));
+    assert.deepEqual([...api.checkTargets(n, 'ko')].map(t => `${t.wiki}:${t.text}`), [`ja:${n.kor.hanja}`]);
+    const fe = api.foundEntry(n);
+    assert.ok(fe.kor && fe.kor.jp && fe.kor.kana === n.kor.kana && fe.root === 'japanese');
+    // No "no places yet" any more: alone nothing is missing; with Latin both make places; Merge runs as Split.
+    assert.equal(api.cacheNeed(base), '');
+    assert.match(api.cacheChipsHtml(base), /id="tbd_jp_place" hidden/);
+    const mixed = api.cacheNames({ ...base, roots: ['japanese', 'latin'], kind: 'any' }, 10, [], seeded(6));
+    assert.ok(mixed.some(x => x.root === 'japanese') && mixed.some(x => x.root === 'latin'));
+    const merge = { ...base, roots: ['japanese', 'latin'], rootMix: 'merge' };
+    assert.ok(api.jpMergeOff(merge) && !api.cacheMerge(merge));
+    assert.match(api.cacheChipsHtml(merge), /id="tbd_jp_mix">[^<]*지명/);
 });
