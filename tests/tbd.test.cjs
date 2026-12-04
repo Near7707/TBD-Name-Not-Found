@@ -5815,3 +5815,23 @@ test('v0.2.121: Today names in Latin letters follow road signs', () => {
     const r = ko.cacheNames({ ...base, kind: 'ruins' }, 20, [], seeded(3));
     assert.ok(r.every(n => / 폐/.test(n.kor.hangul)), r.map(n => n.kor.hangul).join(' '));
 });
+
+test('v0.2.122: fewer native station names with both chips; a fragment whose sound is its own letters shows once', () => {
+    const { api } = load({ lang: 'ko' });
+    const base = { target: 'place', method: 'cache', roots: ['korean'], koPlaceKinds: ['hanja', 'pure'] };
+    let native = 0, all = 0;
+    for (let b = 0; b < 20; b++) for (const n of api.cacheNames({ ...base, kind: 'transit' }, 20, [], seeded(500 + b))) { all++; if (n.kor.native) native++; }
+    assert.ok(native / all > 0.12 && native / all < 0.38, `${native}/${all}`);
+    let parkNative = 0, parkAll = 0;
+    for (let b = 0; b < 20; b++) for (const n of api.cacheNames({ ...base, kind: 'park' }, 20, [], seeded(500 + b))) { parkAll++; if (n.kor.native) parkNative++; }
+    assert.ok(parkNative / parkAll > 0.38, `${parkNative}/${parkAll}`);
+    const f = { ...base, koPlaceKinds: ['hanja'], kind: 'street' };
+    const list = api.cacheNames(f, 20, [], seeded(4));
+    const text = api.reviewText(list, f);
+    assert.ok(/ \+ 길 \(street\)/.test(text) && !/길 길/.test(text), text);
+    api.setResults(list);
+    const html = api.resultsHtml();
+    assert.ok(!/<b>길<\/b> 길/.test(html) && /<b>길<\/b>/.test(html));
+    assert.match(text, /路\d*길? 로/);
+});
+

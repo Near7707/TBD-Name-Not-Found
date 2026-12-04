@@ -3529,7 +3529,8 @@
         const ko = detectLang() === 'ko';
         const kind = normalizeKind('place', form.kind);
         const pk = koPlaceKinds(form);
-        const pure = pk.includes('pure') && !KO_NOW_PURE_NOT_KINDS.includes(kind) && (!pk.includes('hanja') || rnd() < 0.5);
+        // v0.2.122: native station names are rare in real life, so with both chips on a station board takes one in four.
+        const pure = pk.includes('pure') && !KO_NOW_PURE_NOT_KINDS.includes(kind) && (!pk.includes('hanja') || rnd() < (kind === 'transit' ? 0.25 : 0.5));
         const ends = koNowEnds(form, pure);
         let last = null;
         for (let i = 0; i < 40; i++) {
@@ -6954,7 +6955,7 @@
             const mean0 = lang === 'ko' ? f.ko : f.en;
             const mean = mean0 === f.t || (f.rd && mean0 === f.rd) ? '' : mean0;
             const from = mix && L.roots[f.r] ? ` <span class="tbd-frag-root">(${escapeHtml(L.roots[f.r])})</span>` : '';
-            return `<span class="tbd-frag"><b>${escapeHtml(zhShown(r, f.t))}</b>${f.rd ? ` ${escapeHtml(f.rd)}` : ''}${mean ? ` ${escapeHtml(mean)}` : ''}${from}</span>`;
+            return `<span class="tbd-frag"><b>${escapeHtml(zhShown(r, f.t))}</b>${f.rd && f.rd !== f.t ? ` ${escapeHtml(f.rd)}` : ''}${mean ? ` ${escapeHtml(mean)}` : ''}${from}</span>`;
         };
         // A part made from one root only (the family name of a merged name) says that root once.
         const side = p => (mix && r.root && L.roots[r.root] && !p.frags.some(f => f.r) ? ` <span class="tbd-frag-root">· ${escapeHtml(L.roots[r.root])}</span>` : '');
@@ -9081,7 +9082,7 @@
         return bits.join(' · ');
     }
     function reviewFrags(frags = [], r = null) {
-        return frags.map(f => `${zhShown(r, f.t)}${f.rd ? ` ${f.rd}` : ''}${f.en ? ` (${f.en})` : ''}${f.r ? ` [${STRINGS.en.roots[f.r] || f.r}]` : ''}`).join(' + ');
+        return frags.map(f => `${zhShown(r, f.t)}${f.rd && f.rd !== f.t ? ` ${f.rd}` : ''}${f.en ? ` (${f.en})` : ''}${f.r ? ` [${STRINGS.en.roots[f.r] || f.r}]` : ''}`).join(' + ');
     }
     function reviewText(list = results) {
         const en = STRINGS.en;
@@ -9860,7 +9861,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.121';
+    const TBD_VERSION = '0.2.122';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
