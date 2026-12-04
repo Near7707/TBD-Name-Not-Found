@@ -117,7 +117,7 @@
             cacheEmpty: 'No new names left in the archive for these choices. Try other roots or conditions.',
             needPick: { roots: 'Pick at least one root.', kinds: 'Pick at least one kind of name.', koreanPlace: 'Korean has no place names yet. Pick another root too.', zhPlace: 'Chinese has no place names yet. Pick another root too.', jpPlace: 'Japanese has no place names yet. Pick another root too.', koKinds: 'Pick at least one kind of Korean name.', koPlaceKinds: 'Pick at least one kind of Korean place name.' },
             koRare: 'rare family name', koRareTip: 'Fewer than 10,000 people have this family name (2015 Korean census).',
-            koNote: { mix: 'Using Split for now: Korean names can\'t be blended with another root.', place: 'Native Korean names don\'t fit countries, cities, buildings or forts; those boards use hanja names.', kind: 'The kinds of name above are for the other roots. Korean names are family + given only; middle names and special names aren\'t added.' }, koKindLabel: 'Korean names', koKind: { hanja: 'Hanja names', pure: 'Native Korean names' }, koKindTip: 'Both on: mixed.', koPlaceLabel: 'Korean places', koPlaceKind: { hanja: 'Hanja places', pure: 'Native Korean places' }, koEraLabel: 'Era', koEra: { now: 'Today', sam: 'Three Kingdoms', joseon: 'Goryeo–Joseon' }, koEraTip: { now: '', sam: 'Three Kingdoms: old family names like Eulji and Heukchi, old endings like -bu and -hui. Famous figures of the time are left out.', joseon: 'Goryeo–Joseon: hanja names like old scholar families; women get old endings like -ok, -hyang, -wol, -rye. Famous figures of the time are left out.' }, koEraPure: 'Old-era names are hanja names only, so native Korean names aren\'t used now.', zhNote: { mix: 'Using Split for now: Chinese names and places can\'t be blended with another root.', place: 'Chinese has no place names yet; place boards use the other roots.', kind: 'The kinds of name above are for the other roots. Chinese names are family + given only.' }, zhDok: 'Korean reading', zhEra: { now: 'Today', wuxia: 'Wuxia', xianxia: 'Xianxia' }, zhEraTip: { now: '', wuxia: 'Wuxia: two-character family names like Murong and Nangong, and martial-story characters for sword, wind and snow. Famous wuxia characters are left out.', xianxia: 'Xianxia: the same two-character family names, with names of immortals and cultivators (玄, 瑶, 璃, 霄). Famous xianxia characters are left out.' }, zhTitleLabel: 'Titles', zhTitle: { off: 'Off', on: 'On', only: 'Titles only' }, zhTitleTip: { wuxia: 'On: an epithet like Iron-Blood Sword above each name. Tap it to copy just the epithet.', xianxia: 'On: a Dao name like Master Clear Void above each name. Tap it to copy just the Dao name.' }, zhTitleOnlyTip: { wuxia: 'Titles only: just epithets like Iron-Blood Sword, no names. Family and given name aren\'t used.', xianxia: 'Titles only: just Dao names like Master Clear Void, no names. Family and given name aren\'t used.' }, titleKind: { wuxia: 'Epithet', xianxia: 'Dao name' }, zhPlaceEraTip: { now: '', wuxia: 'Wuxia places: martial-story names like Qingyun Valley and Luoyan Peak. About one in ten is a famous place of the genre (Mount Hua, Peach Blossom Island), kept and marked. The Korean screen shows the Korean reading.', xianxia: 'Xianxia places: immortal realms, palaces and grotto abodes. About one in ten is a famous place of myth or story (Penglai, Kunlun), kept and marked. The Korean screen shows the Korean reading.' }, famousTag: { wuxia: 'famous in wuxia', xianxia: 'famous in xianxia' }, famousTip: { real: 'A real place, well known from wuxia stories.', story: 'A place from well-known stories of the genre.', myth: 'A place from Chinese myth and legend.' }, latEraLabel: 'Era (Western roots)', latEra: { old: 'Old', now: 'Today' }, latEraTip: { old: '', now: 'Today: real names and family names people have now; the fragments line says which country. Only common names; other kinds of name stay old.' }, latEraOld: 'No Today list yet for {roots}: those stay old.', latLandLabel: 'Latin countries (Today)', latLand: { it: 'Italy', es: 'Spain', pt: 'Portugal' }, latLandTip: 'Several on: mixed. Spanish and Portuguese names have two family names.', landLabel: { celtic: 'Celtic countries (Today)', norse: 'Scandinavian countries (Today)', slavic: 'Slavic countries (Today)' }, land: { i: 'Ireland', w: 'Wales', n: 'Norway', s: 'Sweden', d: 'Denmark', pl: 'Poland', cz: 'Czechia', ru: 'Russia', ua: 'Ukraine', rs: 'Serbia', bg: 'Bulgaria', hr: 'Croatia', sk: 'Slovakia' }, slavLandTip: "Several on: mixed. A Russian, Ukrainian or Bulgarian middle name is the father's name.", latMix: 'Using Split for now: names of today are real names and aren\'t blended with another root.', zhSound: 'Chinese sound', zhSoundTip: 'The Chinese sound written in Hangul.', zhScriptLabel: 'Chinese characters', zhScript: { simp: 'Simplified', trad: 'Traditional' }, zhScriptTip: 'Traditional: the character forms used in Taiwan and Hong Kong. Names, sounds and readings stay the same; only the characters change.', zhDokTip: 'The characters read the Korean way.', jpNote: { mix: 'Using Split for now: Japanese names and places can\'t be blended with another root.', place: 'Japanese has no place names yet; place boards use the other roots.', kind: 'The kinds of name above are for the other roots. Japanese names are family + given only.' }, jpFamLabel: 'Japanese family names', jpFamTip: { real: 'Like real life: Sato, Suzuki, Takahashi, Tanaka and Ito about one in seven.', mid: 'Balanced: Sato, Suzuki, Takahashi, Tanaka and Ito about one in ten; the rest spread out.', even: 'Even: all 104 family names equally.' }, zhFamLabel: 'Chinese family names', zhFamTip: { real: 'Like real life: Wang, Li, Zhang, Liu and Chen about one in three.', mid: 'Balanced: Wang, Li, Zhang, Liu and Chen about one in seven; the rest spread out.', even: 'Even: all 105 family names equally.' }, koFamLabel: 'Family names', koFam: { real: 'Like real life', mid: 'Balanced', even: 'Even' }, koFamTip: { real: 'Like real life: mostly Kim, Lee, Park; rare family names hardly ever.', mid: 'Balanced: common family names like Kim, Lee, Park about one in three; rare ones now and then.', even: 'Even: all 115 family names equally; rare ones come up often.' }, needErr: m => `400 — ${m}`,
+            koNote: { mix: 'Using Split for now: Korean names can\'t be blended with another root.', place: 'Native Korean names don\'t fit countries, cities, buildings or forts; those boards use hanja names.', placeNow: 'Native Korean names don\'t fit countries, cities, forts or ruins; those boards use hanja names.', kind: 'The kinds of name above are for the other roots. Korean names are family + given only; middle names and special names aren\'t added.' }, koKindLabel: 'Korean names', koKind: { hanja: 'Hanja names', pure: 'Native Korean names' }, koKindTip: 'Both on: mixed.', koPlaceLabel: 'Korean places', koPlaceKind: { hanja: 'Hanja places', pure: 'Native Korean places' }, koPlaceEra: { now: 'Today', old: 'Old-style' }, koPlaceEraTip: { now: '', old: 'Old-style: names like Baegunsan, Songhak-ri and Byeongmaehang, for fantasy or historical stories.' }, koEraLabel: 'Era', koEra: { now: 'Today', sam: 'Three Kingdoms', joseon: 'Goryeo–Joseon' }, koEraTip: { now: '', sam: 'Three Kingdoms: old family names like Eulji and Heukchi, old endings like -bu and -hui. Famous figures of the time are left out.', joseon: 'Goryeo–Joseon: hanja names like old scholar families; women get old endings like -ok, -hyang, -wol, -rye. Famous figures of the time are left out.' }, koEraPure: 'Old-era names are hanja names only, so native Korean names aren\'t used now.', zhNote: { mix: 'Using Split for now: Chinese names and places can\'t be blended with another root.', place: 'Chinese has no place names yet; place boards use the other roots.', kind: 'The kinds of name above are for the other roots. Chinese names are family + given only.' }, zhDok: 'Korean reading', zhEra: { now: 'Today', wuxia: 'Wuxia', xianxia: 'Xianxia' }, zhEraTip: { now: '', wuxia: 'Wuxia: two-character family names like Murong and Nangong, and martial-story characters for sword, wind and snow. Famous wuxia characters are left out.', xianxia: 'Xianxia: the same two-character family names, with names of immortals and cultivators (玄, 瑶, 璃, 霄). Famous xianxia characters are left out.' }, zhTitleLabel: 'Titles', zhTitle: { off: 'Off', on: 'On', only: 'Titles only' }, zhTitleTip: { wuxia: 'On: an epithet like Iron-Blood Sword above each name. Tap it to copy just the epithet.', xianxia: 'On: a Dao name like Master Clear Void above each name. Tap it to copy just the Dao name.' }, zhTitleOnlyTip: { wuxia: 'Titles only: just epithets like Iron-Blood Sword, no names. Family and given name aren\'t used.', xianxia: 'Titles only: just Dao names like Master Clear Void, no names. Family and given name aren\'t used.' }, titleKind: { wuxia: 'Epithet', xianxia: 'Dao name' }, zhPlaceEraTip: { now: '', wuxia: 'Wuxia places: martial-story names like Qingyun Valley and Luoyan Peak. About one in ten is a famous place of the genre (Mount Hua, Peach Blossom Island), kept and marked. The Korean screen shows the Korean reading.', xianxia: 'Xianxia places: immortal realms, palaces and grotto abodes. About one in ten is a famous place of myth or story (Penglai, Kunlun), kept and marked. The Korean screen shows the Korean reading.' }, famousTag: { wuxia: 'famous in wuxia', xianxia: 'famous in xianxia' }, famousTip: { real: 'A real place, well known from wuxia stories.', story: 'A place from well-known stories of the genre.', myth: 'A place from Chinese myth and legend.' }, latEraLabel: 'Era (Western roots)', latEra: { old: 'Old', now: 'Today' }, latEraTip: { old: '', now: 'Today: real names and family names people have now; the fragments line says which country. Only common names; other kinds of name stay old.' }, latEraOld: 'No Today list yet for {roots}: those stay old.', latLandLabel: 'Latin countries (Today)', latLand: { it: 'Italy', es: 'Spain', pt: 'Portugal' }, latLandTip: 'Several on: mixed. Spanish and Portuguese names have two family names.', landLabel: { celtic: 'Celtic countries (Today)', norse: 'Scandinavian countries (Today)', slavic: 'Slavic countries (Today)' }, land: { i: 'Ireland', w: 'Wales', n: 'Norway', s: 'Sweden', d: 'Denmark', pl: 'Poland', cz: 'Czechia', ru: 'Russia', ua: 'Ukraine', rs: 'Serbia', bg: 'Bulgaria', hr: 'Croatia', sk: 'Slovakia' }, slavLandTip: "Several on: mixed. A Russian, Ukrainian or Bulgarian middle name is the father's name.", latMix: 'Using Split for now: names of today are real names and aren\'t blended with another root.', zhSound: 'Chinese sound', zhSoundTip: 'The Chinese sound written in Hangul.', zhScriptLabel: 'Chinese characters', zhScript: { simp: 'Simplified', trad: 'Traditional' }, zhScriptTip: 'Traditional: the character forms used in Taiwan and Hong Kong. Names, sounds and readings stay the same; only the characters change.', zhDokTip: 'The characters read the Korean way.', jpNote: { mix: 'Using Split for now: Japanese names and places can\'t be blended with another root.', place: 'Japanese has no place names yet; place boards use the other roots.', kind: 'The kinds of name above are for the other roots. Japanese names are family + given only.' }, jpFamLabel: 'Japanese family names', jpFamTip: { real: 'Like real life: Sato, Suzuki, Takahashi, Tanaka and Ito about one in seven.', mid: 'Balanced: Sato, Suzuki, Takahashi, Tanaka and Ito about one in ten; the rest spread out.', even: 'Even: all 104 family names equally.' }, zhFamLabel: 'Chinese family names', zhFamTip: { real: 'Like real life: Wang, Li, Zhang, Liu and Chen about one in three.', mid: 'Balanced: Wang, Li, Zhang, Liu and Chen about one in seven; the rest spread out.', even: 'Even: all 105 family names equally.' }, koFamLabel: 'Family names', koFam: { real: 'Like real life', mid: 'Balanced', even: 'Even' }, koFamTip: { real: 'Like real life: mostly Kim, Lee, Park; rare family names hardly ever.', mid: 'Balanced: common family names like Kim, Lee, Park about one in three; rare ones now and then.', even: 'Even: all 115 family names equally; rare ones come up often.' }, needErr: m => `400 — ${m}`,
             polishTag: 'AI polished', polishTip: 'Built from name fragments, then the AI smoothed the sound a little. The meanings are from the archive, not the AI.',
             keptTip: 'Built from name fragments. The AI read it and left the spelling as it was; the reading and note are from the AI.',
             polishWas: 'was', polishing: 'Polishing…',
@@ -256,7 +256,7 @@
             cacheEmpty: '이 조건으론 아카이브에서 새 이름을 더 못 찾았어요. 뿌리나 조건을 바꿔 보세요.',
             needPick: { roots: '뿌리를 하나 이상 골라 주세요.', kinds: '이름 종류를 하나 이상 골라 주세요.', koreanPlace: '한국 지명은 아직 없어요. 다른 뿌리도 골라 주세요.', zhPlace: '중국 지명은 아직 없어요. 다른 뿌리도 골라 주세요.', jpPlace: '일본 지명은 아직 없어요. 다른 뿌리도 골라 주세요.', koKinds: '한국 이름 종류를 하나 이상 골라 주세요.', koPlaceKinds: '한국 지명 종류를 하나 이상 골라 주세요.' },
             koRare: '희귀 성', koRareTip: '이 성을 가진 사람이 1만 명이 안 돼요(2015년 인구주택총조사).',
-            koNote: { mix: '지금은 Split로 뽑아요: 한국 이름은 다른 뿌리와 섞을 수 없어요.', place: '나라·도시·건물·요새 판에선 순우리말 지명이 안 어울려서 한자 지명으로 뽑아요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 한국 이름은 성 + 이름으로만 만들고, 미들네임·특수한 이름은 안 붙어요.' }, koKindLabel: '한국 이름', koKind: { hanja: '한자 이름', pure: '순우리말 이름' }, koKindTip: '둘 다 켜면 섞어서 뽑아요.', koPlaceLabel: '한국 지명', koPlaceKind: { hanja: '한자 지명', pure: '순우리말 지명' }, koEraLabel: '시대 느낌', koEra: { now: '요즘', sam: '삼국풍', joseon: '고려·조선풍' }, koEraTip: { now: '', sam: '삼국풍: 을지·흑치 같은 옛 성과 -부·-희 같은 옛 이름 끝. 그 시대 유명 인물 이름은 안 나와요.', joseon: '고려·조선풍: 옛 양반 이름 같은 한자 조합, 여자는 -옥·-향·-월·-례 같은 옛 끝. 그 시대 유명 인물 이름은 안 나와요.' }, koEraPure: '옛 시대 느낌은 한자 이름으로만 뽑아요. 지금은 순우리말 이름을 안 써요.', zhNote: { mix: '지금은 Split로 뽑아요: 중국 이름·지명은 다른 뿌리와 섞을 수 없어요.', place: '중국 지명은 아직 없어요. 장소 판에선 다른 뿌리만 써요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 중국 이름은 성 + 이름으로만 만들어요.' }, zhDok: '독음', zhEra: { now: '요즘', wuxia: '무협', xianxia: '선협' }, zhEraTip: { now: '', wuxia: '무협: 모용·남궁 같은 복성과 검·풍·설 같은 무협 글자. 한국어 화면에선 한국식 독음으로 크게 보이고, 복사도 독음으로 해요. 유명 무협 인물 이름은 안 나와요.', xianxia: '선협: 무협과 같은 복성에 현·요·리·소 같은 신선·수도자 느낌 이름. 한국어 화면에선 한국식 독음으로 크게 보이고, 복사도 독음으로 해요. 유명 선협 인물 이름은 안 나와요.' }, zhTitleLabel: '호 붙이기', zhTitle: { off: '안 붙임', on: '붙임', only: '호만' }, zhTitleTip: { wuxia: '붙임: 이름 위에 철혈검 같은 별호가 붙어요. 누르면 별호만 복사돼요.', xianxia: '붙임: 이름 위에 청허자 같은 도호가 붙어요. 누르면 도호만 복사돼요.' }, zhTitleOnlyTip: { wuxia: '호만: 이름 없이 철혈검 같은 별호만 뽑아요. 성·이름 칸은 안 써요.', xianxia: '호만: 이름 없이 청허자 같은 도호만 뽑아요. 성·이름 칸은 안 써요.' }, titleKind: { wuxia: '별호', xianxia: '도호' }, zhPlaceEraTip: { now: '', wuxia: '무협 지명: 청운곡·낙안봉 같은 무협풍 이름. 열에 하나쯤은 화산·도화도 같은 유명한 무협 명소가 그대로 나오고 표시가 붙어요. 한국어 화면에선 독음으로 보여요.', xianxia: '선협 지명: 신선 사는 궁·봉우리·동부 같은 이름. 열에 하나쯤은 봉래·곤륜 같은 신화·작품 속 명소가 그대로 나오고 표시가 붙어요. 한국어 화면에선 독음으로 보여요.' }, famousTag: { wuxia: '무협 명소', xianxia: '선협 명소' }, famousTip: { real: '실제 장소예요. 무협에 자주 나와요.', story: '작품 속 장소예요.', myth: '신화·전설 속 장소예요.' }, latEraLabel: '서양 뿌리 시대 느낌', latEra: { old: '옛날', now: '요즘' }, latEraTip: { old: '', now: '요즘: 지금 실제로 쓰는 이름과 성이에요. 어느 나라 이름인지는 fragments 줄에 나와요. 일반 인명만 요즘이고, 다른 이름 종류는 옛날 그대로예요.' }, latEraOld: '{roots}: 아직 요즘 목록이 없어서 옛날로 뽑아요.', latLandLabel: '라틴 나라 (요즘)', latLand: { it: '이탈리아', es: '스페인', pt: '포르투갈' }, latLandTip: '여러 개 켜면 섞어서 뽑아요. 스페인·포르투갈 이름은 성이 둘이에요.', landLabel: { celtic: '켈트 나라 (요즘)', norse: '북유럽 나라 (요즘)', slavic: '슬라브 나라 (요즘)' }, land: { i: '아일랜드', w: '웨일스', n: '노르웨이', s: '스웨덴', d: '덴마크', pl: '폴란드', cz: '체코', ru: '러시아', ua: '우크라이나', rs: '세르비아', bg: '불가리아', hr: '크로아티아', sk: '슬로바키아' }, slavLandTip: '여러 개 켜면 섞어서 뽑아요. 러시아·우크라이나·불가리아 이름은 가운데 이름 자리에 아버지 이름이 들어가요.', latMix: '지금은 Split로 뽑아요: 요즘 이름은 실제 이름이라 다른 뿌리와 섞지 않아요.', zhSound: '중국어 소리', zhSoundTip: '중국어 소리를 한글로 적은 것이에요.', zhScriptLabel: '중국 한자', zhScript: { simp: '간체', trad: '번체' }, zhScriptTip: '번체: 타이완·홍콩에서 쓰는 한자 모양이에요. 이름·소리·독음은 그대로고 한자 글자 모양만 바뀌어요.', zhDokTip: '한자를 한국식으로 읽은 것이에요. 복사하면 이름 뒤 괄호에 같이 들어가요.', jpNote: { mix: '지금은 Split로 뽑아요: 일본 이름·지명은 다른 뿌리와 섞을 수 없어요.', place: '일본 지명은 아직 없어요. 장소 판에선 다른 뿌리만 써요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 일본 이름은 성 + 이름으로만 만들어요.' }, jpFamLabel: '일본 성 비율', jpFamTip: { real: '실제처럼: 사토·스즈키·타카하시·타나카·이토가 일곱에 하나쯤 나와요.', mid: '적당히: 사토·스즈키·타카하시·타나카·이토가 열에 하나쯤, 나머지는 고르게.', even: '골고루: 104개 성을 모두 같은 비율로 뽑아요.' }, zhFamLabel: '중국 성 비율', zhFamTip: { real: '실제처럼: 왕·리·장·류·천이 셋에 하나쯤 나와요.', mid: '적당히: 왕·리·장·류·천이 일곱에 하나쯤, 나머지는 고르게.', even: '골고루: 105개 성을 모두 같은 비율로 뽑아요.' }, koFamLabel: '성 비율', koFam: { real: '실제처럼', mid: '적당히', even: '골고루' }, koFamTip: { real: '실제처럼: 김·이·박이 대부분이고, 희귀 성은 거의 안 나와요.', mid: '적당히: 김·이·박 같은 흔한 성이 셋에 하나쯤, 희귀 성은 가끔.', even: '골고루: 115개 성을 모두 같은 비율로 뽑아요. 희귀 성도 자주 나와요.' }, needErr: m => `400 — ${m}`,
+            koNote: { mix: '지금은 Split로 뽑아요: 한국 이름은 다른 뿌리와 섞을 수 없어요.', place: '나라·도시·건물·요새 판에선 순우리말 지명이 안 어울려서 한자 지명으로 뽑아요.', placeNow: '나라·도시·요새·폐허 판에선 순우리말 지명이 안 어울려서 한자 지명으로 뽑아요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 한국 이름은 성 + 이름으로만 만들고, 미들네임·특수한 이름은 안 붙어요.' }, koKindLabel: '한국 이름', koKind: { hanja: '한자 이름', pure: '순우리말 이름' }, koKindTip: '둘 다 켜면 섞어서 뽑아요.', koPlaceLabel: '한국 지명', koPlaceKind: { hanja: '한자 지명', pure: '순우리말 지명' }, koPlaceEra: { now: '요즘', old: '옛날' }, koPlaceEraTip: { now: '', old: '옛날: 백운산·송학리·벽매항 같은 옛 지명 느낌. 판타지·사극에 어울려요.' }, koEraLabel: '시대 느낌', koEra: { now: '요즘', sam: '삼국풍', joseon: '고려·조선풍' }, koEraTip: { now: '', sam: '삼국풍: 을지·흑치 같은 옛 성과 -부·-희 같은 옛 이름 끝. 그 시대 유명 인물 이름은 안 나와요.', joseon: '고려·조선풍: 옛 양반 이름 같은 한자 조합, 여자는 -옥·-향·-월·-례 같은 옛 끝. 그 시대 유명 인물 이름은 안 나와요.' }, koEraPure: '옛 시대 느낌은 한자 이름으로만 뽑아요. 지금은 순우리말 이름을 안 써요.', zhNote: { mix: '지금은 Split로 뽑아요: 중국 이름·지명은 다른 뿌리와 섞을 수 없어요.', place: '중국 지명은 아직 없어요. 장소 판에선 다른 뿌리만 써요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 중국 이름은 성 + 이름으로만 만들어요.' }, zhDok: '독음', zhEra: { now: '요즘', wuxia: '무협', xianxia: '선협' }, zhEraTip: { now: '', wuxia: '무협: 모용·남궁 같은 복성과 검·풍·설 같은 무협 글자. 한국어 화면에선 한국식 독음으로 크게 보이고, 복사도 독음으로 해요. 유명 무협 인물 이름은 안 나와요.', xianxia: '선협: 무협과 같은 복성에 현·요·리·소 같은 신선·수도자 느낌 이름. 한국어 화면에선 한국식 독음으로 크게 보이고, 복사도 독음으로 해요. 유명 선협 인물 이름은 안 나와요.' }, zhTitleLabel: '호 붙이기', zhTitle: { off: '안 붙임', on: '붙임', only: '호만' }, zhTitleTip: { wuxia: '붙임: 이름 위에 철혈검 같은 별호가 붙어요. 누르면 별호만 복사돼요.', xianxia: '붙임: 이름 위에 청허자 같은 도호가 붙어요. 누르면 도호만 복사돼요.' }, zhTitleOnlyTip: { wuxia: '호만: 이름 없이 철혈검 같은 별호만 뽑아요. 성·이름 칸은 안 써요.', xianxia: '호만: 이름 없이 청허자 같은 도호만 뽑아요. 성·이름 칸은 안 써요.' }, titleKind: { wuxia: '별호', xianxia: '도호' }, zhPlaceEraTip: { now: '', wuxia: '무협 지명: 청운곡·낙안봉 같은 무협풍 이름. 열에 하나쯤은 화산·도화도 같은 유명한 무협 명소가 그대로 나오고 표시가 붙어요. 한국어 화면에선 독음으로 보여요.', xianxia: '선협 지명: 신선 사는 궁·봉우리·동부 같은 이름. 열에 하나쯤은 봉래·곤륜 같은 신화·작품 속 명소가 그대로 나오고 표시가 붙어요. 한국어 화면에선 독음으로 보여요.' }, famousTag: { wuxia: '무협 명소', xianxia: '선협 명소' }, famousTip: { real: '실제 장소예요. 무협에 자주 나와요.', story: '작품 속 장소예요.', myth: '신화·전설 속 장소예요.' }, latEraLabel: '서양 뿌리 시대 느낌', latEra: { old: '옛날', now: '요즘' }, latEraTip: { old: '', now: '요즘: 지금 실제로 쓰는 이름과 성이에요. 어느 나라 이름인지는 fragments 줄에 나와요. 일반 인명만 요즘이고, 다른 이름 종류는 옛날 그대로예요.' }, latEraOld: '{roots}: 아직 요즘 목록이 없어서 옛날로 뽑아요.', latLandLabel: '라틴 나라 (요즘)', latLand: { it: '이탈리아', es: '스페인', pt: '포르투갈' }, latLandTip: '여러 개 켜면 섞어서 뽑아요. 스페인·포르투갈 이름은 성이 둘이에요.', landLabel: { celtic: '켈트 나라 (요즘)', norse: '북유럽 나라 (요즘)', slavic: '슬라브 나라 (요즘)' }, land: { i: '아일랜드', w: '웨일스', n: '노르웨이', s: '스웨덴', d: '덴마크', pl: '폴란드', cz: '체코', ru: '러시아', ua: '우크라이나', rs: '세르비아', bg: '불가리아', hr: '크로아티아', sk: '슬로바키아' }, slavLandTip: '여러 개 켜면 섞어서 뽑아요. 러시아·우크라이나·불가리아 이름은 가운데 이름 자리에 아버지 이름이 들어가요.', latMix: '지금은 Split로 뽑아요: 요즘 이름은 실제 이름이라 다른 뿌리와 섞지 않아요.', zhSound: '중국어 소리', zhSoundTip: '중국어 소리를 한글로 적은 것이에요.', zhScriptLabel: '중국 한자', zhScript: { simp: '간체', trad: '번체' }, zhScriptTip: '번체: 타이완·홍콩에서 쓰는 한자 모양이에요. 이름·소리·독음은 그대로고 한자 글자 모양만 바뀌어요.', zhDokTip: '한자를 한국식으로 읽은 것이에요. 복사하면 이름 뒤 괄호에 같이 들어가요.', jpNote: { mix: '지금은 Split로 뽑아요: 일본 이름·지명은 다른 뿌리와 섞을 수 없어요.', place: '일본 지명은 아직 없어요. 장소 판에선 다른 뿌리만 써요.', kind: '위 "이름 종류"는 다른 뿌리에만 써요. 일본 이름은 성 + 이름으로만 만들어요.' }, jpFamLabel: '일본 성 비율', jpFamTip: { real: '실제처럼: 사토·스즈키·타카하시·타나카·이토가 일곱에 하나쯤 나와요.', mid: '적당히: 사토·스즈키·타카하시·타나카·이토가 열에 하나쯤, 나머지는 고르게.', even: '골고루: 104개 성을 모두 같은 비율로 뽑아요.' }, zhFamLabel: '중국 성 비율', zhFamTip: { real: '실제처럼: 왕·리·장·류·천이 셋에 하나쯤 나와요.', mid: '적당히: 왕·리·장·류·천이 일곱에 하나쯤, 나머지는 고르게.', even: '골고루: 105개 성을 모두 같은 비율로 뽑아요.' }, koFamLabel: '성 비율', koFam: { real: '실제처럼', mid: '적당히', even: '골고루' }, koFamTip: { real: '실제처럼: 김·이·박이 대부분이고, 희귀 성은 거의 안 나와요.', mid: '적당히: 김·이·박 같은 흔한 성이 셋에 하나쯤, 희귀 성은 가끔.', even: '골고루: 115개 성을 모두 같은 비율로 뽑아요. 희귀 성도 자주 나와요.' }, needErr: m => `400 — ${m}`,
             polishTag: 'AI 다듬음', polishTip: '이름 조각으로 만든 뒤 AI가 소리를 살짝 다듬었어요. 뜻은 AI가 아니라 아카이브 자료예요.',
             keptTip: '이름 조각으로 만든 이름이에요. AI가 보고 철자는 그대로 뒀어요. 읽는 법과 설명은 AI가 썼어요.',
             polishWas: '원래', polishing: '다듬는 중…',
@@ -2801,6 +2801,8 @@
     }
     function koreanPlace(form, rnd = Math.random) {
         // v0.2.66: native Korean places when picked (half and half with both on), except kinds they don't fit.
+        // v0.2.121: Today (the default) makes today's names, except on nature boards (mountain, river, forest, sea).
+        if (koPlaceEra(form) === 'now' && !KO_NATURE_KINDS.includes(normalizeKind('place', form.kind))) return koreanNowPlace(form, rnd);
         const pk = koPlaceKinds(form);
         if (pk.includes('pure') && !KO_PURE_NOT_KINDS.includes(normalizeKind('place', form.kind)) && (!pk.includes('hanja') || rnd() < 0.5)) return koreanPurePlace(form, rnd);
         const ko = detectLang() === 'ko';
@@ -3415,6 +3417,144 @@
     function koPlaceKinds(form = {}) {
         const k = pickedKoPlaceKinds(form);
         return k.length ? k : ['hanja'];
+    }
+    // ---------- v0.2.121: Korean places, today (요즘) — 송정역, 한솔동, 죽전로12길, 가양호수공원 ----------
+    // Era chips for Korean places: Today (the default) or Old-style (the names from v0.2.63–0.2.70).
+    // Mountains, rivers, forests and seas keep the old-style names on Today too: real ones are old names (북한산, 한강).
+    const KO_PLACE_ERAS = ['now', 'old'];
+    function koPlaceEra(form = {}) { return KO_PLACE_ERAS.includes(form.koPlaceEra) ? form.koPlaceEra : 'now'; }
+    const KO_NATURE_KINDS = ['mountain', 'water', 'forest', 'sea'];
+    // Plain syllables of today's place names (서현, 죽전, 가양, 상암), "hanja=sound=English=Korean".
+    const KO_NOW_A = [
+        '東=동=east=동녘', '西=서=west=서녘', '南=남=south=남녘', '北=북=north=북녘', '上=상=upper=위', '中=중=middle=가운데', '下=하=lower=아래',
+        '大=대=great=큰', '新=신=new=새', '長=장=long=긴', '安=안=peaceful=편안한', '平=평=level=평평한', '光=광=bright=빛나는', '明=명=clear=밝은',
+        '靑=청=blue=푸른', '白=백=white=흰', '金=금=gold=금', '松=송=pine=소나무', '竹=죽=bamboo=대나무', '梅=매=plum blossom=매화',
+        '石=석=stone=돌', '花=화=flower=꽃', '月=월=moon=달', '文=문=letters=글월', '德=덕=virtue=덕', '佳=가=fine=아름다운',
+        '美=미=beautiful=아름다운', '杏=행=ginkgo=은행나무',
+    ].map(x => { const [t, rd, en, ko] = x.split('='); return { t, rd, en, ko }; });
+    const KO_NOW_B = [
+        '川=천=stream=내', '井=정=well=우물', '田=전=field=밭', '谷=곡=valley=골짜기', '林=림=woods=숲', '峴=현=hill pass=고개',
+        '岩=암=rock=바위', '浦=포=inlet=포구', '山=산=mountain=산', '石=석=stone=돌', '松=송=pine=소나무', '陽=양=sunlight=볕',
+        '源=원=source=근원', '溪=계=brook=시내', '坪=평=plain=들', '橋=교=bridge=다리', '陵=릉=hill=언덕', '塘=당=pond=못',
+        '村=촌=village=마을', '湖=호=lake=호수', '興=흥=thriving=흥한', '堤=제=embankment=둑',
+    ].map(x => { const [t, rd, en, ko] = x.split('='); return { t, rd, en, ko }; });
+    // Endings: "hanja or Hangul=sound=English=Korean=kinds=weight=form[=Latin word]". Forms: admin (Songjeong-dong),
+    // road (Songjeong-ro), word (Songjeong Station, the English word as on signs), apart (송정 폐교, written apart).
+    // p = also after a native front (한솔동, 햇살공원).
+    const KO_NOW_END = [
+        '道=도=province=도=region=2=admin', '郡=군=county=군=region=2=admin', '區=구=district=구=region/city=1=admin',
+        '市=시=city=시=city=3=admin', '新都市=신도시=new town=신도시=city=1=word=New Town',
+        '洞=동=neighborhood=동=town=4=admin=p', '邑=읍=town=읍=town=1=admin', '面=면=township=면=town=1=admin', '里=리=village=리=town=1=admin',
+        '마을=마을=village=마을=town=1=word=Maeul=p',
+        '路=로=road=로=street=3=road=p', '大路=대로=boulevard=대로=street=1=road=p', '길=길=street=길=street=2=road=p',
+        '센터=센터=center=센터=building=2=word=Center=p', '타워=타워=tower=타워=building=1=word=Tower', '빌딩=빌딩=building=빌딩=building=1=word=Building',
+        '病院=병원=hospital=병원=building=1=word=Hospital', '圖書館=도서관=library=도서관=building=1=word=Library=p',
+        '體育館=체육관=gym=체육관=building=1=word=Gymnasium=p', '會館=회관=hall=회관=building=1=word=Hall',
+        '初等學校=초등학교=elementary school=초등학교=building=1=word=Elementary School=p', '中學校=중학교=middle school=중학교=building=1=word=Middle School',
+        '아파트=아파트=apartments=아파트=building=1=word=Apartments=p', '市廳=시청=city hall=시청=building=1=word=City Hall',
+        '驛=역=station=역=transit=4=word=Station=p', '入口驛=입구역=entrance station=입구역=transit=1=word=Entrance Station',
+        '터미널=터미널=bus terminal=터미널=transit=1=word=Terminal', '港=항=port=항구=transit=1=word=Port', '空港=공항=airport=공항=transit=1=word=Airport',
+        '公園=공원=park=공원=park=4=word=Park=p', '近隣公園=근린공원=neighborhood park=근린공원=park=1=word=Neighborhood Park',
+        '湖水公園=호수공원=lake park=호수공원=park=1=word=Lake Park', '體育公園=체육공원=sports park=체육공원=park=1=word=Sports Park',
+        '廣場=광장=plaza=광장=park=1=word=Plaza=p', '숲=숲=forest park=숲=park=1=word=Forest=p',
+        '基地=기지=base=기지=fort=2=word=Base', '部隊=부대=army unit=부대=fort=1=word=Army Unit', '要塞=요새=fortress=요새=fort=1=word=Fortress',
+        '哨所=초소=guard post=초소=fort=1=word=Outpost', '訓鍊所=훈련소=training camp=훈련소=fort=1=word=Training Camp',
+        '廢校=폐교=closed school=폐교=ruins=2=apart=Abandoned School', '廢驛=폐역=closed station=폐역=ruins=1=apart=Abandoned Station',
+        '廢工場=폐공장=abandoned factory=폐공장=ruins=1=apart=Abandoned Factory', '廢病院=폐병원=abandoned hospital=폐병원=ruins=1=apart=Abandoned Hospital',
+        '廢鑛=폐광=abandoned mine=폐광=ruins=1=apart=Abandoned Mine', '廢터널=폐터널=abandoned tunnel=폐터널=ruins=1=apart=Abandoned Tunnel',
+        '廢遊園地=폐유원지=abandoned amusement park=폐유원지=ruins=1=apart=Abandoned Amusement Park',
+    ].map(x => {
+        const [t, rd, en, ko, kinds, w, form, a, b] = x.split('=');
+        const la = a && a !== 'p' ? a : '';
+        return { t, rd, en, ko, kinds: kinds.split('/'), w: Number(w), form, la, pure: a === 'p' || b === 'p' };
+    });
+    // Road-name words as a whole front on some boards (중앙공원, 시민회관, 강변역).
+    const KO_NOW_WORDS = { street: null, park: ['중앙', '평화', '문화', '시민', '행복', '미래', '강변', '해안', '희망'],
+        building: ['중앙', '시민', '문화', '미래', '희망', '행복', '평화'], transit: ['중앙', '강변'] };
+    const KO_NOW_WORD_RATE = { street: 0.4, park: 0.25, building: 0.25, transit: 0.15 };
+    // …and only before these endings (no 평화시청, 중앙입구역, 강변공항).
+    const KO_NOW_WORD_ENDS = new Set(['로', '대로', '길', '공원', '근린공원', '호수공원', '체육공원', '광장', '센터', '도서관', '체육관', '회관', '초등학교', '중학교', '병원', '빌딩', '타워', '역']);
+    // Native fronts of today's new towns and parks (세종 한솔동·새롬동·도담동, 하늘공원), "word=English=Korean".
+    const KO_NOW_PURE_FRONT = [
+        '한솔=big pine=큰 소나무', '새롬=newness=새로움', '도담=growing well=탈 없이 잘 자라는', '아름=beauty=아름다움', '보람=worth=보람',
+        '소담=plentiful=소담스러운', '해밀=clear sky after rain=비 갠 하늘', '가온=the middle=가운데', '한빛=great light=큰 빛', '햇살=sunlight=햇살',
+        '푸른=green=푸른', '별빛=starlight=별빛', '새빛=new light=새 빛', '누리=world=세상', '하늘=sky=하늘', '한별=great star=큰 별',
+        '늘봄=always spring=늘 봄', '나래=wings=날개', '미르=dragon=용', '단비=welcome rain=단비', '고운=fine=고운',
+        '은빛=silver light=은빛', '들꽃=wildflower=들꽃', '다솜=love=사랑', '라온=joyful=즐거운', '아라=sea=바다', '한울=great fence=큰 울타리',
+        '미리내=Milky Way=은하수', '달빛=moonlight=달빛', '노을=sunset glow=노을', '이슬=dew=이슬', '솔빛=pine green=솔빛', '새솔=young pine=어린 소나무',
+        '늘푸른=evergreen=늘 푸른', '이음=link=이음',
+    ].map(x => { const [h, en, ko] = x.split('='); return { h, en, ko }; });
+    // Kinds a native front doesn't fit on Today: those boards stay hanja.
+    const KO_NOW_PURE_NOT_KINDS = ['region', 'city', 'fort', 'ruins'];
+    // Stems that are everyday words or read oddly (동정 sympathy, 가정 home, 문제 problem…), from a full listing.
+    const KO_NOW_NOT = new Set(('동정 동산 동포 동석 동호 서정 서곡 서원 서평 서당 남정 남송 상정 상석 상당 상호 상제 중천 중정 중산 중석 중원 중흥 하교 대포 대교 대제 대당 신곡 신교 신호 신흥 장정 장교 장제 안정 평정 광포 광산 명곡 명산 명당 명제 청정 청산 청교 백정 백호 백제 금제 송전 매석 매제 석양 화교 화제 문전 문양 문교 문호 문제 가정 가전 가곡 가계 가교 가당 가호 가제 미천 미정 미곡 미림 미원 미제 행정 행원 푸른역 푸른동 푸른길 푸른숲 고운역 고운길 하늘길').split(' '));
+    function koNowEnds(form, pure) {
+        const kind = normalizeKind('place', form.kind);
+        const now = KO_NOW_END.filter(e => !pure || e.pure);
+        const fit = now.filter(e => e.kinds.includes(kind));
+        if (fit.length) return fit;
+        // Any (or a typed kind): today's endings plus the old nature ones.
+        const nature = pure ? KO_PURE_END.filter(e => e.kinds.every(k => KO_NATURE_KINDS.includes(k))).map(e => ({ t: e.h, rd: e.h, en: e.en, ko: e.ko, kinds: e.kinds, w: e.w, form: 'old', la: '' }))
+            : KO_PLACE_END.filter(e => e.kinds.every(k => KO_NATURE_KINDS.includes(k))).map(e => ({ ...e, form: 'old', la: '' }));
+        return [...now, ...nature];
+    }
+    // One name on Today. stem = [{t, rd, en, ko}…] (hanja) or a native front; end from koNowEnds.
+    function koNowBuild(stem, end, num, native, ko) {
+        const stemH = stem.map(c => c.rd).join('');
+        const tail = end.form === 'admin' && num ? `${num}${end.rd}` : end.form === 'road' && num ? `${end.rd}${num}길` : end.rd;
+        const hangul = stemH + (end.form === 'apart' ? ' ' : '') + tail;
+        const hanja = native ? null : stem.map(c => c.t).join('') + (end.form === 'admin' && num ? `${num}${end.t}` : end.form === 'road' && num ? `${end.t}${num}길` : end.t);
+        let roman;
+        if (end.form === 'admin') roman = num ? `${koRomanPlace(stemH)} ${num}-${koRomanPlace(end.rd).toLowerCase()}` : koRomanPlace(stemH + end.rd, stemH.length - 1);
+        else if (end.form === 'road') roman = koRomanPlace(stemH + end.rd, stemH.length - 1) + (num ? ` ${num}-gil` : '');
+        else if (end.form === 'word' || end.form === 'apart') roman = `${koRomanPlace(stemH)} ${end.la}`;
+        else roman = koRomanPlace(stemH + end.rd);
+        const endFrag = { t: end.t, rd: end.rd, en: end.en, ko: end.ko };
+        if (num) endFrag.t = hanja ? hanja.slice(stem.map(c => c.t).join('').length) : tail;
+        if (num) endFrag.rd = tail;
+        const frags = native ? [{ t: stem[0].rd, en: stem[0].en, ko: stem[0].ko }, { t: tail, en: endFrag.en, ko: end.ko }]
+            : [...stem.map(c => ({ t: c.t, rd: c.rd, en: c.en, ko: c.ko })), endFrag];
+        return {
+            name: ko ? hangul : roman,
+            kor: { hangul, ...(native ? {} : { hanja }), roman, givenH: hangul, stem: stemH, place: true, now: true, ...(native ? { native: true } : {}) },
+            frags, ...(native ? { branch: 'pure' } : {}), root: 'korean', cache: true,
+        };
+    }
+    function koNowNum(end, rnd, native) {
+        if (end.form === 'admin' && end.rd === '동' && !native && rnd() < 0.2) return 1 + Math.floor(rnd() * 3);
+        if (end.form === 'road' && end.rd !== '길' && rnd() < 0.25) return 2 + Math.floor(rnd() * 39);
+        return 0;
+    }
+    function koreanNowPlace(form, rnd = Math.random) {
+        const ko = detectLang() === 'ko';
+        const kind = normalizeKind('place', form.kind);
+        const pk = koPlaceKinds(form);
+        const pure = pk.includes('pure') && !KO_NOW_PURE_NOT_KINDS.includes(kind) && (!pk.includes('hanja') || rnd() < 0.5);
+        const ends = koNowEnds(form, pure);
+        let last = null;
+        for (let i = 0; i < 40; i++) {
+            const end = pickBy(ends, e => e.w, rnd);
+            if (pure) {
+                const front = pick(KO_NOW_PURE_FRONT, rnd);
+                if (front.h.slice(-1) === end.rd[0]) continue;
+                last = koNowBuild([{ rd: front.h, en: front.en, ko: front.ko }], end, koNowNum(end, rnd, true), true, ko);
+                const plain = front.h + end.rd;
+                if (KO_PURE_PLACE_NOT.has(plain) || KO_NOW_NOT.has(plain)) continue;
+                return last;
+            }
+            const words = KO_NOW_WORDS[kind] === null ? KO_STREET_WORD : (KO_NOW_WORDS[kind] || []).map(h => KO_STREET_WORD.find(w => w.rd === h));
+            const useWord = words.length && KO_NOW_WORD_ENDS.has(end.rd) && rnd() < (KO_NOW_WORD_RATE[kind] || 0);
+            const stem = useWord ? [pick(words, rnd)] : [pick(KO_NOW_A, rnd), pick(KO_NOW_B, rnd)];
+            const sounds = [...stem.map(c => c.rd).join(''), end.rd[0]];
+            if (new Set(sounds).size < sounds.length) continue;
+            const stemH = stem.map(c => c.rd).join('');
+            last = koNowBuild(stem, end, koNowNum(end, rnd), false, ko);
+            const plain = stemH + end.rd;
+            if (KO_NOW_NOT.has(plain) || KO_PLACE_NOT.has(plain)) continue;
+            if (!useWord && (KO_NOW_NOT.has(stemH) || KO_PLACE_NOT.has(stemH) || KO_PLACE_NOT.has(stemH[1] + end.rd[0]))) continue;
+            return last;
+        }
+        return last;
     }
     // Place kinds → which place fragments fit (none listed = any fragment).
     const PLACE_CATS = {
@@ -7394,7 +7534,7 @@
         extrasOpen: false,
         moreOpen: false,
         wordNames: 'mark',
-        form: { target: 'person', vibe: 'fantasy', customVibe: '', gender: 'any', kind: 'any', kindText: '', length: 'any', sound: 'any', mustContain: '', likeText: '', likeMode: 'sound', realNames: 'invented', placeReal: 'invented', parts: ['given'], extras: [], fixedFamily: '', method: 'ai', roots: ['oldenglish'], ckinds: ['common'], koKinds: ['hanja'], koPlaceKinds: ['hanja'], koFamRatio: 'mid', koEra: 'now', zhEra: 'now', zhPlaceEra: 'now', zhTitle: 'off', aiRoots: [], rootMix: 'split', aiRootMix: 'split', wordMode: 'avoid', rosterIds: [], rosterUse: 'asis' },
+        form: { target: 'person', vibe: 'fantasy', customVibe: '', gender: 'any', kind: 'any', kindText: '', length: 'any', sound: 'any', mustContain: '', likeText: '', likeMode: 'sound', realNames: 'invented', placeReal: 'invented', parts: ['given'], extras: [], fixedFamily: '', method: 'ai', roots: ['oldenglish'], ckinds: ['common'], koKinds: ['hanja'], koPlaceKinds: ['hanja'], koPlaceEra: 'now', koFamRatio: 'mid', koEra: 'now', zhEra: 'now', zhPlaceEra: 'now', zhTitle: 'off', aiRoots: [], rootMix: 'split', aiRootMix: 'split', wordMode: 'avoid', rosterIds: [], rosterUse: 'asis' },
     };
 
     // "Thinking effort": SillyTavern's own reasoning_effort values. 'default' sends nothing (some APIs reject the field).
@@ -7429,6 +7569,7 @@
         st.form.ckinds = pickedKinds(st.form);
         st.form.koKinds = pickedKoKinds(st.form);
         st.form.koPlaceKinds = pickedKoPlaceKinds(st.form);
+        st.form.koPlaceEra = koPlaceEra(st.form);
         st.form.koFamRatio = koFamRatio(st.form);
         st.form.zhFamRatio = zhFamRatio(st.form);
         st.form.jpFamRatio = jpFamRatio(st.form);
@@ -8407,7 +8548,10 @@
         return `<div id="tbd_koplace"${on ? '' : ' hidden'}><div class="tbd-chips-label">${escapeHtml(L.koPlaceLabel)}</div>
             <div class="tbd-chips">${KO_PLACE_KINDS.map(v => chipHtml('koplace', v, L.koPlaceKind[v], kk.includes(v))).join('')}</div>
             <div class="tbd-note" id="tbd_koplace_tip"${kk.length === 2 ? '' : ' hidden'}>${escapeHtml(L.koKindTip)}</div>
-            <div class="tbd-note" id="tbd_koplace_need"${kk.length ? ' hidden' : ''}>${escapeHtml(L.needPick.koPlaceKinds)}</div></div>`;
+            <div class="tbd-note" id="tbd_koplace_need"${kk.length ? ' hidden' : ''}>${escapeHtml(L.needPick.koPlaceKinds)}</div>
+            <div class="tbd-chips-label">${escapeHtml(L.koEraLabel)}</div>
+            <div class="tbd-chips">${KO_PLACE_ERAS.map(v => chipHtml('kopera', v, L.koPlaceEra[v], koPlaceEra(form) === v)).join('')}</div>
+            <div class="tbd-note" id="tbd_kopera_tip"${koPlaceEra(form) === 'old' ? '' : ' hidden'}>${escapeHtml(L.koPlaceEraTip[koPlaceEra(form)] || '')}</div></div>`;
     }
     // v0.2.71: Today / Three Kingdoms. One of the two; Today keeps names exactly as before.
     function koEraHtml(form) {
@@ -8440,7 +8584,11 @@
     }
     function koNoteHtml(form, which) {
         const on = koNoteOn(form, which);
-        return `<div class="tbd-note" id="tbd_ko_${which}"${on ? '' : ' hidden'}>${escapeHtml(T().koNote[which])}</div>`;
+        return `<div class="tbd-note" id="tbd_ko_${which}"${on ? '' : ' hidden'}>${escapeHtml(koNoteText(form, which))}</div>`;
+    }
+    // v0.2.121: on Today, buildings take native names and ruins don't.
+    function koNoteText(form, which) {
+        return which === 'place' && koPlaceEra(form) === 'now' ? T().koNote.placeNow : T().koNote[which];
     }
     // v0.2.75: what Chinese doesn't do (Merge, places, kinds of name), and its family-name ratio.
     function zhNoteOn(form, which) {
@@ -8913,7 +9061,7 @@
             if (form.target === 'person') bits.push(`Kind of name: ${cacheKinds(form).map(k => en.ck[k]).join(', ')}`);
             if (form.target === 'person' && nowSet(form)) for (const r of roots) if (NOW_ROOTS[r]) bits.push(`${en.roots[r]} names: Era: Today (${nowCountriesEn(form, r)}, common names)`);
             if (form.target === 'place' && roots.includes('chinese') && isWx(zhPlaceEra(form))) bits.push(`Chinese places: Era: ${en.zhEra[zhPlaceEra(form)]}`);
-            if (form.target === 'place' && roots.includes('korean')) bits.push(`Korean places: ${koPlaceKinds(form).map(k => en.koPlaceKind[k]).join(', ')}`);
+            if (form.target === 'place' && roots.includes('korean')) bits.push(`Korean places: ${koPlaceKinds(form).map(k => en.koPlaceKind[k]).join(', ')}, Era: ${en.koPlaceEra[koPlaceEra(form)]}`);
             if (form.target === 'person' && roots.includes('chinese') && isWx(zhEra(form))) bits.push(`Chinese names: Era: ${en.zhEra[zhEra(form)]}${zhTitleOn(form) ? ', titles' : zhTitleOnly(form) ? ', titles only' : ''}`);
             else if (form.target === 'person' && roots.includes('chinese') && (form.parts || []).includes('family')) bits.push(`Chinese names: family names: ${en.koFam[zhFamRatio(form)]}`);
             if (roots.includes('chinese') && zhScript(form) === 'trad') bits.push('Chinese characters: Traditional');
@@ -9099,6 +9247,7 @@
             ckinds: pickedKinds(st.form),
             koKinds: pickedKoKinds(st.form),
             koPlaceKinds: pickedKoPlaceKinds(st.form),
+            koPlaceEra: koPlaceEra(st.form),
             koFamRatio: koFamRatio(st.form),
             zhFamRatio: zhFamRatio(st.form),
             jpFamRatio: jpFamRatio(st.form),
@@ -9711,7 +9860,7 @@
     }
 
     // v0.2.41: shown at the bottom of the settings and on the review text. Keep it the same as manifest.json (a test checks).
-    const TBD_VERSION = '0.2.120';
+    const TBD_VERSION = '0.2.121';
     function settingsHtml() {
         return `<div id="tbd_settings" class="tbd-settings">
             <div class="inline-drawer">
@@ -10044,6 +10193,16 @@
                 save();
                 return;
             }
+            if (group === 'kopera') {
+                form.koPlaceEra = KO_PLACE_ERAS.includes(v0) ? v0 : 'now';
+                $(this).closest('.tbd-chips').find('.tbd-chip').each(function () {
+                    $(this).attr('aria-pressed', String($(this).data('v')) === form.koPlaceEra ? 'true' : 'false');
+                });
+                $('#tbd_kopera_tip').text(T().koPlaceEraTip[form.koPlaceEra] || '').prop('hidden', form.koPlaceEra !== 'old');
+                $('#tbd_ko_place').text(koNoteText(form, 'place'));
+                save();
+                return;
+            }
             if (group === 'koplace') {
                 const set = new Set(pickedKoPlaceKinds(form));
                 if (set.has(v0)) set.delete(v0); else set.add(v0);
@@ -10310,7 +10469,7 @@
             GERMAN_NOW, DE_NOW_NOT, NOW_ROOTS, NOW_NAMES, nowOne, latEraTipText, latEraShow, deFamKey, DE_SAME,
             FRENCH_NOW, FR_NOW_NOT, frFamKey, FR_SAME, NOW_SAME, LAT_FROM,
             BRITISH_NOW, GB_NOW_NOT, gbFamKey, GB_SAME, SCANDI_NOW, SC_NOW_NOT, scFamKey, SC_SAME, SC_LANDS, CELTIC_NOW, CE_NOW_NOT, CE_SAME, CE_LANDS, NOW_LANDS, nowBranchOf, nowFamKey, GREEK_NOW, GR_NOW_NOT, GR_KIN, grKin, grFamKey, GR_SAME, nowFamForm, POLISH_NOW, PL_NOW_NOT, PL_KIN, plKin, plFamKey, PL_SAME, SPANISH_NOW, PORTUGUESE_NOW, ES_NOW_NOT, PT_NOW_NOT, ibFamKey, ibKin, IB_SAME, LAT_LANDS, pickedLatLands, latLandShow, latLandHtml, NOW_TWO_FAM, CZECH_NOW, RUSSIAN_NOW, CZ_NOW_NOT, RU_NOW_NOT, RU_PATRO, czKin, ruKin, slFamKey, SL_SAME, SL_SAME_CANON, SLAV_LANDS, UKRAINIAN_NOW, SERBIAN_NOW, BULGARIAN_NOW, UA_NOW_NOT, RS_NOW_NOT, BG_NOW_NOT, UA_PATRO, BG_PATRO, PATRO, uaKin, rsKin, bgKin, SL_SAME_EAST, CROATIAN_NOW, SLOVAK_NOW, HR_NOW_NOT, SK_NOW_NOT, hrKin, skKin, SL_SAME_MORE, SL_FAM_SAME, LAND_ROWS, pickedLands, pickedSlavLands, landShow, landRowHtml, nowCountriesEn, latNowHeads,
-            CACHE, CACHE_ROOTS, CACHE_KINDS, ARCHIVE_ROOTS, ZH_FAMILY, ZH_NAMES, ZH_CHARS, ZH_NOT, ZH_KO, JP_FAMILY, JP_NAMES, JP_NOT, JP_PLACE_MOD, JP_PLACE_NAT, JP_PLACE_END, JP_CITY_TAIL, JP_PLACE_READ, JP_PLACE_NOT, JP_PLACE_NOT_KO, japanesePlace, jpRomaji, jpHangul, jpFamily, jpGiven, japaneseOne, japanesePiece, jpFamRatio, jpMergeOff, jpNoteOn, jpFamOn, ZH_PLACE_MOD, ZH_PLACE_NAT, ZH_PLACE_END, ZH_CITY_TAIL, ZH_STREET_WORD, ZH_PLACE_NOT, ZH_PLACE_NOT_KO, chinesePlace, ZH_WXP_FRONT, ZH_WXP_END, ZH_WXP_FAMOUS, ZH_WXP_NOT_KO, zhPlaceEra, wxPlace, zhPlaceEraHtml, koDueum, zhKoWord, copyName, ZH_XX_NAMES, isWx, ZH_WX_FAMILY, ZH_WX_GIVEN, ZH_WX_NAMES, ZH_WX_NOT, ZH_WX_NOT_KO, ZH_TITLE_FRONT, ZH_TITLE_END, ZH_TITLE_NOT, wxTitle, zhTitleOn, zhTitleOnly, titleOnlyOne, titlePiece, cachePiece, partsHidden, checkTargets, personPartsHtml, titleHtml, zhTitleHtml, zhEra, wxGiven, wxFamily, zhHangulSyllable, zhFamily, zhGiven, chineseOne, zhFamRatio, zhMergeOff, KO_SAM_FAMILY, KO_SAM_GIVEN, KO_SAM_NOT, koEra, samGiven, samRoman, KO_JO_GIVEN, KO_JO_NOT, joGiven, KO_GIVEN, KO_FAMILY, KO_PURE, KO_KINDS, pickedKoKinds, cacheNeed, KO_NAMES, koFamRatio, KO_NOT_NAMES, koRoman, koSoundScore, koreanOne, koreanPlace, koRomanPlace, koreanPurePlace, koNInsert, KO_PURE_FRONT, KO_PURE_END, KO_PURE_PLACE_NOT, KO_PURE_NOT_KINDS, pickedKoPlaceKinds, KO_PLACE_MOD, KO_PLACE_NAT, KO_PLACE_END, KO_PLACE_NOT, koMergeOff, koAltHtml, isCache, isPolish, polishRoles, foundEntry, foundKey, isFound, toggleFound, foundExportText, foundImport, foundHtml, tabsHtml, FOUND_MAX, buildPolishMessages, polishAnswers, polishOk, applyPolish, polishNames, METHODS, cacheRoots, cacheOne, cacheNames, cachePiece, cacheFamily, cacheFamilyBranch, cachePlace, royalEpithet, royalTitle, warEpithet, latinGiven, fragsHtml, aiForm, glue, sayable, soundScore,
+            CACHE, CACHE_ROOTS, CACHE_KINDS, ARCHIVE_ROOTS, ZH_FAMILY, ZH_NAMES, ZH_CHARS, ZH_NOT, ZH_KO, JP_FAMILY, JP_NAMES, JP_NOT, JP_PLACE_MOD, JP_PLACE_NAT, JP_PLACE_END, JP_CITY_TAIL, JP_PLACE_READ, JP_PLACE_NOT, JP_PLACE_NOT_KO, japanesePlace, jpRomaji, jpHangul, jpFamily, jpGiven, japaneseOne, japanesePiece, jpFamRatio, jpMergeOff, jpNoteOn, jpFamOn, ZH_PLACE_MOD, ZH_PLACE_NAT, ZH_PLACE_END, ZH_CITY_TAIL, ZH_STREET_WORD, ZH_PLACE_NOT, ZH_PLACE_NOT_KO, chinesePlace, ZH_WXP_FRONT, ZH_WXP_END, ZH_WXP_FAMOUS, ZH_WXP_NOT_KO, zhPlaceEra, wxPlace, zhPlaceEraHtml, koDueum, zhKoWord, copyName, ZH_XX_NAMES, isWx, ZH_WX_FAMILY, ZH_WX_GIVEN, ZH_WX_NAMES, ZH_WX_NOT, ZH_WX_NOT_KO, ZH_TITLE_FRONT, ZH_TITLE_END, ZH_TITLE_NOT, wxTitle, zhTitleOn, zhTitleOnly, titleOnlyOne, titlePiece, cachePiece, partsHidden, checkTargets, personPartsHtml, titleHtml, zhTitleHtml, zhEra, wxGiven, wxFamily, zhHangulSyllable, zhFamily, zhGiven, chineseOne, zhFamRatio, zhMergeOff, KO_SAM_FAMILY, KO_SAM_GIVEN, KO_SAM_NOT, koEra, samGiven, samRoman, KO_JO_GIVEN, KO_JO_NOT, joGiven, KO_GIVEN, KO_FAMILY, KO_PURE, KO_KINDS, pickedKoKinds, cacheNeed, KO_NAMES, koFamRatio, KO_NOT_NAMES, koRoman, koSoundScore, koreanOne, koreanPlace, koRomanPlace, koreanPurePlace, koNInsert, koreanNowPlace, koPlaceEra, KO_PLACE_ERAS, KO_NOW_A, KO_NOW_B, KO_NOW_END, KO_NOW_NOT, KO_NOW_PURE_FRONT, KO_NOW_PURE_NOT_KINDS, KO_NATURE_KINDS, KO_PURE_FRONT, KO_PURE_END, KO_PURE_PLACE_NOT, KO_PURE_NOT_KINDS, pickedKoPlaceKinds, KO_PLACE_MOD, KO_PLACE_NAT, KO_PLACE_END, KO_PLACE_NOT, koMergeOff, koAltHtml, isCache, isPolish, polishRoles, foundEntry, foundKey, isFound, toggleFound, foundExportText, foundImport, foundHtml, tabsHtml, FOUND_MAX, buildPolishMessages, polishAnswers, polishOk, applyPolish, polishNames, METHODS, cacheRoots, cacheOne, cacheNames, cachePiece, cacheFamily, cacheFamilyBranch, cachePlace, royalEpithet, royalTitle, warEpithet, latinGiven, fragsHtml, aiForm, glue, sayable, soundScore,
             checkTargets, readWikiAnswer, wikiLookup, checkNames, checkHtml, checkWarns, buildCheckMessages, googleUrl,
             setResults: list => { results = list; },
         };

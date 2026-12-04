@@ -3183,7 +3183,7 @@ test('v0.2.63: Korean places from hanja, ending by kind, Latin letters with soun
     const ends = kind => new Set(api.KO_PLACE_END.filter(e => e.kinds.includes(kind)).map(e => e.t));
     for (const kind of ['mountain', 'water', 'sea', 'town', 'building', 'fort', 'ruins']) {
         for (let b = 0; b < 5; b++) {
-            const list = api.cacheNames({ target: 'place', method: 'cache', roots: ['korean'], kind }, 20, [], seeded(2030 + b));
+            const list = api.cacheNames({ target: 'place', method: 'cache', roots: ['korean'], koPlaceEra: 'old', kind }, 20, [], seeded(2030 + b));
             assert.equal(list.length, 20, kind);
             for (const n of list) {
                 assert.ok(n.kor && n.kor.place && n.root === 'korean', n.name);
@@ -3200,11 +3200,11 @@ test('v0.2.63: Korean places from hanja, ending by kind, Latin letters with soun
     }
     // English screen: the Latin letters, and 리/동/읍 after a hyphen.
     const en = load({ lang: 'en' }).api;
-    const town = en.cacheNames({ target: 'place', method: 'cache', roots: ['korean'], kind: 'town' }, 20, [], seeded(5));
+    const town = en.cacheNames({ target: 'place', method: 'cache', roots: ['korean'], koPlaceEra: 'old', kind: 'town' }, 20, [], seeded(5));
     assert.ok(town.every(n => n.name === n.kor.roman));
     assert.ok(town.some(n => /-(ri|dong|eup)$/.test(n.name)));
     // Korean with another root (Split): both kinds of place in one list.
-    const both = api.cacheNames({ target: 'place', method: 'cache', roots: ['korean', 'latin'], kind: 'town' }, 20, [], seeded(4));
+    const both = api.cacheNames({ target: 'place', method: 'cache', roots: ['korean', 'latin'], koPlaceEra: 'old', kind: 'town' }, 20, [], seeded(4));
     assert.ok(both.some(n => n.kor) && both.some(n => !n.kor));
 });
 
@@ -3216,7 +3216,7 @@ test('v0.2.65: Korean streets as road names today (-ro, -daero, -gil), ruins wit
     assert.ok(!api.KO_PLACE_END.some(e => e.t === '街'));
     let words = 0, all = 0;
     for (let b = 0; b < 5; b++) {
-        const list = api.cacheNames({ target: 'place', method: 'cache', roots: ['korean'], kind: 'street' }, 20, [], seeded(2030 + b));
+        const list = api.cacheNames({ target: 'place', method: 'cache', roots: ['korean'], koPlaceEra: 'old', kind: 'street' }, 20, [], seeded(2030 + b));
         assert.equal(list.length, 20);
         for (const n of list) {
             all++;
@@ -3228,7 +3228,7 @@ test('v0.2.65: Korean streets as road names today (-ro, -daero, -gil), ruins wit
         }
     }
     assert.ok(words > 20 && words < 80, String(words));
-    const ruins = api.cacheNames({ target: 'place', method: 'cache', roots: ['korean'], kind: 'ruins' }, 20, [], seeded(7));
+    const ruins = api.cacheNames({ target: 'place', method: 'cache', roots: ['korean'], koPlaceEra: 'old', kind: 'ruins' }, 20, [], seeded(7));
     assert.ok(ruins.some(n => /폐(촌|성|광)$/.test(n.name)) && ruins.some(n => /(사지|성지)$/.test(n.name)));
     assert.ok(ruins.filter(n => /폐/.test(n.name)).every(n => n.kor.stem.length === 2), 'no 노폐성');
 });
@@ -3241,7 +3241,7 @@ test('v0.2.66: native Korean place names (밤골, 솔내), chip kept apart from 
     assert.equal(api.koRomanPlace('솔내'), 'Sollae');
     assert.equal(api.koRomanPlace('윗말'), 'Winmal');
     assert.equal(api.koRomanPlace('솔길', 0), 'Sol-gil');
-    const base = { target: 'place', method: 'cache', roots: ['korean'] };
+    const base = { target: 'place', method: 'cache', roots: ['korean'], koPlaceEra: 'old' };
     // Default (no chip saved): hanja only, as before.
     assert.ok(api.cacheNames({ ...base, kind: 'town' }, 20, [], seeded(2030)).every(n => n.kor.hanja && !n.kor.native));
     assert.deepEqual([...api.pickedKoPlaceKinds({})], ['hanja']);
@@ -3285,11 +3285,11 @@ test('v0.2.68: more 海 on sea boards, 노영 and 앞마당 skipped, no tripled 
     // v0.2.70
     for (const w of ['평양', '일해']) assert.ok(api.KO_PLACE_NOT.has(w), w);
     assert.ok(api.KO_PURE_PLACE_NOT.has('꽃벌'));
-    for (const n of api.cacheNames({ target: 'place', method: 'cache', roots: ['korean'], kind: 'park', koPlaceKinds: ['pure'] }, 20, [], seeded(2030))) assert.ok(!api.KO_PURE_PLACE_NOT.has(n.kor.hangul), n.name);
+    for (const n of api.cacheNames({ target: 'place', method: 'cache', roots: ['korean'], koPlaceEra: 'old', kind: 'park', koPlaceKinds: ['pure'] }, 20, [], seeded(2030))) assert.ok(!api.KO_PURE_PLACE_NOT.has(n.kor.hangul), n.name);
     assert.equal(api.koRomanPlace('숯뜰'), 'Sutteul');
     assert.equal(api.koRomanPlace('아랫뜸'), 'Araetteum');
     assert.equal(api.koRomanPlace('곰뜰'), 'Gomtteul');
-    const base = { target: 'place', method: 'cache', roots: ['korean'], kind: 'sea' };
+    const base = { target: 'place', method: 'cache', roots: ['korean'], koPlaceEra: 'old', kind: 'sea' };
     let sea = 0, all = 0;
     for (let b = 0; b < 5; b++) {
         for (const n of api.cacheNames(base, 20, [], seeded(2030 + b))) {
@@ -5744,4 +5744,74 @@ test('v0.2.120: planet is gone from the place kinds; a saved planet becomes any'
         const list = api.cacheNames({ target: 'place', method: 'cache', roots: ['korean'], kind: 'planet', koPlaceKinds: ['pure'] }, 20, [], seeded(9));
         assert.equal(list.length, 20);
     }
+});
+
+test('v0.2.121: Korean places have an Era chip; Today (default) sounds like today, nature and Old-style stay as before', () => {
+    const { api } = load({ lang: 'ko' });
+    assert.equal(api.koPlaceEra({}), 'now');
+    assert.equal(api.koPlaceEra({ koPlaceEra: 'old' }), 'old');
+    assert.equal(api.koPlaceEra({ koPlaceEra: 'zzz' }), 'now');
+    const base = { target: 'place', method: 'cache', roots: ['korean'] };
+    const nowEnds = new Set(api.KO_NOW_END.map(e => e.rd));
+    for (const kind of ['region', 'city', 'town', 'street', 'building', 'transit', 'park', 'fort', 'ruins']) for (let b = 0; b < 3; b++) {
+        const list = api.cacheNames({ ...base, kind }, 20, [], seeded(2030 + b));
+        assert.equal(list.length, 20);
+        assert.equal(new Set(list.map(n => n.kor.hangul)).size, 20, kind);
+        for (const n of list) {
+            const k = n.kor;
+            assert.ok(k.now && k.place && k.hanja && n.root === 'korean' && n.cache, JSON.stringify(n));
+            assert.equal(n.name, k.hangul);
+            const tail = k.hangul.slice(k.stem.length).trim().replace(/^\d+/, '').replace(/\d+길$/, '');
+            const end = api.KO_NOW_END.find(e => e.rd === tail);
+            assert.ok(end && end.kinds.includes(kind), `${kind} ${k.hangul}`);
+            assert.ok(!api.KO_NOW_NOT.has(k.stem), k.hangul);
+            assert.ok(![...k.stem, tail[0]].some((c, i, a) => a.indexOf(c) !== i), k.hangul);
+        }
+    }
+    // Words only before endings that take them (no 평화시청, 중앙입구역).
+    for (let b = 0; b < 20; b++) for (const kind of ['building', 'transit']) for (const n of api.cacheNames({ ...base, kind }, 20, [], seeded(300 + b))) {
+        assert.ok(!/(시청|입구역|공항|터미널|항)$/.test(n.kor.hangul) || !['중앙', '평화', '문화', '번영', '희망', '시민', '역전', '공원', '시장', '강변', '해안', '대학', '행복', '미래'].includes(n.kor.stem), n.kor.hangul);
+    }
+    // Nature boards: Today is the same as Old-style.
+    for (const kind of ['mountain', 'water', 'forest', 'sea']) for (const kp of [['hanja'], ['pure']]) {
+        const a = api.cacheNames({ ...base, kind, koPlaceKinds: kp }, 20, [], seeded(7));
+        const o = api.cacheNames({ ...base, kind, koPlaceKinds: kp, koPlaceEra: 'old' }, 20, [], seeded(7));
+        assert.deepEqual(JSON.parse(JSON.stringify(a)), JSON.parse(JSON.stringify(o)));
+        assert.ok(a.every(n => !n.kor.now));
+    }
+    // Old-style keeps the old endings (리, 포, 진…), never today's.
+    const old = api.cacheNames({ ...base, kind: 'transit', koPlaceEra: 'old' }, 20, [], seeded(5));
+    assert.ok(old.every(n => !n.kor.now && /(역|항|진|포)$/.test(n.kor.hangul)));
+    // Native fronts on town, park, building, street, transit; hanja on region, city, fort, ruins.
+    for (const kind of ['town', 'park', 'building', 'street', 'transit']) {
+        const list = api.cacheNames({ ...base, kind, koPlaceKinds: ['pure'] }, 20, [], seeded(11));
+        assert.ok(list.every(n => n.kor.native && !n.kor.hanja && n.branch === 'pure' && api.KO_NOW_PURE_FRONT.some(f => f.h === n.kor.stem)), kind);
+        assert.ok(list.every(n => !/\d동$/.test(n.kor.hangul)), kind);
+    }
+    for (const kind of ['region', 'city', 'fort', 'ruins']) {
+        const list = api.cacheNames({ ...base, kind, koPlaceKinds: ['pure'] }, 20, [], seeded(11));
+        assert.ok(list.every(n => n.kor.hanja && !n.kor.native), kind);
+    }
+    assert.equal(api.STRINGS.ko.koNote.placeNow, '나라·도시·요새·폐허 판에선 순우리말 지명이 안 어울려서 한자 지명으로 뽑아요.');
+    assert.equal(api.STRINGS.ko.koPlaceEra.now, '요즘');
+    assert.equal(api.STRINGS.ko.koPlaceEra.old, '옛날');
+});
+
+test('v0.2.121: Today names in Latin letters follow road signs', () => {
+    const { api } = load({ lang: 'en' });
+    const base = { target: 'place', method: 'cache', roots: ['korean'] };
+    const seen = { admin: 0, road: 0, word: 0, apart: 0, num: 0 };
+    for (const kind of ['town', 'street', 'transit', 'park', 'building', 'ruins']) for (let b = 0; b < 3; b++) for (const n of api.cacheNames({ ...base, kind }, 20, [], seeded(40 + b))) {
+        const r = n.kor.roman;
+        assert.equal(n.name, r);
+        assert.match(r, /^[A-Z][a-z]+(-[a-z]+| \d+-(dong|gil)|-[a-z]+ \d+-gil|( [A-Z][a-z]+)+)?$/, r);
+        if (/ \d+-gil$/.test(r)) seen.num++;
+        else if (/-(dong|ri|eup|myeon|ro|daero|gil)$/.test(r)) seen.admin++;
+        else if (/ Abandoned /.test(r)) seen.apart++;
+        else seen.word++;
+    }
+    assert.ok(seen.num && seen.admin && seen.word && seen.apart, JSON.stringify(seen));
+    const ko = load({ lang: 'ko' }).api;
+    const r = ko.cacheNames({ ...base, kind: 'ruins' }, 20, [], seeded(3));
+    assert.ok(r.every(n => / 폐/.test(n.kor.hangul)), r.map(n => n.kor.hangul).join(' '));
 });
